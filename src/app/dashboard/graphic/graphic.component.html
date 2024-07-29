@@ -1,0 +1,29 @@
+<app-press-key-action [keypress]="['Enter']" [attrAction]="[btnKeyPress]"></app-press-key-action>
+<div *ngIf="loadingListData">
+  <div class="spinner-border text-primary"></div>
+</div>
+<div *ngIf="!loadingListData && !errorLoadingListData" style="display: block;" class="chart" style="padding-bottom: 50px;">
+  <div class="row" style=" margin-right: 0px; margin-left: 0px;">
+    <div class="col-12" style="border-bottom-width: 2px; border-bottom-style: solid; border-bottom: #e6e9ec;">
+      <div class="d-flex" style="margin-bottom: 5px;">
+        <fa-icon [icon]="faEraserIcon" size="2x" style="stroke :  #4CAF50; color: #4CAF50;"
+          (click)="FilterAction('clean')" ngbTooltip="Clear" placement="bottom"
+          triggers="manual" #eraser_t="ngbTooltip" (mouseenter)="eraser_t.open()" (mouseleave)="eraser_t.close()">
+        </fa-icon>
+        <span class='ml-3'>
+          <fa-icon [icon]="faFilterIcon" size="2x" style="stroke :  #ffc107; color: #ffc107;"
+            (click)="FilterAction('filter')" ngbTooltip="Filter" placement="bottom"
+            triggers="manual" #filterb_t="ngbTooltip" (mouseenter)="filterb_t.open()" (mouseleave)="filterb_t.close()">
+          </fa-icon>
+        </span>
+        <label for='e_names'
+          style="margin-right: 15px;margin-left: 5px;">Period:</label>
+        <input class='form-control form-control-sm' type='date' [(ngModel)]="fechaIni">
+        <fa-icon style="margin-left: 5px;margin-right: 5px;" [icon]="faArrowRightIcon" size="1x"> </fa-icon>
+        <input class='form-control form-control-sm' type='date' [(ngModel)]="fechaFin">
+      </div>
+    </div>
+  </div>
+</div>
+<div #btnKeyPress  (click)="FilterAction('filter')">
+</div>

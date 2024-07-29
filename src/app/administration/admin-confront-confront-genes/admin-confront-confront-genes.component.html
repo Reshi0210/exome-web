@@ -1,0 +1,71 @@
+<app-press-key-action [keypress]="['Enter']"></app-press-key-action>
+
+<div class='container-fluid'>
+  <div class='row'>
+    <div class='col-12'>
+      <div class="card">
+        <div class="card-header d-flex align-items-center">
+          <h5 class='mb-0'>
+            <fa-icon [icon]="faCogIcon"></fa-icon>
+            Confront Genes
+          </h5>
+        </div>
+        <div class="card-body" style="padding: 20px;">
+          <div class='row'>
+            <div class='col-6'>
+              <label for="target">Target</label>
+              <textarea 
+                id="target" 
+                class="form-control" 
+                rows="5" 
+                data-bs-toggle="tooltip" 
+                data-bs-placement="top" 
+                title="Write the genes separated by a comma"
+              ></textarea>
+            </div>
+            <div class='col-6'>
+              <label for="core">Core</label>
+              <textarea 
+                id="core" 
+                class="form-control" 
+                rows="5" 
+                data-bs-toggle="tooltip" 
+                data-bs-placement="top" 
+                title="Write the genes separated by a comma"
+              ></textarea>
+            </div>
+          </div>
+          <div class='row mt-3'>
+            <div class='col-12'>
+              <!-- Add a button here -->
+              <div class="text-center mb-3">
+                <button class="btn btn-dark" (click)="confrontGenes()">Confront</button>
+              </div>
+              <table class="table table-bordered table-hover table-sm">
+                <thead class="thead-light">
+                  <tr>
+                    <th>Source</th>
+                    <th>Target</th>
+                    <th>Distance</th>
+                    <th>P-value</th>
+                    <th>Median_ratio</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item of genes">
+                    <td>{{ item.source}}</td>
+                    <td>{{ item.target }}</td>
+                    <td>{{ item.distance }}</td>
+                    <td>{{ item.pvalue }}</td>
+                    <td>{{ item.medianRatio }}</td>
+                    
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,29 @@
+<div class="menu-container">
+  <div *ngFor="let menu of menus" style="color: white;">
+    <div *ngIf="menu.type !== 'dropdown'" class="menu-item" (click)="menuItemClick(menu)">
+      <fa-icon *ngIf="menu.icon" [icon]="menu.icon"></fa-icon>
+      <span *ngIf="menu.title.substring">
+        {{menu.title}}
+      </span>
+    </div>
+    <div *ngIf="menu.type === 'dropdown'">
+      <div class="menu-item" (click)="menuState[menu.id] = !menuState[menu.id]">
+        <fa-icon *ngIf="menu.icon" [icon]="menu.icon"></fa-icon>
+        <span *ngIf="menu.title.substring">
+          {{menu.title}}
+        </span>
+        <fa-icon [icon]="faCaretDownIcon" size='lg'></fa-icon>
+      </div>
+      <div *ngIf="menuState[menu.id]">
+        <div style="padding-left: 1em;" class="menu-item" *ngFor="let subMenu of menu.submenus">
+          <div (click)="clickedSubMenu(subMenu)">
+            <fa-icon *ngIf="subMenu.icon" [icon]="subMenu.icon"></fa-icon>
+            <span *ngIf="subMenu.title.substring">
+              {{subMenu.title}}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

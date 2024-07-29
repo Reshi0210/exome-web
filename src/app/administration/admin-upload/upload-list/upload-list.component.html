@@ -1,0 +1,125 @@
+<app-press-key-action [keypress]="['Enter']" [attrAction]="[btnKeyPress]"></app-press-key-action>
+<div class='container-fluid'>
+  <div class='row'>
+    <div class='col-12' style="padding-left: 0px;padding-right: 0px;">
+      <div class="card">
+        <div class="card-header">
+          <div class="d-flex align-items-center">
+            <h5 class='mb-0'>
+              <fa-icon [icon]="faCogIcon"></fa-icon>
+              Manage upload exome
+            </h5>
+            <span class='spacer'></span>
+            <div class="d-flex">
+              <span class='ml-2'>
+                <fa-icon [icon]="faFilterIcon" size="2x" (click)="isCollapsed = !isCollapsed" ngbTooltip="Show filters"
+                  placement="bottom" triggers="manual" #filter_t="ngbTooltip" (mouseenter)="filter_t.open()"
+                  (mouseleave)="filter_t.close()" style="margin-right: 15px; cursor: pointer;">
+                </fa-icon>
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="card-body" style="padding-left: 5px;padding-right: 5px;padding-top: 0px;padding-bottom: 5px;">
+          <div class='row' *ngIf="!isCollapsed">
+            <div class='col-12 mt-2'>
+              <div class='row' style="margin-bottom: 10; margin-left: 0px;">
+                <h4>Filters</h4>
+              </div>
+              <div class='row'>
+                <div class="col-4">
+                  <div class="d-flex">
+                    <div style="margin-top: auto; margin-left: 3;">
+                      <fa-icon [icon]="faEraserIcon" size="2x"
+                        style="stroke :  #4CAF50; color: #4CAF50; margin-right: 15px; cursor: pointer;" (click)="FilterAction('clean')"
+                        ngbTooltip="Clear" placement="bottom" triggers="manual" #eraser_t="ngbTooltip"
+                        (mouseenter)="eraser_t.open()" (mouseleave)="eraser_t.close()">
+                      </fa-icon>
+                      <span class='ml-3'>
+                        <fa-icon [icon]="faFilterIcon" size="2x"
+                          style="stroke :  #ffc107; color: #ffc107; margin-right: 15px; cursor: pointer;" (click)="FilterAction('filter')"
+                          ngbTooltip="Filter" placement="bottom" triggers="manual" #filterb_t="ngbTooltip"
+                          (mouseenter)="filterb_t.open()" (mouseleave)="filterb_t.close()">
+                        </fa-icon>
+                      </span>
+                    </div>
+                    <div class="d-block ml-3" style="margin-right: 15px;">
+                      <label for="filterText">Filter</label>
+                      <input id="filterText" class="form-control form-control-sm" type="text" placeholder="Filter..."
+                        [(ngModel)]="filterText">
+                    </div>
+                  </div>
+                </div>
+                <div *ngIf="loginService.isHavePermission('ROLE_ADMIN') || loginService.isHavePermission('ROLE_USER')" class="col-8">
+                  <label style="font-size: 20px;font-weight: bold;">Add a new exome</label>
+                  <div class="d-flex">
+                    <div class="d-flex" style="align-items: center;">
+                      <label>Genome</label>
+                      <select id="branch" class="form-control form-control-sm" [(ngModel)]="genoma" style="margin-right: 20px;margin-left: 10px;">
+                        <option [value]="37">37</option>
+                        <option [value]="38">38</option>
+                      </select>
+                    </div>                    
+                    <div class="d-flex" style="align-items: center;">
+                      <label>Select exome file (xsl)</label>
+                      <div style="margin-top: auto; margin-left: 5px;">
+                        <fa-icon [icon]="faUploadIcon" size="2x"
+                          style="stroke :  #4CAF50; color: #4CAF50; margin-right: 15px; cursor: pointer;"
+                          ngbTooltip="Load file" placement="bottom" triggers="manual" #upload_t="ngbTooltip"
+                          (mouseenter)="upload_t.open()" (mouseleave)="upload_t.close()"
+                          onclick="document.getElementById('fileExome').click();">
+                        </fa-icon>
+                        <input hidden type="file" style="display:none;" id="fileExome" name="fileExome"
+                        (change)="onFileExomeChanged($event)" accept=".xlsx,.xls,.csv" />
+                      </div>
+                      <label>{{selectedExcelFileName}}</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div *ngIf="loadingExomeList">
+            <div class="spinner-border text-primary"></div>
+          </div>
+          <div class='row' *ngIf="!loadingExomeList && !errorLoadingExomeList">
+            <div class='col-12 mt-3'>
+              <div class="table-responsive">
+                <table class="table table-bordered table-hover table-sm mt-0 table-dark">
+                  <thead class="thead-light">
+                    <tr>
+                      <th scope="col">name</th>
+                      <th scope="col">status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let item of items;let i=index">
+                      <td style="cursor: pointer; ">
+                        <a (click)="download(item.id, item.name)" style="color: var(--bs-link-color);
+                        text-decoration: underline;">{{item.name }}</a>
+                      </td>
+                      <td style="cursor: pointer;"[ngStyle]="
+                                            {'color' : item.status == 'Waiting' ? 'gray' : 
+                                                                  item.status == 'Processing' ? 'yellow' :
+                                                                  item.status == 'Error' ? 'red' : 'green'}"> {{item.status}}</td>
+
+                    </tr>
+                  </tbody>
+                </table>
+                <div class="d-flex">
+                  <div class="row">
+                    <app-paginator *ngIf="!loadingExomeList && !errorLoadingExomeList" (pageChange)="pageChanged($event)"
+                      [currentPage]="currentPage + 1" [maxPage]=totalPages [totalItems]=totalItems>
+                    </app-paginator>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div #btnKeyPress (click)="FilterAction('filter')">
+</div>

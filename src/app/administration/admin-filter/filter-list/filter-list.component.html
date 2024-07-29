@@ -1,0 +1,186 @@
+<app-press-key-action [keypress]="['Enter']" [attrAction]="[btnKeyPress]"></app-press-key-action>
+<div class='container-fluid'>
+  <div class='row'>
+    <div class='col-12' style="padding-left: 0px;padding-right: 0px;">
+      <div class="card">
+        <div class="card-header">
+          <div class="d-flex align-items-center">
+            <h5 class='mb-0'>
+              <fa-icon [icon]="faCogIcon"></fa-icon>
+              Manage filters
+            </h5>
+          </div>
+        </div>
+        <div class="card-body" style="padding-left: 5px;padding-right: 5px;padding-top: 0px;padding-bottom: 0px;">
+          <form [formGroup]="filterForm" style="margin-top: 20px;margin-bottom: 20px;">
+            <div class="col-12">
+              <label for='e_username' style="margin-right: 15px;margin-left: 5px; margin-bottom: 5px;">Title*</label>
+              <input class='form-control form-control-sm' type='text' formControlName='title'
+                style="margin-top: 5px;margin-bottom: 15px;">
+            </div>
+            <div class="d-flex">
+              <div class="d-flex" style="align-items: center;">
+                <label style="white-space: nowrap;">Analysed with genome</label>
+                <select id="branch" class="form-control form-control-sm" formControlName='genoma'
+                  style="margin-right: 10px;margin-left: 10px;" (change)="changeFilterSearch()">
+                  <option [value]="37">37</option>
+                  <option [value]="38">38</option>
+                </select>
+              </div>
+              <div class="d-flex" style="align-items: center;">
+                <label style="white-space: nowrap;">Show patients</label>
+                <select id="branch" class="form-control form-control-sm" formControlName='patients'
+                  style="margin-right: 10px;margin-left: 10px;" (change)="changeFilterSearch()">
+                  <option [value]="1">Only mine</option>
+                  <option [value]="2">All</option>
+                </select>
+              </div>
+            </div>
+            <div class="col-12" style="margin-top: 20px;margin-bottom: 20px;">
+              <div id="legend" style="display: flex;">
+                <p>Legend: <b>P</b>=Patient, <b>C</b>=Control, <b>CP</b>=Consanguineous Parent</p>
+                <div *ngIf="loadingData" style="margin-left: 30px;">
+                  <div class="spinner-border text-primary"></div>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table id="patientsTable" class="table table-bordered table-hover table-sm mt-0 table-dark">
+                  <thead>
+                    <tr>
+                      <th scope="col">Identificator</th>
+                      <th scope="col">P</th>
+                      <th scope="col">C</th>
+                      <th scope="col">CP</th>
+                      <th scope="col">User</th>
+                      <th scope="col">Genome</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let item of items;let i=index">
+                      <td> {{item.code}}</td>
+                      <td>
+                        <label style="margin-bottom: 0px;">
+                          <input type="checkbox" (change)="onChangePatient($event,item.id)"
+                            [checked]="onContainsPatient(item.id)">
+                        </label>
+                      </td>
+                      <td>
+                        <label style="margin-bottom: 0px;">
+                          <input type="checkbox" (change)="onChangeControl($event,item.id)"
+                            [checked]="onContainsControl(item.id)">
+                        </label>
+                      </td>
+                      <td>
+                        <label style="margin-bottom: 0px;">
+                          <input type="checkbox" (change)="onChangeConsParent($event,item.id)"
+                            [checked]="onContainsConsParent(item.id)">
+                        </label>
+                      </td>
+                      <td> {{item.userName}}</td>
+                      <td> {{item.genome}}</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <div class="d-flex">
+                  <div class="row">
+                    <app-paginator *ngIf="!loadingData && !errorLoadingData" (pageChange)="pageChanged($event)"
+                      [currentPage]="currentPage + 1" [maxPage]=totalPages [totalItems]=totalItems>
+                    </app-paginator>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div style="margin-top: 5px;margin-bottom: 5px;">
+                <label style="margin-bottom: 0px;">
+                  <input type="checkbox" formControlName='cb1' />
+                  Remove reference variants in patients.
+                </label>
+              </div>
+              <div style="margin-top: 5px;margin-bottom: 5px;">
+                <label style="margin-bottom: 0px;">
+                  <input type="checkbox" formControlName='cb2' />
+                  Remove homo alt in controls. Conditions: Var/Depth=1 and Depth&gt;
+                  <input type="text" formControlName='cb2depth1' size="3"> or Var/Depth&gt;
+                  <input type="text" formControlName='cb2vardepth2' size="3"> and Depth&gt;
+                  <input type="text" formControlName='cb2depth2' size="3">
+                  .
+                </label>
+              </div>
+              <div style="margin-top: 5px;margin-bottom: 5px;">
+                <label style="margin-bottom: 0px;">
+                  <input type="checkbox" formControlName='cb3' />
+                  Remove genes in blacklist.
+                </label>
+              </div>
+              <div style="margin-top: 5px;margin-bottom: 5px;">
+                <label style="margin-bottom: 0px;">
+                  <input type="checkbox" formControlName='cb4' />
+                  Remove simple hetero variants common in controls. Consider heterozigote when Var/Depth is between
+                  <input type="text" formControlName='cb4vardepth1' size="3"> -&gt;
+                  <input type="text" formControlName='cb4vardepth2' size="3"> and Depth&gt;
+                  <input type="text" formControlName='cb4depth1' size="3">
+                  .
+                </label>
+              </div>
+              <div style="margin-top: 5px;margin-bottom: 5px;">
+                <label style="margin-bottom: 0px;">
+                  <input type="checkbox" formControlName='cb5' />
+                  Highlight in pink compound hetero variants.Consider heterozigote when Var/Depth is between
+                  <input type="text" formControlName='cb5vardepth1' size="3"> -&gt;
+                  <input type="text" formControlName='cb5vardepth2' size="3"> and Depth&gt;
+                  <input type="text" formControlName='cb5depth1' size="3">
+                  .
+                </label>
+              </div>
+              <div style="margin-top: 5px;margin-bottom: 5px;">
+                <label style="margin-bottom: 0px;">
+                  <input type="checkbox" formControlName='cb6' />
+                  Consanguineous hypotesis.
+                </label>
+              </div>
+              <!-- <div style="margin-top: 5px;margin-bottom: 5px;">
+                <label style="margin-bottom: 0px;">
+                  <input type="checkbox" formControlName='cb7' />
+                  Mark in orange genes with keywords in <b>genecards.org</b>.
+                </label>
+              </div> -->
+              <!-- <div style="margin-top: 5px;margin-bottom: 5px;">
+                <label style="margin-bottom: 0px;">
+                  <input type="checkbox" formControlName='cb8' />
+                  Mark in orange genes with keywords in <b>mousemine.org</b>.
+                </label>
+              </div> -->
+              <div style="margin-top: 5px;margin-bottom: 5px;">
+                <label style="margin-bottom: 0px;">
+                  <input type="checkbox" formControlName='cb9' />
+                  Remove 3’ and 5’ UTR zones.
+                </label>
+              </div>
+              <div style="margin-top: 5px;margin-bottom: 5px;">
+                <label style="margin-bottom: 0px;">
+                  <input type="checkbox" formControlName='cb10' />
+                  Remove synonymous.
+                </label>
+              </div>
+              <div style="margin-top: 5px;margin-bottom: 5px;">
+                <label style="margin-bottom: 0px;">
+                  <input type="checkbox" formControlName='cb11' />
+                  Match PID and II lists and highlight in green.
+                </label>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center;">
+              <button [disabled] = "Disabled()" type="submit" class="btn btn-primary" (click)="AddFilter()">Submit</button>
+              <div *ngIf="sendData" style="margin-left: 30px;">
+                <div class="spinner-border text-primary"></div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div #btnKeyPress (click)="AddFilter()">
+</div>

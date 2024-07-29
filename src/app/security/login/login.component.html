@@ -1,0 +1,52 @@
+<div
+  style="background-image: url('./assets/imagen_clinica.jpg');background-repeat: no-repeat; 
+  background-attachment: fixed;background-size: 100% 100%; height:100vh;">
+  <app-press-key-action [keypress]="['Enter']" [attrAction]="[btnKeyPress]"></app-press-key-action>
+  <div class="container-fluid">
+    <div class="row justify-content-around">
+      <div class="col-md-8">
+      </div>
+      <div class="col-md-4">
+        <div class="auth-box sfadeInDown">
+          <form #form>
+            <div class="form-group">
+              <input type="text" id="login" class="form-control form-control-lg" name="login"
+                [placeholder]="'Email'" [(ngModel)]="username">
+            </div>
+            <div class="form-group" style="position: relative;">
+              <span *ngIf="showPassword" (click)="showPassword = !showPassword" class='cursor-pointer eye-icon'>
+                <fa-icon [icon]="faEyeSlashIcon" [classes]="['text-muted']" size='lg'></fa-icon>
+              </span>
+              <span *ngIf="!showPassword" class='cursor-pointer eye-icon' (click)="showPassword = !showPassword">
+                <fa-icon [icon]="faEyeIcon" [classes]="['text-muted']" size='lg'></fa-icon>
+              </span>
+              <input [type]="[showPassword ? 'text' : 'password']" id="password" class="form-control form-control-lg" name="login"
+                [placeholder]="'Password'" [(ngModel)]="password" required maxlength="30">
+            </div>
+            <div class="d-flex">
+              <span class="spacer"></span>
+              <button #btnKeyPress (click)="submit()" [disabled]="!(username && password)" class="btn login-btn">
+                Sign in
+              </button>
+              <span class="ml-2" *ngIf="waitingResponse">
+                <div class="spinner-border text-primary"></div>
+              </span>
+              <span class="spacer"></span>
+
+            </div>
+            <div class="mt-3">
+              <h6 class="m-0 p-0" style="color: red;" *ngIf="message">
+                <fa-icon [icon]="faWarningIcon" size='lg' [classes]="['mr-1']"></fa-icon>
+                {{message}}
+              </h6>
+              <h6 class="m-0 p-0" style="color: red;" *ngIf="connection_error">
+                <fa-icon [icon]="faWarningIcon" size='lg' [classes]="['mr-1']"></fa-icon>
+                {{connection_error }}
+              </h6>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

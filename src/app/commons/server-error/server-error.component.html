@@ -1,0 +1,15 @@
+<span class='d-flex'>
+  <span class="spacer"></span>
+  <span class="d-block">
+    <span class="d-flex">
+      <span class="spacer"></span>
+      <fa-icon [icon]="exclamationIcon" [class]="['text-danger']" size="4x"></fa-icon>
+      <span class="spacer"></span>
+    </span>
+    <p class='text-center mt-1' *ngIf=" !error || (error.status !== 403 && error.code !== 403)">
+      {{ 'Ocurrió un problema recuperando información desde el servidor, sentimos las molestias que esto pueda causar.' }}</p>
+    <p class='text-center mt-1' *ngIf="error && (error.status === 403 || error.code === 403 )">
+      {{ 'Permisos insuficientes para realizar la acción solicitada' }}</p>
+  </span>
+  <span class="spacer"></span>
+</span>
