@@ -9,6 +9,7 @@ import { KeywordsListComponent } from './admin-keywords/keywords-list/keywords-l
 import { UploadListComponent } from './admin-upload/upload-list/upload-list.component';
 import { WhiteListListComponent } from './admin-white-list/white-list-list/white-list-list.component';
 import { AdminConfrontConfrontGenesComponent } from './admin-confront-confront-genes/admin-confront-confront-genes.component';
+import { UserGuideComponent } from './user-guide/user-guide.component';
 
 const administrationRoutes: Routes = [
   {
@@ -20,7 +21,8 @@ const administrationRoutes: Routes = [
        { path: 'uploads', component: UploadListComponent },
        { path: 'filters', component: FilterListComponent },
        { path: 'generated', component: FilterStatusListComponent },
-       { path: 'confront', component: AdminConfrontConfrontGenesComponent}
+       { path: 'confront', component: AdminConfrontConfrontGenesComponent},
+       { path: 'uguide', component: UserGuideComponent}
     ]
   }
 ];

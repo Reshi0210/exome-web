@@ -1,0 +1,45 @@
+<app-press-key-action [keypress]="['Enter']"></app-press-key-action>
+
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-12">
+      <div class="card">
+        <!-- Cabecera de la tarjeta de la guía del usuario -->
+        <div class="card-header d-flex align-items-center">
+          <h5 class="mb-0">
+            <fa-icon [icon]="faCogIcon"></fa-icon> User Guide
+          </h5>
+        </div>
+        
+        <!-- Contenido de la tarjeta con la guía del usuario -->
+        <div class="card-body">
+          <!-- Sección de introducción -->
+          <h6>Introduction</h6>
+          <p>Welcome to the user guide. Here you will find all the necessary information to use the application effectively.</p>
+
+          <!-- Sección de instrucciones con subsecciones -->
+          <h6>How to Use</h6>
+          <ol>
+            <li>
+              <strong>Navigation:</strong> Use the menu on the left to navigate through the different sections of the application.
+            </li>
+            <li>
+              <strong>Shortcut Keys:</strong> You can use <kbd>Enter</kbd> to submit forms or confirm actions.
+              <app-press-key-action [keypress]="['Enter']"></app-press-key-action>
+            </li>
+          </ol>
+
+          <!-- Sección adicional para ayuda -->
+          <h6>Help & Support</h6>
+          <p>If you encounter any issues, feel free to contact support or consult the FAQ section for further guidance.</p>
+        </div>
+
+        <!-- Pie de la tarjeta con botones de navegación -->
+        <div class="card-footer text-right">
+          <button class="btn btn-primary" style="margin-right: 20px;">Previous</button>
+          <button class="btn btn-primary" style="margin-left: 20px;">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

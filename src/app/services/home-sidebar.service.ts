@@ -153,6 +153,14 @@ export class HomeSidebarService {
       }
     );
 
+    adminSubMenu.submenus.push(
+      {
+        title: 'User Guide',
+        link: 'app/admin/uguide',
+        type: 'simple'
+      }
+    );
+
 
 
     return adminSubMenu.submenus.length === 0 ? null : adminSubMenu;

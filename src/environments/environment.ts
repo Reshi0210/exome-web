@@ -5,7 +5,7 @@
 // const url = 'http://localhost:8080/exome-Service';
 
 //  Local dev
- const url = 'http://localhost:9090';
+const url = 'http://localhost:9090';
 
 export const environment = {
   production: false,

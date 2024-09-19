@@ -41,7 +41,19 @@
               <div class="text-center mb-3">
                 <button class="btn btn-dark" (click)="confrontGenes()">Confront</button>
               </div>
-              <table class="table table-bordered table-hover table-sm">
+              <div *ngIf="loading" class="text-center">
+                <div class="spinner-border" role="status">
+                  <span class="sr-only">Loading...</span>
+                </div>
+                <div>This operation might take several minutes. Please do not leave the page.</div>
+              </div>
+              <div *ngIf="!loading && genes.length === 0" class="text-center mt-3">
+                No results found.
+              </div>
+              <div *ngIf="errorMessage" class="text-center text-danger mt-3">
+                {{ errorMessage }}
+              </div>
+              <table *ngIf="genes.length > 0" class="table table-bordered table-hover table-sm">
                 <thead class="thead-light">
                   <tr>
                     <th>Source</th>
@@ -53,12 +65,11 @@
                 </thead>
                 <tbody>
                   <tr *ngFor="let item of genes">
-                    <td>{{ item.source}}</td>
+                    <td>{{ item.source }}</td>
                     <td>{{ item.target }}</td>
                     <td>{{ item.distance }}</td>
                     <td>{{ item.pvalue }}</td>
                     <td>{{ item.medianRatio }}</td>
-                    
                   </tr>
                 </tbody>
               </table>

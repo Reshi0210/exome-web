@@ -17,6 +17,7 @@ import { UploadListComponent } from './admin-upload/upload-list/upload-list.comp
 import { FilterListComponent } from './admin-filter/filter-list/filter-list.component';
 import { FilterStatusListComponent } from './admin-filter-status/filter-status-list/filter-status-list.component';
 import { AdminConfrontConfrontGenesComponent } from './admin-confront-confront-genes/admin-confront-confront-genes.component';
+import { UserGuideComponent } from './user-guide/user-guide.component';
 
 
 @NgModule({
@@ -41,7 +42,8 @@ import { AdminConfrontConfrontGenesComponent } from './admin-confront-confront-g
     UploadListComponent,
     FilterListComponent,
     FilterStatusListComponent,
-    AdminConfrontConfrontGenesComponent
+    AdminConfrontConfrontGenesComponent,
+    UserGuideComponent
   ],
   entryComponents: [
     EmployeeEditComponent,
