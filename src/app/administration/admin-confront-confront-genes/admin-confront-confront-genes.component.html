@@ -8,6 +8,7 @@
           <h5 class='mb-0'>
             <fa-icon [icon]="faCogIcon"></fa-icon>
             Confront Genes
+          
           </h5>
         </div>
         <div class="card-body" style="padding: 20px;">
@@ -61,6 +62,8 @@
               <div *ngIf="errorMessage" class="text-center text-danger mt-3">
                 {{ errorMessage }}
               </div>
+              <button (click)="downloadExcel()" class="btn btn-success" *ngIf="genes.length > 0">Descargar Excel</button >
+                <!--
               <table *ngIf="genes.length > 0" class="table table-bordered table-hover table-sm">
                 <thead class="thead-light">
                   <tr>
@@ -80,7 +83,7 @@
                     <td>{{ item.medianRatio }}</td>
                   </tr>
                 </tbody>
-              </table>
+              </table> -->
             </div>
           </div>
         </div>

@@ -154,5 +154,33 @@ export class AdminConfrontConfrontGenesComponent implements OnInit, AfterViewIni
     }
   }
 
+  downloadExcel(): void {
+    // Definir los encabezados del Excel
+    const headers = ['Source', 'Target', 'Distance', 'P-value', 'Median Ratio'];
+
+    // Mapea los datos de `this.genes` para que se ajusten a los encabezados
+    const data = this.genes.map((gene) => [
+      gene.source,
+      gene.target,
+      gene.distance,
+      gene.pvalue,
+      gene.medianRatio
+    ]);
+
+    // Combina los encabezados con los datos
+    const wsData = [headers, ...data];
+
+    // Crea un libro de trabajo de Excel
+    const ws: XLSX.WorkSheet = XLSX.utils.aoa_to_sheet(wsData);
+    const wb: XLSX.WorkBook = XLSX.utils.book_new();
+
+    // Añade la hoja al libro
+    XLSX.utils.book_append_sheet(wb, ws, 'Resultados');
+
+    // Genera el archivo Excel y lo descarga
+    XLSX.writeFile(wb, 'resultado_genes.xlsx');
+  }
+
+
 
 }
