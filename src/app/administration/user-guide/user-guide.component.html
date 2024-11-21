@@ -18,17 +18,57 @@
           <p>Welcome to the user guide. Here you will find all the necessary information to use the application effectively.</p>
 
           <!-- Sección de instrucciones con subsecciones -->
-          <h6>How to Use</h6>
-          <ol>
-            <li>
-              <strong>Navigation:</strong> Use the menu on the left to navigate through the different sections of the application.
-            </li>
-            <li>
-              <strong>Shortcut Keys:</strong> You can use <kbd>Enter</kbd> to submit forms or confirm actions.
-              <app-press-key-action [keypress]="['Enter']"></app-press-key-action>
-            </li>
-          </ol>
-
+          <h6>USER GUIDE</h6>
+          
+          <!-- Subida de archivos WES -->
+          <h6>Uploading WES data files</h6>
+          <p>
+            The tool accepts tabular format input files containing previously called and annotated variants. Only .xlsx files can be uploaded. 
+            The user must define if WES data is in GRCh37.p13 or GRCh38.p14 coordinates. Only WES data files from the same human assembly can be used for the filtering.
+          </p>
+          <p>
+            WES data files must comprise the annotation fields: Gene Symbol, Gene Id (from HGNC), Chr, Position, Ref (reference nucleotide), Var (variant nucleotide), 
+            Patient Identification, Depth (number of total reads), Var/Depth (allele balance), Variant Effect and Existing Variation (rs number). 
+            The columns Patient Identification, Depth, and Var/Depth are added for each sample.
+          </p>
+          <img src="assets/1.jpg" alt="Descripción de la imagen">
+          
+          <!-- Pasos para aplicar filtros -->
+          <h6>Steps for filtering</h6>
+          <p>
+            The filters option lets you filter one or more WES files. The user must name the filter and select which samples are patient or patients (P), healthy controls (C), and consanguineous parents (CP).
+            For the datasets identified as patients (P), the user can select more than one in cases of siblings with the same pathology; healthy controls (C) can be WES from healthy donors or from patients with a pathology different from the patient being analysed. 
+          </p>
+          <p>
+            Finally, the consanguineous parents (CP) filter is used when there is a Trio WES (patient and parents) with consanguinity hypothesis. 
+            If CP samples are selected, the checkbox ‘Consanguineous hypothesis’ must also be selected. The software will filter to show only homozygous variants in P that are heterozygous variants in CP.
+          </p>
+          <p>
+            Several checkboxes can be used to filter the WES samples:
+          </p>
+          <ul>
+            <li>Remove reference variants in patients: This removes variants which are reference homozygous in the analysed patient.</li>
+            <li>Remove hom alt in controls: This removes homozygous variants in healthy controls.</li>
+            <li>Remove genes in the blacklist: This removes all variants of genes included in the blacklist.</li>
+            <li>Remove simple het variants common in controls: This removes heterozygous variants in patient and healthy donors.</li>
+            <li>Highlight compound het variants in pink: Highlights in pink the compound heterozygous variants.</li>
+            <li>Remove 3’ and 5’ UTR zones and remove synonymous: Removes variants in UTR or synonymous variants.</li>
+            <li>Match PID and II list and highlight in green: Highlights variants in green based on a PID and II list.</li>
+          </ul>
+          
+          <img src="assets/2.jpg" alt="Descripción de la imagen">
+          
+          <!-- Filtro aplicado -->
+          <h6>Filter performed</h6>
+          <p>
+            After submitting the required filter, the results are downloaded in the Filter Performed section in Excel format. 
+            The Excel spreadsheet contains columns for Gene Symbol, Gene Id, Chr, Position, Ref, Var, followed by three columns for each sample: Sample (patient identification), Depth, Var/Depth, Variant Effect, and Existing Variation.
+          </p>
+          <p>
+            The Excel file is ranked, with the first rows corresponding to genes existing in the green list (marked in green) and heterozygous compound variants (marked in pink).
+          </p>
+          <img src="assets/3.jpg" alt="Descripción de la imagen">
+          
           <!-- Sección adicional para ayuda -->
           <h6>Help & Support</h6>
           <p>If you encounter any issues, feel free to contact support or consult the FAQ section for further guidance.</p>
@@ -36,8 +76,7 @@
 
         <!-- Pie de la tarjeta con botones de navegación -->
         <div class="card-footer text-right">
-          <button class="btn btn-primary" style="margin-right: 20px;">Previous</button>
-          <button class="btn btn-primary" style="margin-left: 20px;">Next</button>
+          <!-- Puedes agregar aquí botones de navegación o acciones -->
         </div>
       </div>
     </div>

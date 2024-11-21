@@ -2,8 +2,9 @@ import { Component, OnInit, AfterViewInit } from '@angular/core';
 import { faPlusSquare, faPenSquare, faCog, faFilter, faEraser, faTimes } from '@fortawesome/free-solid-svg-icons';
 import * as bootstrap from 'bootstrap';
 import { GenesConfrontResponse } from 'src/app/models/genesConfrontResponse.model';
-import { GenesListDTO } from 'src/app/models/GenesListDTO.model';
+import { Request } from 'src/app/models/Request.model';
 import { AdminUsersService } from 'src/app/services/admin-users.service';
+import * as XLSX from 'xlsx';
 
 @Component({
   selector: 'app-admin-confront-confront-genes',
@@ -19,11 +20,16 @@ export class AdminConfrontConfrontGenesComponent implements OnInit, AfterViewIni
   faEraserIcon = faEraser;
 
   genes: GenesConfrontResponse[] = [];
-  listGenesDTO: GenesListDTO = new GenesListDTO();
+  request:Request= new Request();
   loading = false;
   errorMessage: string = '';
+  selectedFile: string = '';
+  coreGenes: string = ''; // Para almacenar la primera columna como cadena separada por comas
+  targetGenes:string='' // Para almacenar la primera columna como cadena separada por comas
 
   ngOnInit(): void {
+
+  
   }
 
   ngAfterViewInit(): void {
@@ -42,12 +48,6 @@ export class AdminConfrontConfrontGenesComponent implements OnInit, AfterViewIni
     const targetGenes = (document.getElementById('target') as HTMLTextAreaElement).value;
     const coreGenes = (document.getElementById('core') as HTMLTextAreaElement).value;
 
-    // Validate input
-    if (!this.validateGenes(targetGenes) || !this.validateGenes(coreGenes)) {
-      this.errorMessage = 'Invalid input. Genes must be in uppercase and separated by commas.';
-      this.loading = false;
-      return;
-    }
 
     // Convert text areas' values to lists
     const targetList = this.parseGenes(targetGenes);
@@ -56,10 +56,10 @@ export class AdminConfrontConfrontGenesComponent implements OnInit, AfterViewIni
     console.log("target", targetList);
     console.log("coreGenes", coreList);
 
-    this.listGenesDTO.core = coreList;
-    this.listGenesDTO.target = targetList;
+    this.request.sources= targetList;
+    this.request.targets=coreList
 
-    this.adminService.getConfrontedGenes(this.listGenesDTO).subscribe({
+    this.adminService.getConfrontedGenes(this.request).subscribe({
       next: (data) => {
         this.genes = data;
         this.loading = false; // Hide loading spinner
@@ -83,4 +83,76 @@ export class AdminConfrontConfrontGenesComponent implements OnInit, AfterViewIni
     const genes = input.split(',').map(gene => gene.trim());
     return genes.every(gene => /^[A-Z0-9]+$/.test(gene));
   }
+
+  onFileChange(event: any): void {
+    const file = event.target.files[0]; // Obtiene el primer archivo seleccionado
+    if (file) {
+      this.selectedFile = file.name; // Asigna el nombre del archivo a la variable selectedFile
+
+      // Usamos FileReader para leer el archivo
+      const reader = new FileReader();
+      reader.onload = (e: any) => {
+        const data = e.target.result;
+        const workbook = XLSX.read(data, { type: 'binary' });
+
+        // Leemos la primera hoja del archivo
+        const sheetName = workbook.SheetNames[0];
+        const sheet = workbook.Sheets[sheetName];
+
+        // Convertimos la hoja en un array de arrays
+        const rows = XLSX.utils.sheet_to_json(sheet, { header: 1 });
+
+        // Extraemos la primera columna (exceptuando la cabecera) y la convertimos en una cadena separada por comas
+        const firstColumn = rows
+          .slice(1) // Eliminamos la primera fila (cabecera)
+          .map((row: any) => row[0]) // Obtenemos solo la primera columna
+          .join(','); // Unimos los elementos con una coma
+
+        // Asignamos la cadena al textarea
+        this.coreGenes = firstColumn;
+
+        console.log(this.coreGenes)
+      };
+
+      // Leemos el archivo como un binario
+      reader.readAsBinaryString(file);
+    }
+  }
+
+  onFileChanget(event: any): void {
+    const file = event.target.files[0]; // Obtiene el primer archivo seleccionado
+    if (file) {
+      this.selectedFile = file.name; // Asigna el nombre del archivo a la variable selectedFile
+
+      // Usamos FileReader para leer el archivo
+      const reader = new FileReader();
+      reader.onload = (e: any) => {
+        const data = e.target.result;
+        const workbook = XLSX.read(data, { type: 'binary' });
+
+        // Leemos la primera hoja del archivo
+        const sheetName = workbook.SheetNames[0];
+        const sheet = workbook.Sheets[sheetName];
+
+        // Convertimos la hoja en un array de arrays
+        const rows = XLSX.utils.sheet_to_json(sheet, { header: 1 });
+
+        // Extraemos la primera columna (exceptuando la cabecera) y la convertimos en una cadena separada por comas
+        const firstColumn = rows
+          .slice(1) // Eliminamos la primera fila (cabecera)
+          .map((row: any) => row[0]) // Obtenemos solo la primera columna
+          .join(','); // Unimos los elementos con una coma
+
+        // Asignamos la cadena al textarea
+        this.targetGenes = firstColumn;
+
+        console.log(this.targetGenes)
+      };
+
+      // Leemos el archivo como un binario
+      reader.readAsBinaryString(file);
+    }
+  }
+
+
 }

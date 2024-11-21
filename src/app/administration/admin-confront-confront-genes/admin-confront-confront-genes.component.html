@@ -13,8 +13,12 @@
         <div class="card-body" style="padding: 20px;">
           <div class='row'>
             <div class='col-6'>
-              <label for="target">Target</label>
+              <label for="target"><b>Target-</b></label>
+              <input type="file" id="fileInput" (change)="onFileChanget($event)" />
+              <br>
+              <br>
               <textarea 
+              [(ngModel)]="targetGenes"
                 id="target" 
                 class="form-control" 
                 rows="5" 
@@ -24,8 +28,12 @@
               ></textarea>
             </div>
             <div class='col-6'>
-              <label for="core">Core</label>
-              <textarea 
+              <label for="core"><b>Core-</b></label>
+              <input type="file" id="fileInput" (change)="onFileChange($event)" />
+              <br>
+              <br>
+               <textarea 
+               [(ngModel)]="coreGenes" 
                 id="core" 
                 class="form-control" 
                 rows="5" 

@@ -31,6 +31,8 @@ export class FilterStatusListComponent implements OnInit, OnDestroy {
   loadingFilterExome: boolean;
   errorLoadingFilterExome: boolean;
   filterExomeSubscription: Subscription;
+  selectedItem:any;
+  selectedFilePath:string;
 
   itemsPerPage = 5;
   currentPage = 0;
@@ -166,5 +168,7 @@ export class FilterStatusListComponent implements OnInit, OnDestroy {
       }
     );
   }
+
+
 }
 

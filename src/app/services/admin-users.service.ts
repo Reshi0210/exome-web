@@ -13,7 +13,7 @@ import { Keyword } from '../models/keyword.model';
 import { Exome } from '../models/exome.model';
 import { FilterExome } from '../models/filterExome.model';
 import { Patient } from '../models/patient.model';
-import { GenesListDTO } from '../models/GenesListDTO.model';
+import { Request} from '../models/Request.model';
 import { GenesConfrontResponse } from '../models/genesConfrontResponse.model';
 
 @Injectable({
@@ -356,8 +356,8 @@ export class AdminUsersService {
         );
   }
 
-  getConfrontedGenes(genesListDTO:GenesListDTO): Observable<any> {
-    return this.http.post(environment.urls.getConfrontGenesList,genesListDTO);
+  getConfrontedGenes(request:Request): Observable<any> {
+    return this.http.post(environment.urls.getConfrontGenesList,request);
   }
 
 }
