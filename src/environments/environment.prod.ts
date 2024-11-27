@@ -47,6 +47,10 @@ const url = 'http://exome.es/exome-Service';
       
             /* Patient*/
             getFilterPatientList: url + '/api/patient',
+
+             /* ConFrontGenes*/
+        getConfrontGenesList: url + '/api/confront_genes',
+            
         },
         originName: 'Exome_APP'
       };

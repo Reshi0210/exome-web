@@ -51,6 +51,10 @@ function buildEnvironment(params) {
       
             /* Patient*/
             getFilterPatientList: url + '/api/patient',
+
+             /* ConFrontGenes*/
+        getConfrontGenesList: url + '/api/confront_genes',
+            
         },
         originName: 'Exome_APP'
       };
