@@ -1,8 +1,8 @@
 //  Production url
-// const url = 'http://exome.es/exome-Service';
+//  const url = 'http://exome.es/exome-Service';
 
 //  Local url
-// const url = 'http://localhost:8080/exome-Service';
+//const url = 'http://localhost:8080/exome-Service';
 
 //  Local dev
 const url = 'http://localhost:9090';
@@ -58,6 +58,9 @@ export const environment = {
 
         /* ConFrontGenes*/
         getConfrontGenesList: url + '/api/confront_genes',
+
+          /* Register*/
+          getRegisterUserUrl: url + '/register/create',
   }
 };
 

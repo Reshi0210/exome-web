@@ -10,9 +10,10 @@ import { UploadListComponent } from './admin-upload/upload-list/upload-list.comp
 import { WhiteListListComponent } from './admin-white-list/white-list-list/white-list-list.component';
 import { AdminConfrontConfrontGenesComponent } from './admin-confront-confront-genes/admin-confront-confront-genes.component';
 import { UserGuideComponent } from './user-guide/user-guide.component';
+import { RegisterComponent } from '../register/register.component';
 
 const administrationRoutes: Routes = [
-  {
+  { 
     path: '', component: AdminHomeComponent, children: [
        { path: 'employees', component: EmployeeListComponent },
        { path: 'white', component: WhiteListListComponent },
