@@ -21,6 +21,7 @@ export class LoginComponent implements OnInit, OnDestroy {
   waitingResponse: boolean;
   connection_error: string;
   showPassword: boolean;
+  registerUrl: string;
 
   redirectUrl: string;
   queryParamsSubscription: Subscription;
@@ -31,6 +32,8 @@ export class LoginComponent implements OnInit, OnDestroy {
     private route: ActivatedRoute,
     private loginService: LoginService,
     private messageService: MessageService) {
+
+       this.registerUrl = window.location.origin + '/register'
   }
 
   ngOnInit() {

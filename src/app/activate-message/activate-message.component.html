@@ -1,0 +1,41 @@
+<div class="container mt-5">
+    <!-- Cabecera -->
+    <div class="header text-center mb-4">
+      <h1>Exome System</h1>
+    </div>
+  
+    <!-- Mostrar spinner mientras se carga -->
+    <div *ngIf="loading" class="spinner">
+      <div class="spinner-border text-primary" role="status">
+        <span class="sr-only">Loading...</span>
+      </div>
+      <p class="mt-3">Activating your account...</p>
+    </div>
+  
+    <!-- Mostrar tarjeta de éxito -->
+    <div *ngIf="!loading && successMessage" class="card text-white bg-success mb-3" style="max-width: 20rem;">
+      <div class="card-header">
+        <i class="fas fa-check-circle"></i> Success
+      </div>
+      <div class="card-body">
+        <h5 class="card-title">Account Activated</h5>
+        <p class="card-text">{{ successMessage }}</p>
+      </div>
+    </div>
+  
+    <!-- Mostrar tarjeta de error -->
+    <div *ngIf="!loading && errorMessage" class="card text-white bg-danger mb-3" style="max-width: 20rem;">
+      <div class="card-header">
+        <i class="fas fa-times-circle"></i> Error
+      </div>
+      <div class="card-body">
+        <h5 class="card-title">Activation Failed</h5>
+        <p class="card-text">{{ errorMessage }}</p>
+      </div>
+    </div>
+  
+    <!-- Enlaces de acción -->
+    <div *ngIf="!loading && (errorMessage || successMessage)" class="action-links">
+      <a href="#" (click)="cancel()">Back to login</a>
+    </div>
+  </div>

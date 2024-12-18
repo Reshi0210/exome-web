@@ -3,10 +3,12 @@ import { RouterModule, Routes } from '@angular/router';
 import { NotFoundComponent } from './not-found/not-found.component';
 import { AuthGuard } from './security/auth-guard.service';
 import { RegisterComponent } from './register/register.component';
+import { ActivateMessageComponent } from './activate-message/activate-message.component';
 
 const appRoutes: Routes = [
 
   { path: 'register', component: RegisterComponent },
+  { path: 'message', component: ActivateMessageComponent },
   
   {
     path: 'app',

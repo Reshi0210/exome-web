@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { environment } from 'src/environments/environment';
 import { User } from '../models/user.model';
@@ -13,8 +13,13 @@ export class RegisterService {
   constructor(private http: HttpClient) { }
 
 
-  registerUser(user: UserDto): Observable<any>
-  {
+  registerUser(user: UserDto): Observable<any>{
     return this.http.post(environment.urls.getRegisterUserUrl, user)}
+
+
+    ActivateUser(token: string): Observable<any> { 
+      const params = new HttpParams().set('token', token);
+       return this.http.post(environment.urls.getActivaterUserUrl, null, { params });
+    }
    
 }

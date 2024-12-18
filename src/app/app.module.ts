@@ -14,13 +14,15 @@ import { httpInterceptorProviders } from './services/interceptors/interceptors.b
 import { ConfirmationModalComponent } from './services/confirmation-modal/confirmation-modal/confirmation-modal.component';
 import { NotFoundComponent } from './not-found/not-found.component';
 import { RegisterComponent } from './register/register.component';
+import { ActivateMessageComponent } from './activate-message/activate-message.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     ConfirmationModalComponent,
     NotFoundComponent,
-    RegisterComponent
+    RegisterComponent,
+    ActivateMessageComponent
   ],
   entryComponents: [ConfirmationModalComponent],
   imports: [

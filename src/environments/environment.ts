@@ -61,6 +61,7 @@ export const environment = {
 
           /* Register*/
           getRegisterUserUrl: url + '/register/create',
+          getActivaterUserUrl: url + '/register/activate',
   }
 };
 
