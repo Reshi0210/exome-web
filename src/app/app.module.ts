@@ -15,6 +15,8 @@ import { ConfirmationModalComponent } from './services/confirmation-modal/confir
 import { NotFoundComponent } from './not-found/not-found.component';
 import { RegisterComponent } from './register/register.component';
 import { ActivateMessageComponent } from './activate-message/activate-message.component';
+import { PasswordChangeRequestComponent } from './password-change-request/password-change-request.component';
+import { PassResetComponent } from './pass-reset/pass-reset.component';
 
 @NgModule({
   declarations: [
@@ -22,7 +24,9 @@ import { ActivateMessageComponent } from './activate-message/activate-message.co
     ConfirmationModalComponent,
     NotFoundComponent,
     RegisterComponent,
-    ActivateMessageComponent
+    ActivateMessageComponent,
+    PasswordChangeRequestComponent,
+    PassResetComponent
   ],
   entryComponents: [ConfirmationModalComponent],
   imports: [

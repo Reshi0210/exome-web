@@ -22,6 +22,7 @@ export class LoginComponent implements OnInit, OnDestroy {
   connection_error: string;
   showPassword: boolean;
   registerUrl: string;
+  forgotYourPassUrl:string
 
   redirectUrl: string;
   queryParamsSubscription: Subscription;
@@ -34,6 +35,7 @@ export class LoginComponent implements OnInit, OnDestroy {
     private messageService: MessageService) {
 
        this.registerUrl = window.location.origin + '/register'
+       this.forgotYourPassUrl = window.location.origin + '/pass-request'
   }
 
   ngOnInit() {

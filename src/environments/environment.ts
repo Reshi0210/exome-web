@@ -48,20 +48,25 @@ export const environment = {
      saveUploadExome: url + '/api/upload_exome' + '/saveupload',
      downloadExome: url + '/api/upload_exome' + '/download/',
 
-      /* Filter Exome */
-      getFilterExomePerformedList: url + '/api/filter_exome',
-      saveFilterExome: url + '/api/filter_exome',
-      downloadFilterExome: url + '/api/filter_exome' + '/download/',
+     /* Filter Exome */
+    getFilterExomePerformedList: url + '/api/filter_exome',
+    saveFilterExome: url + '/api/filter_exome',
+    downloadFilterExome: url + '/api/filter_exome' + '/download/',
 
-      /* Patient*/
-      getFilterPatientList: url + '/api/patient',
+    /* Patient*/
+    getFilterPatientList: url + '/api/patient',
 
-        /* ConFrontGenes*/
-        getConfrontGenesList: url + '/api/confront_genes',
+    /* ConFrontGenes*/
+    getConfrontGenesList: url + '/api/confront_genes',
 
-          /* Register*/
-          getRegisterUserUrl: url + '/register/create',
-          getActivaterUserUrl: url + '/register/activate',
+    /* Register*/
+     getRegisterUserUrl: url + '/register/create',
+     getActivaterUserUrl: url + '/register/activate',
+
+   /* pass-change*/
+    getPassChangeRequestUrl: url + '/register/reset-request',
+    getPassChangeUrl: url + '/register/reset',
+
   }
 };
 

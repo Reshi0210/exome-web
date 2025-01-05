@@ -21,5 +21,18 @@ export class RegisterService {
       const params = new HttpParams().set('token', token);
        return this.http.post(environment.urls.getActivaterUserUrl, null, { params });
     }
+
+
+    requestChangePass(email: string): Observable<any> { 
+      const params = new HttpParams().set('email', email);
+       return this.http.post(environment.urls.getPassChangeRequestUrl, null, { params });
+    }
+
+    passReset(pass: string, token: string): Observable<any> { 
+      const params = new HttpParams()
+        .set('newPassword', pass)
+        .set('token', token); 
+      return this.http.post(environment.urls.getPassChangeUrl, null, { params });
+    }
    
 }

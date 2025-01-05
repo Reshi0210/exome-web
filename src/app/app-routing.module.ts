@@ -4,11 +4,15 @@ import { NotFoundComponent } from './not-found/not-found.component';
 import { AuthGuard } from './security/auth-guard.service';
 import { RegisterComponent } from './register/register.component';
 import { ActivateMessageComponent } from './activate-message/activate-message.component';
+import { PasswordChangeRequestComponent } from './password-change-request/password-change-request.component';
+import { PassResetComponent } from './pass-reset/pass-reset.component';
 
 const appRoutes: Routes = [
 
   { path: 'register', component: RegisterComponent },
   { path: 'message', component: ActivateMessageComponent },
+  { path: 'pass-request', component: PasswordChangeRequestComponent},
+  { path: 'reset-password', component: PassResetComponent},
   
   {
     path: 'app',
