@@ -51,7 +51,12 @@ export class RegisterComponent  {
     this.registerService.registerUser(this.user).subscribe({
       next: (response) => {
         this.isLoading = false; // Detiene el spinner
+        if(response.code!=404){
         this.router.navigate(['/login']); // Redirige al login
+      }
+      else{
+        this.registrationError = response.backendMessage
+      }
       },
       error: (err) => {
         this.isLoading = false; // Detiene el spinner
