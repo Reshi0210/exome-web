@@ -54,6 +54,14 @@ function buildEnvironment(params) {
 
              /* ConFrontGenes*/
         getConfrontGenesList: url + '/api/confront_genes',
+
+          /* Register*/
+     getRegisterUserUrl: url + '/register/create',
+     getActivaterUserUrl: url + '/register/activate',
+
+   /* pass-change*/
+    getPassChangeRequestUrl: url + '/register/reset-request',
+    getPassChangeUrl: url + '/register/reset',
             
         },
         originName: 'Exome_APP'

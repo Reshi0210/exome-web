@@ -19,6 +19,7 @@ export class RegisterComponent  {
   email: string;
   password: string;
   confirmPassword: string;
+  
   registrationError: string;
   isSubmitted = false;
   isLoading: boolean = false;
@@ -35,7 +36,7 @@ export class RegisterComponent  {
   
     // Verifica que las contraseñas coincidan
     if (this.password !== this.confirmPassword) {
-      this.registrationError = 'Las contraseñas no coinciden.';
+      this.registrationError = 'The passwords do not match.';
       return;
     }
   
@@ -52,7 +53,8 @@ export class RegisterComponent  {
       next: (response) => {
         this.isLoading = false; // Detiene el spinner
         if(response.code!=404){
-        this.router.navigate(['/login']); // Redirige al login
+          alert("account create, check your Email")
+          this.router.navigate(['/login']); // Redirige al login
       }
       else{
         this.registrationError = response.backendMessage

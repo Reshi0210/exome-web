@@ -34,8 +34,10 @@ export class LoginComponent implements OnInit, OnDestroy {
     private loginService: LoginService,
     private messageService: MessageService) {
 
-       this.registerUrl = window.location.origin + '/register'
-       this.forgotYourPassUrl = window.location.origin + '/pass-request'
+      const contextPath = window.location.pathname.split('/')[1]; // Obtiene el contexto de la URL (primer segmento después de localhost:8080)
+
+      this.registerUrl = window.location.origin + '/' + contextPath + '/register';
+      this.forgotYourPassUrl = window.location.origin + '/' + contextPath + '/pass-request';
   }
 
   ngOnInit() {

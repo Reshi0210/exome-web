@@ -1,4 +1,4 @@
-const url = 'http://exome.es/exome-Service';
+const url = 'http://185.49.184.146:8080/exome-Service';
     export const environment = {
         production: true,
         urls: {
@@ -50,6 +50,14 @@ const url = 'http://exome.es/exome-Service';
 
              /* ConFrontGenes*/
         getConfrontGenesList: url + '/api/confront_genes',
+
+          /* Register*/
+     getRegisterUserUrl: url + '/register/create',
+     getActivaterUserUrl: url + '/register/activate',
+
+   /* pass-change*/
+    getPassChangeRequestUrl: url + '/register/reset-request',
+    getPassChangeUrl: url + '/register/reset',
             
         },
         originName: 'Exome_APP'

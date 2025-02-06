@@ -1,11 +1,11 @@
 //  Production url
-//  const url = 'http://exome.es/exome-Service';
+ //const url = 'http://exome.es/exome-Service';
 
 //  Local url
-//const url = 'http://localhost:8080/exome-Service';
+const url = 'http://localhost:8080/exome-Service';
 
 //  Local dev
-const url = 'http://localhost:9090';
+// const url = 'http://localhost:9090';
 
 export const environment = {
   production: false,

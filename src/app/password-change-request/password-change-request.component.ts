@@ -32,6 +32,7 @@ export class PasswordChangeRequestComponent   {
     this.registerService.requestChangePass(this.email).subscribe({
       next: (response) => {
         this.isLoading = false; // Detiene el spinner
+        alert("Check your Email")
         this.router.navigate(['/login']); // Redirige al login
       },
       error: (err) => {

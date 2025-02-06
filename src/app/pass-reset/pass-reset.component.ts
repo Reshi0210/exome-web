@@ -28,7 +28,7 @@ export class PassResetComponent  {
   
     // Verifica que las contraseñas coincidan
     if (this.password !== this.confirmPassword) {
-      this.errorMessage = 'Las contraseñas no coinciden.';
+      this.errorMessage = 'The passwords do not match.';
       return;
     }
   
@@ -52,6 +52,7 @@ export class PassResetComponent  {
         next: () => {
           this.isLoading = false;
           this.successMessage = 'Pass reseted successfully!';
+          alert("'Pass reseted successfully!'")
           this.router.navigate(['/login']);
         },
         error: (err) => {

@@ -27,7 +27,8 @@ const buildEnvironmentParams = {
   targetPath: 'src/environments/environment.prod.ts',
   // clinicBase: 'http://185.49.184.80:8080/exome-Service'
   // clinicBase: 'http://localhost:8080/exome-Service',
-  clinicBase: 'http://exome.es/exome-Service'
+ // clinicBase: 'http://exome.es/exome-Service'
+ clinicBase: 'http://185.49.184.146:8080/exome-Service'
 
 }
 
