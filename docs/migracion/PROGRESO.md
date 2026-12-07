@@ -33,7 +33,7 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 | F0.5 | Tag `pre-migracion-ng14` + rama `migracion/angular-22` | ✅ | 07/12/2026 | 9d09b7f | Tag sobre `master`; tag y rama subidos a `origin` |
 | F0.6 | Tests en verde | ✅ | 07/12/2026 | dbf0c65 | 43/43 (partida: 28 de 44 fallaban). Helper común `src/testing/test-helpers.ts`; `async`→`waitForAsync`, `TestBed.get`→`inject`; borrado el test obsoleto *should render title* de `AppComponent` |
 | F0.7 | Línea base registrada | ⬜ | | | ver "Métricas" |
-| F0.8 | Back local arrancado y accesible | ✅ | 07/12/2026 | HASH_F08 | `/home` → 200; login `admin@`/`user@prueba.local` → 200; contraseña mala → 401. CORS `*`. `environment.ts` (dev) apunta a `http://localhost:9090` |
+| F0.8 | Back local arrancado y accesible | ✅ | 07/12/2026 | 51256f7 | `/home` → 200; login `admin@`/`user@prueba.local` → 200; contraseña mala → 401. CORS `*`. `environment.ts` (dev) apunta a `http://localhost:9090` |
 
 ### F1 — Limpieza previa (Angular 14)
 | ID | Paso | Estado | Fecha | Commit | Notas |
