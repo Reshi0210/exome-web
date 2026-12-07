@@ -12,7 +12,7 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 | | |
 |---|---|
 | Fase / paso actual | **F0.7** (F0.8 hecho) |
-| Siguiente paso | F0.7 — Línea base registrada |
+| Siguiente paso | F0.7 — capturas de las pantallas principales; después F1.1 |
 | Rama de trabajo | `migracion/angular-22` |
 | Versión de Angular en la rama | 14.2.12 |
 | Último tag de migración | `pre-migracion-ng14` (9d09b7f, en `master`) |
@@ -32,7 +32,7 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 | F0.4 | Copia de seguridad / remoto git | ✅ | 07/12/2026 | 96d2dcf | `origin` = https://github.com/Reshi0210/exome-web (rama `master`) |
 | F0.5 | Tag `pre-migracion-ng14` + rama `migracion/angular-22` | ✅ | 07/12/2026 | 9d09b7f | Tag sobre `master`; tag y rama subidos a `origin` |
 | F0.6 | Tests en verde | ✅ | 07/12/2026 | dbf0c65 | 43/43 (partida: 28 de 44 fallaban). Helper común `src/testing/test-helpers.ts`; `async`→`waitForAsync`, `TestBed.get`→`inject`; borrado el test obsoleto *should render title* de `AppComponent` |
-| F0.7 | Línea base registrada | ⬜ | | | ver "Métricas" |
+| F0.7 | Línea base registrada | 🔄 | | | Métricas de build y tests ya tomadas (ver "Métricas"). Faltan las capturas de pantalla en `docs/migracion/capturas/ng14/` (las hace el usuario con `ng serve` + back local) |
 | F0.8 | Back local arrancado y accesible | ✅ | 07/12/2026 | 51256f7 | `/home` → 200; login `admin@`/`user@prueba.local` → 200; contraseña mala → 401. CORS `*`. `environment.ts` (dev) apunta a `http://localhost:9090` |
 
 ### F1 — Limpieza previa (Angular 14)
@@ -143,3 +143,4 @@ Añadir una línea por sesión o por paso (lo más reciente al final).
 | 07/12/2026 | F0.2, F0.5 | Node ya estaba en el PATH del sistema. Tag `pre-migracion-ng14` en `master` (9d09b7f) y rama `migracion/angular-22` creada; a partir de aquí todo va en esa rama. Siguiente: F0.6. |
 | 07/12/2026 | F0.6 | Tests en verde: 43/43 con `ng test --watch=false --browsers=ChromeHeadless`. Build prod sin cambios (776 kB). Siguiente: F0.7. |
 | 07/12/2026 | F0.8 | Back local OK en :9090. Entorno dev del front cambiado a `http://localhost:9090` (el resto de B1–B3 sigue en F2.1). `ng serve` compila. Pendiente F0.7: capturas. |
+| 07/12/2026 | F0.7 | Fin de sesión. App abierta en el navegador contra el back local. Al retomar: arrancar el back (:9090) y `ng serve`, hacer las capturas en `docs/migracion/capturas/ng14/`, cerrar F0.7 y seguir con F1.1. |
