@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TEST_IMPORTS, TEST_PROVIDERS, TEST_SCHEMAS } from '../../../testing/test-helpers';
 
 import { AdminConfrontConfrontGenesComponent } from './admin-confront-confront-genes.component';
 
@@ -8,6 +9,9 @@ describe('AdminConfrontConfrontGenesComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      imports: TEST_IMPORTS,
+      providers: TEST_PROVIDERS,
+      schemas: TEST_SCHEMAS,
       declarations: [ AdminConfrontConfrontGenesComponent ]
     })
     .compileComponents();
