@@ -1,0 +1,140 @@
+# Progreso de la migración Angular 14 → 22
+
+> **Leer esto primero al retomar.** El detalle de cada paso está en [PLAN_MIGRACION.md](PLAN_MIGRACION.md).
+> Actualizar este fichero **al empezar** un paso (🔄) y **al terminarlo** (✅ + commit), y añadir una línea a la bitácora.
+
+Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar por qué) · ⛔ bloqueado (explicar por qué)
+
+---
+
+## Estado actual
+
+| | |
+|---|---|
+| Fase / paso actual | **F0.1** (no se ha empezado ningún paso) |
+| Siguiente paso | F0.1 — Mover el proyecto a una ruta sin `!` |
+| Rama de trabajo | (por crear en F0.5) `migracion/angular-22` |
+| Versión de Angular en la rama | 14.2.12 |
+| Último tag de migración | — |
+| Ruta del proyecto | `C:\!!!!Rafa\proyectos\Exome-Web` (hay que cambiarla en F0.1) |
+| Bloqueos abiertos | Ninguno. Todas las preguntas al back respondidas (Q1–Q5). |
+
+---
+
+## Pasos
+
+### F0 — Preparación
+| ID | Paso | Estado | Fecha | Commit | Notas |
+|---|---|---|---|---|---|
+| F0.1 | Mover el proyecto a una ruta sin `!` | ⬜ | | | |
+| F0.2 | Node en el PATH | ⬜ | | | Node 26.14 está en `C:\Program Files\nodejs` |
+| F0.3 | Guardar los cambios pendientes de `master` | ⬜ | | | `home-sidebar.service.ts`, `deploy/exome-web.war` |
+| F0.4 | Copia de seguridad / remoto git | ⬜ | | | |
+| F0.5 | Tag `pre-migracion-ng14` + rama `migracion/angular-22` | ⬜ | | | |
+| F0.6 | Tests en verde | ⬜ | | | Partida: 44 specs, ~29 fallan |
+| F0.7 | Línea base registrada | ⬜ | | | ver "Métricas" |
+| F0.8 | Back local arrancado y accesible | ⬜ | | | `GET http://localhost:9090/home` |
+
+### F1 — Limpieza previa (Angular 14)
+| ID | Paso | Estado | Fecha | Commit | Notas |
+|---|---|---|---|---|---|
+| F1.1 | Quitar `angular2-draggable`, `ng2-file-upload`, `npm`, `i` | ⬜ | | | |
+| F1.2 | Ordenar `package.json` (gulp a devDependencies) | ⬜ | | | |
+| F1.3 | Sustituir `angular-notifier` (mantener API de `MessageService`) | ⬜ | | | |
+| F1.4 | Sustituir `@auth0/angular-jwt` | ⬜ | | | |
+| F1.5 | Eliminar pantalla *Confront genes*, su servicio, modelos y `xlsx` | ⬜ | | | decidido 07/12/2026 (ver "Decisiones") |
+| F1.6 | Quitar `entryComponents` | ⬜ | | | |
+| F1.7 | `AuthGuard` con `state.url` | ⬜ | | | |
+| F1.8 | Última 14.x (core 14.3 / CLI 14.2) | ⬜ | | | |
+
+### F2 — Adaptación al backend migrado (Angular 14)
+| ID | Paso | Estado | Fecha | Commit | Notas |
+|---|---|---|---|---|---|
+| F2.1 | Entorno `apiUrl` + rutas + plantilla gulp (B1–B3) | ⬜ | | | prod sin cambios: `http://185.49.184.146:8080/exome-Service` (Q1) |
+| F2.2 | Sesión: caducidad `exp` (B4–B5) | ⬜ | | | |
+| F2.3 | Interceptor de errores 401/403/texto/Blob (B6–B7) | ⬜ | | | |
+| F2.4 | Guard de rol para *Users* (B15) | ⬜ | | | |
+| F2.5 | Subida: `.xlsx`, tamaño, polling, sin `onclick` (B11–B12) | ⬜ | | | |
+| F2.6 | Filtros: polling + validación numérica de umbrales (B12, B14) | ⬜ | | | Q2: el back usa los umbrales → mantener la pantalla |
+| F2.7 | Descargas sin `file-saver` (B13) | ⬜ | | | |
+| F2.8 | Modelos tipados (B17) | ⬜ | | | |
+| F2.9 | Smoke test completo + tag `mig-ng14-backend-ok` | ⬜ | | | |
+
+### U — Saltos de versión
+| ID | Salto | Estado | Fecha | Commit / tag | Notas |
+|---|---|---|---|---|---|
+| U15 | 14 → 15 (ngb 14, fa 0.12) | ⬜ | | | |
+| U16 | 15 → 16 (ngb 15, fa 0.13) | ⬜ | | | |
+| U17 | 16 → 17 (ngb 16, fa 0.14) | ⬜ | | | |
+| U18 | 17 → 18 (ngb 17, fa 0.15, builder esbuild + gulp) | ⬜ | | | |
+| U19 | 18 → 19 (ngb 18, fa 1.x, `standalone: false`) | ⬜ | | | |
+| U20 | 19 → 20 (ngb 19, fa 2.x/3.x) | ⬜ | | | |
+| U21 | 20 → 21 (ngb 20, fa 4.x) | ⬜ | | | |
+| U22 | 21 → 22 (ngb 21, fa 5.x) | ⬜ | | | |
+
+### F3 — Cierre y despliegue
+| ID | Paso | Estado | Fecha | Commit | Notas |
+|---|---|---|---|---|---|
+| F3.1 | Build del WAR con la nueva salida | ⬜ | | | |
+| F3.2 | Prueba en Tomcat + enlaces de correo | ⬜ | | | |
+| F3.3 | Merge a `master` + tag `v2.0.0-angular22` | ⬜ | | | |
+| F3.4 | README actualizado | ⬜ | | | |
+
+### F4 — Modernización (opcional)
+| ID | Paso | Estado | Fecha | Commit | Notas |
+|---|---|---|---|---|---|
+| F4.1 | Control flow `@if/@for` | ⬜ | | | |
+| F4.2 | Standalone + `bootstrapApplication` | ⬜ | | | |
+| F4.3 | Interceptores/guards funcionales, `inject()` | ⬜ | | | |
+| F4.4 | Partir `AdminUsersService`, unificar black/white list | ⬜ | | | |
+| F4.5 | Lista paginada genérica | ⬜ | | | |
+| F4.6 | `takeUntilDestroyed` / signals | ⬜ | | | |
+| F4.7 | `strict` en tsconfig | ⬜ | | | |
+| F4.8 | Quitar Angular Material (sidenav → offcanvas) | ⬜ | | | |
+| F4.9 | Vitest + tests de servicios | ⬜ | | | |
+| F4.10 | Cliente generado desde OpenAPI | ⬜ | | | |
+
+---
+
+## Métricas (para comparar en cada salto)
+
+| Momento | Angular | Build dev | Build prod | Bundle inicial prod | Tests (ok/total) | Warnings relevantes |
+|---|---|---|---|---|---|---|
+| Análisis 07/12/2026 (copia en ruta sin `!`) | 14.2.12 | ✅ | ✅ | 776 kB (173 kB transferidos) | ~15/44 | budget inicial > 500 kB; `file-saver` CommonJS |
+
+---
+
+## Decisiones
+
+| Fecha | Decisión | Motivo |
+|---|---|---|
+| 07/12/2026 | Versión destino: Angular 22 (último estable en npm: 22.3.2) | Petición de "versión más reciente" |
+| 07/12/2026 | Adaptar al back nuevo (F2) **antes** de subir versiones | Tener una versión funcional contra el back nuevo con la que comparar cada salto |
+| 07/12/2026 | Un salto de versión mayor por paso, con tag por versión | `ng update` solo migra entre mayores consecutivas; permite parar y retomar |
+| 07/12/2026 | Versión destino Angular 22 **confirmada** por el usuario | — |
+| 07/12/2026 | **Eliminar la pantalla *Confront genes*** (`admin-confront-confront-genes/`, ruta `confront`, entrada comentada del menú, `getConfrontedGenes` y URL `getConfrontGenesList` en entornos y plantilla gulp, modelos `Request`, `GenesConfrontResponse`, `Page`, dependencia `xlsx` y el `import * as bootstrap`) | Pantalla oculta, endpoint público y `xlsx` 0.18.5 vulnerable |
+| 07/12/2026 | Mantener la pantalla de umbrales de filtros | El back usa `depth_1`, `var_depth_1`, `var_depth_2`, `depth_2` (Q2) |
+
+---
+
+## Preguntas abiertas al backend
+
+| # | Pregunta | Respuesta | Fecha |
+|---|---|---|---|
+| Q1 | URL y context path del back en producción | **No cambia:** `http://185.49.184.146:8080/exome-Service` (mismo Tomcat, WAR `exome-Service.war`, sin Docker). Local: `http://localhost:9090` sin context path. | 07/12/2026 |
+| Q2 | ¿Usa el back `depth_1`, `var_depth_1`, `var_depth_2`, `depth_2`? | **Sí**, dentro del mismo objeto del filtro. Número o string numérico; los enteros se truncan; si falta o no es número → valor por defecto. Detalle en PLAN §3, B14. | 07/12/2026 |
+| Q3 | ¿Se protege o se mueve `GET /main/getUser/{id}`? (lo usa la edición de usuarios) | **Se deja tal cual por ahora.** El front sigue usando `/main/getUser/{id}`. | 07/12/2026 |
+| Q4 | ¿Se harán los temas abiertos de la sección 9 del doc del back (URL del front por variable, `Content-Disposition`, errores JSON, `newPassword` en el cuerpo)? | **No cambia nada en el back de momento.** El front trabaja con el contrato actual: errores en texto plano (302/404/500), email repetido con HTTP 200, nombre de descarga puesto por el front, `newPassword` en la query, URLs de los correos fijas a prod. | 07/12/2026 |
+| Q5 | Como el front elimina *Confront genes*, ¿se elimina `POST /api/confront_genes` (público) en el back? | **El back lo mantiene por ahora**; el front lo elimina igualmente (F1.5). | 07/12/2026 |
+
+---
+
+## Bitácora
+
+Añadir una línea por sesión o por paso (lo más reciente al final).
+
+| Fecha | Paso | Qué se hizo / dónde se quedó |
+|---|---|---|
+| 07/12/2026 | — | Análisis del repo y redacción del plan (`docs/migracion/`). Comprobado: build falla por `!` en la ruta; en una copia sin `!` compila (dev y prod) con Node 26; ~29 de 44 tests fallan por falta de providers. Ningún cambio en el código. |
+| 07/12/2026 | — | Usuario confirma Angular 22 y eliminar *Confront genes*. Back responde Q1 (URL prod sin cambios) y Q2 (umbrales sí se usan). Solo documentación actualizada. |
+| 07/12/2026 | — | Back responde Q3 (getUser sin cambios), Q4 (sin cambios en el back de momento) y Q5 (mantiene `/api/confront_genes`; el front lo elimina). Sin bloqueos. Solo documentación. |
