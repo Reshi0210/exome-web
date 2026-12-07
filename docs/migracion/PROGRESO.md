@@ -12,7 +12,7 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 | | |
 |---|---|
 | Fase / paso actual | **F0.2** |
-| Siguiente paso | F0.2 — Node en el PATH |
+| Siguiente paso | F0.2 — Node en el PATH (F0.4 ya hecho) |
 | Rama de trabajo | (por crear en F0.5) `migracion/angular-22` |
 | Versión de Angular en la rama | 14.2.12 |
 | Último tag de migración | — |
@@ -29,7 +29,7 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 | F0.1 | Mover el proyecto a una ruta sin `!` | ✅ | 07/12/2026 | — | Movido a `C:\Exome-Web` (sin commit: es la carpeta) |
 | F0.2 | Node en el PATH | ⬜ | | | Node 26.14 está en `C:\Program Files\nodejs` |
 | F0.3 | Guardar los cambios pendientes de `master` | ✅ | 07/12/2026 | 06c8da0 | `home-sidebar.service.ts`, `deploy/exome-web.war` + docs de migración |
-| F0.4 | Copia de seguridad / remoto git | ⬜ | | | |
+| F0.4 | Copia de seguridad / remoto git | ✅ | 07/12/2026 | 96d2dcf | `origin` = https://github.com/Reshi0210/exome-web (rama `master`) |
 | F0.5 | Tag `pre-migracion-ng14` + rama `migracion/angular-22` | ⬜ | | | |
 | F0.6 | Tests en verde | ⬜ | | | Partida: 44 specs, ~29 fallan |
 | F0.7 | Línea base registrada | ⬜ | | | ver "Métricas" |
@@ -139,3 +139,4 @@ Añadir una línea por sesión o por paso (lo más reciente al final).
 | 07/12/2026 | — | Usuario confirma Angular 22 y eliminar *Confront genes*. Back responde Q1 (URL prod sin cambios) y Q2 (umbrales sí se usan). Solo documentación actualizada. |
 | 07/12/2026 | — | Back responde Q3 (getUser sin cambios), Q4 (sin cambios en el back de momento) y Q5 (mantiene `/api/confront_genes`; el front lo elimina). Sin bloqueos. Solo documentación. |
 | 07/12/2026 | F0.1, F0.3 | Proyecto ya en `C:\Exome-Web`. Commit 06c8da0 en `master` con los cambios pendientes (menú *Confront genes* comentado, WAR) y la documentación. Siguiente: F0.2. |
+| 07/12/2026 | F0.4 | Commits reescritos con autor Rafa. Remoto `origin` añadido y `master` subido a GitHub (Reshi0210/exome-web). |
