@@ -31,7 +31,7 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 | F0.3 | Guardar los cambios pendientes de `master` | ✅ | 07/12/2026 | 06c8da0 | `home-sidebar.service.ts`, `deploy/exome-web.war` + docs de migración |
 | F0.4 | Copia de seguridad / remoto git | ✅ | 07/12/2026 | 96d2dcf | `origin` = https://github.com/Reshi0210/exome-web (rama `master`) |
 | F0.5 | Tag `pre-migracion-ng14` + rama `migracion/angular-22` | ✅ | 07/12/2026 | 9d09b7f | Tag sobre `master`; tag y rama subidos a `origin` |
-| F0.6 | Tests en verde | ✅ | 07/12/2026 | HASH_F06 | 43/43 (partida: 28 de 44 fallaban). Helper común `src/testing/test-helpers.ts`; `async`→`waitForAsync`, `TestBed.get`→`inject`; borrado el test obsoleto *should render title* de `AppComponent` |
+| F0.6 | Tests en verde | ✅ | 07/12/2026 | dbf0c65 | 43/43 (partida: 28 de 44 fallaban). Helper común `src/testing/test-helpers.ts`; `async`→`waitForAsync`, `TestBed.get`→`inject`; borrado el test obsoleto *should render title* de `AppComponent` |
 | F0.7 | Línea base registrada | ⬜ | | | ver "Métricas" |
 | F0.8 | Back local arrancado y accesible | ⬜ | | | `GET http://localhost:9090/home` |
 
