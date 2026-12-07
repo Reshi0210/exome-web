@@ -11,7 +11,7 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 
 | | |
 |---|---|
-| Fase / paso actual | **F0.7** |
+| Fase / paso actual | **F0.7** (F0.8 hecho) |
 | Siguiente paso | F0.7 — Línea base registrada |
 | Rama de trabajo | `migracion/angular-22` |
 | Versión de Angular en la rama | 14.2.12 |
@@ -33,7 +33,7 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 | F0.5 | Tag `pre-migracion-ng14` + rama `migracion/angular-22` | ✅ | 07/12/2026 | 9d09b7f | Tag sobre `master`; tag y rama subidos a `origin` |
 | F0.6 | Tests en verde | ✅ | 07/12/2026 | dbf0c65 | 43/43 (partida: 28 de 44 fallaban). Helper común `src/testing/test-helpers.ts`; `async`→`waitForAsync`, `TestBed.get`→`inject`; borrado el test obsoleto *should render title* de `AppComponent` |
 | F0.7 | Línea base registrada | ⬜ | | | ver "Métricas" |
-| F0.8 | Back local arrancado y accesible | ⬜ | | | `GET http://localhost:9090/home` |
+| F0.8 | Back local arrancado y accesible | ✅ | 07/12/2026 | HASH_F08 | `/home` → 200; login `admin@`/`user@prueba.local` → 200; contraseña mala → 401. CORS `*`. `environment.ts` (dev) apunta a `http://localhost:9090` |
 
 ### F1 — Limpieza previa (Angular 14)
 | ID | Paso | Estado | Fecha | Commit | Notas |
@@ -142,3 +142,4 @@ Añadir una línea por sesión o por paso (lo más reciente al final).
 | 07/12/2026 | F0.4 | Commits reescritos con autor Rafa. Remoto `origin` añadido y `master` subido a GitHub (Reshi0210/exome-web). |
 | 07/12/2026 | F0.2, F0.5 | Node ya estaba en el PATH del sistema. Tag `pre-migracion-ng14` en `master` (9d09b7f) y rama `migracion/angular-22` creada; a partir de aquí todo va en esa rama. Siguiente: F0.6. |
 | 07/12/2026 | F0.6 | Tests en verde: 43/43 con `ng test --watch=false --browsers=ChromeHeadless`. Build prod sin cambios (776 kB). Siguiente: F0.7. |
+| 07/12/2026 | F0.8 | Back local OK en :9090. Entorno dev del front cambiado a `http://localhost:9090` (el resto de B1–B3 sigue en F2.1). `ng serve` compila. Pendiente F0.7: capturas. |

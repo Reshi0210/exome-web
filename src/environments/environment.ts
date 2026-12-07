@@ -1,11 +1,11 @@
 //  Production url
  //const url = 'http://exome.es/exome-Service';
 
-//  Local url
-const url = 'http://localhost:8080/exome-Service';
+//  Local url (Tomcat antiguo)
+// const url = 'http://localhost:8080/exome-Service';
 
-//  Local dev
-// const url = 'http://localhost:9090';
+//  Local dev (back Spring Boot 3.5)
+const url = 'http://localhost:9090';
 
 export const environment = {
   production: false,
