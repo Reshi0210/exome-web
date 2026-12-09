@@ -5,6 +5,9 @@ necesita saber del backend para conectarse bien: URLs, autenticacion, endpoints,
 y los cambios de la migracion del backend que afectan al front.
 
 Todo lo marcado con ✅ se comprobo con la app arrancada el 07/12/2026 (backend en `master`, commit `b051c23`).
+**Actualizado 09/12/2026** (backend en `master`, commit `c0acdf7`): el backend pasa a **Spring Boot 4.2.0** y deja el
+Tomcat externo. Se volvio a comprobar todo comparando con la version anterior: **la API no cambia** (mismas rutas,
+mismo JSON, mismos codigos, mismo CORS). Lo nuevo esta en la seccion 1 (despliegue) y en la seccion 2, punto 0.
 
 ---
 
@@ -12,18 +15,35 @@ Todo lo marcado con ✅ se comprobo con la app arrancada el 07/12/2026 (backend 
 
 | Cosa | Valor |
 |---|---|
-| Backend | Java 25 + Spring Boot 3.5.16 + Spring Security 6 + Hibernate 6, BD MariaDB 10.4 |
+| Backend | Java 25 + Spring Boot 4.2.0 + Spring Security 7 + Hibernate 7, BD MariaDB 10.4 (desde 09/12/2026; antes Boot 3.5.16: mismo JSON, mismos codigos) |
 | URL base en local | `http://localhost:9090` (sin context path) |
-| URL base desplegado en Tomcat externo | `http://<host>:<puerto>/<nombre-del-war>` (el context path es el nombre del WAR) → **confirmar** |
+| URL base en produccion | `http://185.49.184.146:8080/exome-Service` (**sin cambios**) |
+| URL del front en produccion | `http://185.49.184.146:8080/exome-web` (**sin cambios**) |
 | Formato | JSON (`Content-Type: application/json`), salvo errores y algunos endpoints que devuelven **texto plano** |
 | Autenticacion | JWT en cabecera `Authorization: Bearer <token>` |
 | Caducidad del token | **24 horas** |
 | CORS | Abierto: `Access-Control-Allow-Origin: *` ✅ (sin cookies ni credenciales) |
 | Documentacion viva | Swagger UI: `http://localhost:9090/swagger-ui.html` · OpenAPI JSON: `http://localhost:9090/v3/api-docs` |
 
-**URL de produccion:** el front de produccion esta en `http://185.49.184.146:8080/exome-web`. La URL del backend
-en ese servidor no aparece en el repo del back: buscarla en el `environment.prod` del front actual y confirmar
-el nombre con el que se despliega el WAR. Si se usa Docker, el backend escucha en el puerto **9090** en la raiz (`/`).
+### Despliegue en produccion (nuevo desde el 09/12/2026)
+Ya **no hay Tomcat externo**. En el servidor queda asi:
+
+```
+navegador ──► nginx :8080 ─┬─ /exome-web/      → ficheros estaticos del front (/var/www/exome-web/)
+                           └─ /exome-Service/  → backend Spring Boot (java -jar, 127.0.0.1:9090)
+```
+
+Para el codigo del front **no cambia nada**: las URLs publicas son las mismas, y el CORS tambien. Lo que si cambia
+es **como se despliega el front**:
+- **Build:** `ng build --configuration production --base-href /exome-web/` (la base tiene que ser `/exome-web/`, con las dos barras).
+- **Copia:** el contenido de la carpeta del build (la que tiene `index.html`; en Angular 17+ suele ser `dist/<proyecto>/browser/`)
+  va a **`/var/www/exome-web/`** en el servidor. Ya no se empaqueta como WAR ni se copia al Tomcat.
+- **Rutas del router:** nginx devuelve `index.html` para cualquier ruta de `/exome-web/` que no sea un fichero. Por eso
+  funcionan los enlaces directos sin `#` (por ejemplo `/exome-web/message?token=...` y `/exome-web/reset-password?token=...`,
+  que llegan por correo) y recargar la pagina en cualquier ruta. El router puede usar rutas normales (`PathLocationStrategy`);
+  si el front usa `#` (`useHash: true`), tambien funciona.
+- No hace falta proxy ni ningun cambio en `environment.prod.ts`: sigue apuntando a `http://185.49.184.146:8080/exome-Service`.
+- La configuracion de nginx esta en el repositorio del back: `deploy/nginx-exome.conf`.
 
 ---
 
@@ -31,8 +51,15 @@ el nombre con el que se despliega el WAR. Si se usa Docker, el backend escucha e
 
 Revisar esto primero: son los puntos que pueden romper un front que antes funcionaba.
 
-1. **Una barra final en la URL ya no funciona.** Spring 6 ya no trata `/api/keywords/` como `/api/keywords`.
-   ✅ Comprobado: `GET /api/keywords/` → **500**, `GET /api/keywords` → 200.
+0. **Subida a Spring Boot 4.2.0 (09/12/2026): no hay que cambiar nada en el front.** ✅ Se arranco la version anterior
+   y la nueva contra la misma BD y se compararon las respuestas: login (correcto, contraseña mala, usuario inexistente),
+   token malo o ausente (401), usuario normal en `/admin` (403), todos los listados, crear/editar/borrar usuarios
+   y keywords, keyword repetida (302) y CORS (preflight, 200, 401 y 403). **Mismos codigos, mismo JSON (con los campos
+   en el mismo orden) y mismas cabeceras CORS.** Lo unico que cambio es el texto del 500 que sale al pedir una ruta
+   que no existe (ver punto 1). El front no deberia depender de ese texto.
+1. **Una barra final en la URL ya no funciona.** Spring 6/7 ya no trata `/api/keywords/` como `/api/keywords`.
+   ✅ Comprobado: `GET /api/keywords/` → **500**, `GET /api/keywords` → 200. El cuerpo del 500 es un texto como
+   `No static resource api/keywords for request '/api/keywords/'.` (antes de Boot 4 terminaba en `api/keywords.`).
    → Revisar todas las llamadas del front y **quitar las barras finales** (ojo con URLs montadas como `base + '/'`).
 2. **Ahora los tokens caducan a las 24 horas.** Antes, por un bug, no caducaban nunca.
    → El front necesita un **interceptor global**: ante un **401**, borrar el token guardado y llevar al login.
@@ -105,6 +132,8 @@ usuarios normales, no funcionara: hay que hablarlo y cambiarlo en el backend.
 {"timestamp":"2026-12-07T14:55:53.419+00:00","status":403,"error":"Forbidden","path":"/admin/getRoles"}
 ```
 Ojo: los 401 del **login** son texto plano (ver tabla de arriba), no este JSON.
+En produccion, `path` incluye el prefijo (`"/exome-Service/api/keywords"`). ✅ Los 401 y 403 llevan
+`Access-Control-Allow-Origin: *`, asi que el interceptor del front puede leer el codigo (no sale como error de CORS).
 
 ---
 
@@ -268,6 +297,23 @@ Cuerpo del POST (`controls`, `patients`, `parents` y `filters` son **obligatorio
   `prime-utr-variant`, `synonymous-variant`, `var-depth-0`, `high-var-depth-control`, `heterozigote-simple`,
   `heterozigote-comp`, `genecards`, `mousemine`. Solo se aplican los `checked: true`, ordenados por `priority`.
 - `priority` tiene que ser un **numero entero** (no un string).
+- **Umbrales:** tres filtros leen campos extra **dentro del mismo objeto del filtro**, al lado de `name`/`checked`/`priority`.
+  Si un campo falta, o no es un numero, se usa el valor por defecto. Los enteros se truncan (`7.9` → `7`).
+
+  | Filtro | Campo | Tipo | Por defecto | Uso |
+  |---|---|---|---|---|
+  | `high-var-depth-control` | `depth_1` | entero | 7 | la variante se quita si algun **control** tiene (`var_depth == 1` y `depth >= depth_1`) ... |
+  | | `var_depth_2` | decimal | 0.9 | ... o (`var_depth >= var_depth_2` |
+  | | `depth_2` | entero | 20 | y `depth >= depth_2`) |
+  | `heterozigote-simple` | `var_depth_1` | decimal | 0.3 | heterocigoto si `var_depth_1 <= var_depth <= var_depth_2` |
+  | | `var_depth_2` | decimal | 0.7 | |
+  | | `depth_1` | entero | 20 | y `depth >= depth_1` |
+  | `heterozigote-comp` | `var_depth_1` | decimal | 0.2 | igual que el simple |
+  | | `var_depth_2` | decimal | 0.9 | |
+  | | `depth_1` | entero | 7 | |
+
+  Ejemplo: `{ "name": "heterozigote-simple", "checked": true, "priority": 4, "var_depth_1": 0.3, "var_depth_2": 0.7, "depth_1": 20 }`.
+  Se aceptan como numero o como string numerico. Los umbrales se guardan en `params`, asi que se ven al volver a abrir el filtro.
 - Tambien se procesa **en segundo plano** → polling del listado:
 
   | status | significado |
@@ -357,7 +403,11 @@ export interface FilterExome {
   partFilePath: string;              // idem
 }
 
-export interface FilterItem { name: string; checked: boolean; priority: number; }
+export interface FilterItem {
+  name: string; checked: boolean; priority: number;
+  // umbrales opcionales (solo high-var-depth-control, heterozigote-simple, heterozigote-comp)
+  depth_1?: number; depth_2?: number; var_depth_1?: number; var_depth_2?: number;
+}
 export interface FilterRequest {
   title?: string;
   controls: number[]; patients: number[]; parents: number[];
@@ -404,7 +454,14 @@ this.http.get(`${api}/api/filter_exome/download/${f.id}`, { responseType: 'blob'
 
 ## 9. Temas abiertos en el backend (se pueden cambiar si el front lo necesita)
 
-Pendientes de decidir, **no estan hechos**:
+**Decision (07/12/2026): la API del backend no cambia mientras dura la migracion del front.** Estos puntos se
+analizaran cuando el front este migrado. El front tiene que trabajar con el comportamiento actual, tal como se
+describe en este documento. (La subida a Spring Boot 4 y el cambio de servidor del 09/12 respetan esta decision:
+no cambian la API.)
+- `GET /main/getUser/{id}`: se queda como esta (publico, misma ruta).
+- `POST /api/confront_genes`: se queda en el back, aunque el front deje de usarlo.
+
+Lista de puntos para cuando se analicen:
 1. **Rutas del front en los correos fijas en el codigo** (`frontend.message.base.url` / `frontend.pass.base.url`):
    pasarlas a una variable de entorno (p. ej. `FRONTEND_URL`) para que en local apunten a `localhost:4200`.
 2. **Exponer `Content-Disposition`** por CORS y añadir `.xlsx` al nombre del fichero descargado.
@@ -425,7 +482,7 @@ Pendientes de decidir, **no estan hechos**:
 
 ## 10. Checklist para conectar el front migrado
 
-- [ ] `environment.ts` → `apiUrl = 'http://localhost:9090'`; `environment.prod.ts` → URL real del back (confirmar context path).
+- [ ] `environment.ts` → `apiUrl = 'http://localhost:9090'`; `environment.prod.ts` → `http://185.49.184.146:8080/exome-Service` (sin cambios).
 - [ ] Ninguna URL de la API termina en `/`.
 - [ ] Interceptor que añade `Authorization: Bearer <token>` a todas las peticiones menos login y registro.
 - [ ] Interceptor de errores: 401 → logout + login; 403 → aviso; errores en texto plano → `error.error`.
@@ -439,9 +496,18 @@ Pendientes de decidir, **no estan hechos**:
 - [ ] Listados: leer la clave correcta de cada endpoint (`uploadexome`, `filterexome`, `patients`, ...) y `total`.
 - [ ] Menu de admin segun `roles` del JWT.
 - [ ] Probarlo todo con Swagger abierto al lado: `http://localhost:9090/swagger-ui.html`.
+- [ ] Build de produccion con `--base-href /exome-web/` y copia del contenido del build a `/var/www/exome-web/` (seccion 1).
+- [ ] Probar en produccion un enlace directo: abrir `http://185.49.184.146:8080/exome-web/message?token=x` en una pestaña nueva
+      tiene que cargar la pantalla de activacion del front, no un 404.
 
 ### Arrancar el backend en local
+- El backend esta en la rama `master` del repo del back (commit `c0acdf7` o posterior). Si el IDE del back tenia
+  abierta otra rama, cambiar a `master` y recargar Maven.
 - MariaDB de XAMPP arrancada (BD `exome`, usuario `root` sin contraseña).
 - Variables de entorno: `JWT_SECRET` (minimo 32 caracteres, obligatoria) y, para enviar correos,
   `MAIL_USERNAME` / `MAIL_PASSWORD`. Ya estan en la run configuration de IntelliJ del back.
+- Arranca en `http://localhost:9090`, **sin prefijo** (igual que antes). Comprobar con `GET http://localhost:9090/home` → `Servicio Activo`.
+- (Opcional) Para probar el front en local con la misma ruta que en produccion, arrancar el back con
+  `SPRING_PROFILES_ACTIVE=prod`: queda en `http://localhost:9090/exome-Service` (y solo escucha en `127.0.0.1`).
+- Desde un terminal, sin IDE: `java -jar target/exome-Service.jar` (despues de `mvn package`). Ya no se genera un `.war`.
 - Usuarios de prueba: `admin@prueba.local` (admin) y `user@prueba.local` (usuario), los dos con `Prueba123!`.
