@@ -26,6 +26,12 @@ describe('MessageService', () => {
     expect(service.toasts[0]).toEqual(jasmine.objectContaining({ success: false, message: 'El usuario no existe' }));
   });
 
+  it('wrongOperation con algo que no es texto muestra un error genérico (nunca [object Object])', () => {
+    service.wrongOperation({ error: 'Forbidden' });
+    service.wrongOperation(null);
+    expect(service.toasts.map(t => t.message)).toEqual(['Se ha producido un error.', 'Se ha producido un error.']);
+  });
+
   it('generalMessage respeta el tipo y el texto', () => {
     service.generalMessage(true, 'Hecho');
     service.generalMessage(false, 'Fallo');

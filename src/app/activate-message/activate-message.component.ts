@@ -36,7 +36,7 @@ export class ActivateMessageComponent implements OnInit {
       },
       error: (err) => {
         this.loading = false;
-        this.errorMessage = err?.error?.message || 'Failed to activate the user. or already activated';
+        this.errorMessage = err?.error || 'Failed to activate the user. or already activated';
       }
     });
   }

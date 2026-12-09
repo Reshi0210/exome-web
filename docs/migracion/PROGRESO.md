@@ -54,7 +54,7 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 |---|---|---|---|---|---|
 | F2.1 | Entorno `apiUrl` + rutas (B1–B3) | ✅ | 09/12/2026 | baba5df | `api-urls.ts`; prod sigue en `http://185.49.184.146:8080/exome-Service` (comprobado en el bundle). 64/64 |
 | F2.2 | Sesión: caducidad `exp` (B4–B5) | ✅ | 09/12/2026 | 3b9378a | Token caducado/manipulado → se borra y al login. Guard también `canActivateChild`. 71/71 |
-| F2.3 | Interceptor de errores 401/403/texto/Blob (B6–B7) | ⬜ | | | |
+| F2.3 | Interceptor de errores 401/403/texto/Blob (B6–B7) | 🔄 | | | |
 | F2.4 | Guard de rol para *Users* (B15) | ⬜ | | | |
 | F2.5 | Subida: `.xlsx`, tamaño, polling, sin `onclick` (B11–B12) | ⬜ | | | |
 | F2.6 | Filtros: polling + validación numérica de umbrales (B12, B14) | ⬜ | | | Q2: el back usa los umbrales → mantener la pantalla |

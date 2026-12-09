@@ -29,8 +29,10 @@ export class MessageService {
     this.notify({message: "La operación fue realizada correctamente.", success: true});
   }
 
+  /** `error` suele ser `error.error` de un HttpErrorResponse: ErrorMessageInterceptor lo deja como texto. */
   wrongOperation(error: any) {
-    this.notify({message: error, success: false});
+    const message = typeof error === 'string' && error ? error : 'Se ha producido un error.';
+    this.notify({message: message, success: false});
   }
 
   generalMessage(success: boolean, message: string) {

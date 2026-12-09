@@ -57,7 +57,7 @@ export class PassResetComponent  {
         },
         error: (err) => {
           this.isLoading = false;
-          this.errorMessage = err?.error?.message || 'Sorry somthing went wrong';
+          this.errorMessage = err?.error || 'Sorry somthing went wrong';
         }
       });
     }
