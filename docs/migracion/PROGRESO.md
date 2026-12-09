@@ -47,6 +47,7 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 | F1.6 | Quitar `entryComponents` | ✅ | 09/12/2026 | e7d5a39 | 3 módulos. 55/55 |
 | F1.7 | `AuthGuard` con `state.url` | ✅ | 09/12/2026 | 43b2bad | + 2 tests del guard. 57/57 |
 | F1.8 | Última 14.x (core 14.3 / CLI 14.2) | ✅ | 09/12/2026 | 2159b4f | core 14.3.0, CLI/build-angular 14.2.13, localize 14.3.0. Sin migraciones. 57/57, 755 kB |
+| F1.9 | Login: enlaces de registro y contraseña con `routerLink` | ✅ | 09/12/2026 | 85957ac | Fallo previo (en local daban `/login/register` → 404). No estaba en el plan; detectado por el usuario. 59/59 |
 
 ### F2 — Adaptación al backend migrado (Angular 14)
 | ID | Paso | Estado | Fecha | Commit | Notas |
@@ -158,3 +159,4 @@ Añadir una línea por sesión o por paso (lo más reciente al final).
 | 09/12/2026 | F1.3, F1.4 | Usuario confirma los avisos en el navegador. angular-jwt sustituido por `decodeJwt` (bde334e). Tests 57/57, build 761 kB. Siguiente: F1.5. |
 | 09/12/2026 | F1.5–F1.7 | Confront genes eliminada, entryComponents fuera, AuthGuard con state.url. Tests 57/57, build 756 kB. Siguiente: F1.8. |
 | 09/12/2026 | F1.8 | Angular 14.3.0 / CLI 14.2.13 (2159b4f). **F1 completa.** Siguiente: F2.1. |
+| 09/12/2026 | F1.9 | Arreglados los enlaces *Register here* / *You forgot your pass?* del login en local (85957ac). Siguiente: F2.1. |
