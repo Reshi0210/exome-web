@@ -11,8 +11,8 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 
 | | |
 |---|---|
-| Fase / paso actual | **F0.7** (F0.8 hecho) |
-| Siguiente paso | F0.7 — capturas de las pantallas principales; después F1.1 |
+| Fase / paso actual | **F1.1** (F0 completa) |
+| Siguiente paso | F1.1 — Quitar dependencias sin uso |
 | Rama de trabajo | `migracion/angular-22` |
 | Versión de Angular en la rama | 14.2.12 |
 | Último tag de migración | `pre-migracion-ng14` (9d09b7f, en `master`) |
@@ -32,7 +32,7 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 | F0.4 | Copia de seguridad / remoto git | ✅ | 07/12/2026 | 96d2dcf | `origin` = https://github.com/Reshi0210/exome-web (rama `master`) |
 | F0.5 | Tag `pre-migracion-ng14` + rama `migracion/angular-22` | ✅ | 07/12/2026 | 9d09b7f | Tag sobre `master`; tag y rama subidos a `origin` |
 | F0.6 | Tests en verde | ✅ | 07/12/2026 | dbf0c65 | 43/43 (partida: 28 de 44 fallaban). Helper común `src/testing/test-helpers.ts`; `async`→`waitForAsync`, `TestBed.get`→`inject`; borrado el test obsoleto *should render title* de `AppComponent` |
-| F0.7 | Línea base registrada | 🔄 | | | Métricas de build y tests ya tomadas (ver "Métricas"). Faltan las capturas de pantalla en `docs/migracion/capturas/ng14/` (las hace el usuario con `ng serve` + back local) |
+| F0.7 | Línea base registrada | ✅ | 09/12/2026 | — (solo docs) | Métricas de build y tests (ver "Métricas"). Sin capturas: ver "Decisiones" 09/12/2026 |
 | F0.8 | Back local arrancado y accesible | ✅ | 07/12/2026 | 51256f7 | `/home` → 200; login `admin@`/`user@prueba.local` → 200; contraseña mala → 401. CORS `*`. `environment.ts` (dev) apunta a `http://localhost:9090` |
 
 ### F1 — Limpieza previa (Angular 14)
@@ -101,6 +101,7 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 | Momento | Angular | Build dev | Build prod | Bundle inicial prod | Tests (ok/total) | Warnings relevantes |
 |---|---|---|---|---|---|---|
 | Análisis 07/12/2026 (copia en ruta sin `!`) | 14.2.12 | ✅ | ✅ | 776 kB (173 kB transferidos) | ~15/44 | budget inicial > 500 kB; `file-saver` CommonJS |
+| **Línea base F0** 09/12/2026 (`C:\Exome-Web`, tras F0.6) | 14.2.12 | ✅ | ✅ | 776 kB (173 kB transferidos) | 43/43 | los mismos |
 
 ---
 
@@ -114,6 +115,7 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 | 07/12/2026 | Versión destino Angular 22 **confirmada** por el usuario | — |
 | 07/12/2026 | **Eliminar la pantalla *Confront genes*** (`admin-confront-confront-genes/`, ruta `confront`, entrada comentada del menú, `getConfrontedGenes` y URL `getConfrontGenesList` en entornos y plantilla gulp, modelos `Request`, `GenesConfrontResponse`, `Page`, dependencia `xlsx` y el `import * as bootstrap`) | Pantalla oculta, endpoint público y `xlsx` 0.18.5 vulnerable |
 | 07/12/2026 | Mantener la pantalla de umbrales de filtros | El back usa `depth_1`, `var_depth_1`, `var_depth_2`, `depth_2` (Q2) |
+| 09/12/2026 | **Sin capturas de pantalla.** Se aceptan cambios visuales menores (forma de botones, colores, espaciados) por las nuevas versiones de Material/ng-bootstrap/iconos. La **funcionalidad debe ser exacta** y se verifica con el smoke test (PLAN §6) | Decisión del usuario: importa la funcionalidad, no el aspecto idéntico |
 
 ---
 
@@ -144,3 +146,4 @@ Añadir una línea por sesión o por paso (lo más reciente al final).
 | 07/12/2026 | F0.6 | Tests en verde: 43/43 con `ng test --watch=false --browsers=ChromeHeadless`. Build prod sin cambios (776 kB). Siguiente: F0.7. |
 | 07/12/2026 | F0.8 | Back local OK en :9090. Entorno dev del front cambiado a `http://localhost:9090` (el resto de B1–B3 sigue en F2.1). `ng serve` compila. Pendiente F0.7: capturas. |
 | 07/12/2026 | F0.7 | Fin de sesión. App abierta en el navegador contra el back local. Al retomar: arrancar el back (:9090) y `ng serve`, hacer las capturas en `docs/migracion/capturas/ng14/`, cerrar F0.7 y seguir con F1.1. |
+| 09/12/2026 | F0.7 | Sin capturas por decisión del usuario (solo importa la funcionalidad). Línea base: 776 kB, 43/43 tests. **F0 completa.** Siguiente: F1.1. |

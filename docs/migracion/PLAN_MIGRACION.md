@@ -196,7 +196,7 @@ Convenciones:
 | F0.4 | Copia de seguridad del repo | No hay remoto: crear uno (GitHub/GitLab/Azure) y hacer push de `master`, o como mínimo un `git bundle create ../exome-web-backup.bundle --all`. |
 | F0.5 | Rama y tag de partida | `git tag pre-migracion-ng14` en `master`; `git switch -c migracion/angular-22`. Todo el trabajo va en esa rama. |
 | F0.6 | Tests en verde | Arreglar los ~29 specs rotos añadiendo providers (`HttpClientTestingModule`, `RouterTestingModule`, `ReactiveFormsModule`, `NgbActiveModal`, un *stub* de `NotifierService`…). Son tests "should create": sirven de detector de roturas en cada salto. Si alguno no merece la pena, borrarlo y anotarlo. |
-| F0.7 | Línea base | Anotar en PROGRESO.md: tamaño de los bundles de prod, nº de tests, warnings. Hacer capturas de las pantallas principales para comparar el aspecto tras cada salto. |
+| F0.7 | Línea base | Anotar en PROGRESO.md: tamaño de los bundles de prod, nº de tests, warnings. ~~Capturas de pantalla~~: descartadas el 09/12/2026; se aceptan cambios visuales menores, la funcionalidad se verifica con el smoke test (§6). |
 | F0.8 | Arrancar el back local | Según la sección "Arrancar el backend en local" del doc del back (MariaDB XAMPP, `JWT_SECRET`, usuarios `admin@prueba.local` / `user@prueba.local`). Comprobar `GET http://localhost:9090/home`. |
 
 ### Fase F1 — Limpieza previa en Angular 14 (reducir riesgo)
