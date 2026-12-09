@@ -11,8 +11,8 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 
 | | |
 |---|---|
-| Fase / paso actual | **F2.8** |
-| Siguiente paso | F2.8 — Modelos tipados |
+| Fase / paso actual | **F2.9** |
+| Siguiente paso | F2.9 — Smoke test completo (usuario) + tag `mig-ng14-backend-ok` |
 | Rama de trabajo | `migracion/angular-22` |
 | Versión de Angular en la rama | 14.3.0 |
 | Último tag de migración | `pre-migracion-ng14` (9d09b7f, en `master`) |
@@ -59,7 +59,7 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 | F2.5 | Subida: `.xlsx`, tamaño, polling, sin `onclick` (B11–B12) | ✅ | 09/12/2026 | 186108e | Polling cada 5 s mientras haya estado 1/2. 92/92 |
 | F2.6 | Filtros: polling + validación numérica de umbrales (B12, B14) | ✅ | 09/12/2026 | c3d3eac | Coma decimal aceptada y convertida; solo se validan filtros marcados. 101/101 |
 | F2.7 | Descargas sin `file-saver` (B13) | ✅ | 09/12/2026 | 3cd09e4 | `saveXlsx`; fuera el warning CommonJS. 108/108 |
-| F2.8 | Modelos tipados (B17) | ⬜ | | | |
+| F2.8 | Modelos tipados (B17) | ⏭ | 09/12/2026 | — | Pasa a F4 (F4.11): no cambia nada de cara al usuario; propuesto y aceptado el 09/12/2026 |
 | F2.9 | Smoke test completo + tag `mig-ng14-backend-ok` | ⬜ | | | |
 
 ### U — Saltos de versión
@@ -95,6 +95,7 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 | F4.8 | Quitar Angular Material (sidenav → offcanvas) | ⬜ | | | |
 | F4.9 | Vitest + tests de servicios | ⬜ | | | |
 | F4.10 | Cliente generado desde OpenAPI | ⬜ | | | |
+| F4.11 | Modelos tipados (B17, antes F2.8) | ⬜ | | | Tipos de la sección 7 de `FRONTEND_INTEGRACION.md`; estado como número en el modelo y texto en la vista |
 
 ---
 
@@ -160,3 +161,4 @@ Añadir una línea por sesión o por paso (lo más reciente al final).
 | 09/12/2026 | F1.5–F1.7 | Confront genes eliminada, entryComponents fuera, AuthGuard con state.url. Tests 57/57, build 756 kB. Siguiente: F1.8. |
 | 09/12/2026 | F1.8 | Angular 14.3.0 / CLI 14.2.13 (2159b4f). **F1 completa.** Siguiente: F2.1. |
 | 09/12/2026 | F1.9 | Arreglados los enlaces *Register here* / *You forgot your pass?* del login en local (85957ac). Siguiente: F2.1. |
+| 09/12/2026 | F2.1–F2.7 | Adaptación al back nuevo: rutas en `api-urls.ts`, caducidad del token, errores legibles, guard de rol, subida y filtros con validación y refresco, descargas sin file-saver. 108/108 tests, 759 kB. F2.8 pasa a F4.11. Pendiente F2.9: prueba manual del usuario. |
