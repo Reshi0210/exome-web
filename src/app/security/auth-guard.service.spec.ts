@@ -31,6 +31,15 @@ describe('AuthGuard', () => {
     expect(router.navigate).not.toHaveBeenCalled();
   });
 
+  it('también comprueba la sesión al cambiar de pantalla dentro de /app', () => {
+    loginService.isAuthenticated.and.returnValue(false);
+
+    expect(guard.canActivateChild(route, state)).toBeFalse();
+    expect(router.navigate).toHaveBeenCalledWith(['login'], {
+      queryParams: { redirect: '/app/admin/keywords?page=2' }
+    });
+  });
+
   it('sin sesión lleva al login con la URL pedida en redirect', () => {
     loginService.isAuthenticated.and.returnValue(false);
 

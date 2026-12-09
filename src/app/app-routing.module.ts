@@ -17,6 +17,7 @@ const appRoutes: Routes = [
   {
     path: 'app',
     canActivate: [AuthGuard],
+    canActivateChild: [AuthGuard],
     loadChildren: () => import ('src/app/app-home/app-home.module').then(m => m.AppHomeModule)
   },
   { path: 'login', loadChildren: () => import ('src/app/security/security.module').then(m => m.SecurityModule) },
