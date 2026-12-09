@@ -23,7 +23,7 @@ export class AuthGuard implements CanActivate {
     {
       this.router.navigate(['login'], {
         queryParams: {
-          redirect: route['_routerState'].url
+          redirect: state.url
         }
       });
       return false;
