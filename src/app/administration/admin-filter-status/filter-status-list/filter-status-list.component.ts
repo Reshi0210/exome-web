@@ -7,7 +7,7 @@ import { FilterExome } from 'src/app/models/filterExome.model';
 import { AdminUsersService } from 'src/app/services/admin-users.service';
 import { MessageService } from 'src/app/services/message.service';
 import { UserPreferencesService } from 'src/app/services/user-preferences.service';
-import { saveAs } from 'file-saver'
+import { saveXlsx } from 'src/app/commons/download';
 
 /** Cada cuánto se recarga el listado mientras haya filtros en espera o procesándose. */
 export const FILTER_POLL_MS = 5000;
@@ -184,17 +184,11 @@ export class FilterStatusListComponent implements OnInit, OnDestroy {
     .subscribe(
       (response: any) =>
       {
-        let blob:any = new Blob([response], { type: 'application/xlsx' });
-        const url = window.URL.createObjectURL(blob);
-        saveAs(blob, name + '.xlsx');
+        saveXlsx(response, name);
       },
       (error: HttpErrorResponse) => {
-  
-        console.log("error: HttpErrorResponse")
-        console.log(error)
-  
-        var message: string = "It was not possible to obtain the data.";
-        this.messageService.generalMessage(false, message);
+        // ErrorMessageInterceptor deja el texto del back (p. ej. FILTEREXOME NOT FINISH ERROR)
+        this.messageService.wrongOperation(error.error);
       }
     );
   }

@@ -3,6 +3,7 @@ import { HttpTestingController } from '@angular/common/http/testing';
 import { TEST_IMPORTS, TEST_PROVIDERS, TEST_SCHEMAS } from '../../../../testing/test-helpers';
 
 import { API } from 'src/app/services/api-urls';
+import { MessageService } from 'src/app/services/message.service';
 import { FILTER_POLL_MS, FilterStatusListComponent } from './filter-status-list.component';
 
 describe('FilterStatusListComponent', () => {
@@ -64,4 +65,30 @@ describe('FilterStatusListComponent', () => {
     tick(FILTER_POLL_MS * 3);
     http.expectNone(isList);
   }));
+
+  describe('descarga', () => {
+    beforeEach(() => {
+      fixture.detectChanges();
+      flushList();
+    });
+
+    it('descarga el Excel con el nombre del listado + .xlsx', () => {
+      const click = spyOn(HTMLAnchorElement.prototype, 'click');
+      component.download(5, 'Admin Pruebaprueba-migracion');
+      http.expectOne(API.downloadFilterExome(5)).flush(new Blob(['x']));
+      expect(click).toHaveBeenCalledTimes(1);
+      expect((click.calls.mostRecent().object as HTMLAnchorElement).download).toBe('Admin Pruebaprueba-migracion.xlsx');
+    });
+
+    it('si no ha terminado, muestra el error del back', async () => {
+      component.download(5, 'x');
+      http.expectOne(API.downloadFilterExome(5)).flush(new Blob(['FILTEREXOME NOT FINISH ERROR']), { status: 404, statusText: 'Not Found' });
+      const messages = TestBed.inject(MessageService);
+      // leer el Blob del error es asíncrono: esperar al aviso (máx. 1 s)
+      for (let i = 0; i < 100 && !messages.toasts.length; i++) {
+        await new Promise(r => setTimeout(r, 10));
+      }
+      expect(messages.toasts.map(t => t.message)).toEqual(['FILTEREXOME NOT FINISH ERROR']);
+    });
+  });
 });

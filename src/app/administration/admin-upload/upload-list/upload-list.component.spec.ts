@@ -127,4 +127,13 @@ describe('UploadListComponent', () => {
       expect(component.errorLoadingExomeList).toBeFalse();
     }));
   });
+
+  it('descarga el exoma con su nombre, sin duplicar .xlsx', () => {
+    fixture.detectChanges();
+    flushList();
+    const click = spyOn(HTMLAnchorElement.prototype, 'click');
+    component.download(3, 'exoma.xlsx');
+    http.expectOne(API.downloadExome(3)).flush(new Blob(['x']));
+    expect((click.calls.mostRecent().object as HTMLAnchorElement).download).toBe('exoma.xlsx');
+  });
 });

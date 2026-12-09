@@ -5,12 +5,13 @@ import { RouterTestingModule } from '@angular/router/testing';
 import { DatePipe } from '@angular/common';
 import { NgbActiveModal, NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
+import { httpInterceptorProviders } from '../app/services/interceptors/interceptors.barrel';
+
 /**
- * Configuración común para los specs "should create".
- * Su objetivo es detectar roturas en cada salto de versión de Angular,
- * no probar el comportamiento: por eso se ignoran los elementos
- * desconocidos de las plantillas (NO_ERRORS_SCHEMA) y las llamadas HTTP
- * van a HttpClientTestingModule.
+ * Configuración común de los specs de componentes y servicios.
+ * Se ignoran los elementos desconocidos de las plantillas (NO_ERRORS_SCHEMA) y las
+ * llamadas HTTP van a HttpClientTestingModule, pasando por los interceptores de la app
+ * (cabecera Authorization, 401, errores legibles) como en producción.
  */
 
 export const TEST_IMPORTS = [
@@ -25,6 +26,7 @@ export const TEST_IMPORTS = [
 export const TEST_PROVIDERS: Provider[] = [
   NgbActiveModal,
   DatePipe, // CommonsModule lo provee en la app
+  httpInterceptorProviders,
 ];
 
 export const TEST_SCHEMAS: SchemaMetadata[] = [NO_ERRORS_SCHEMA];
