@@ -11,8 +11,8 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 
 | | |
 |---|---|
-| Fase / paso actual | **F2.7** |
-| Siguiente paso | F2.7 — Descargas sin `file-saver` |
+| Fase / paso actual | **F2.8** |
+| Siguiente paso | F2.8 — Modelos tipados |
 | Rama de trabajo | `migracion/angular-22` |
 | Versión de Angular en la rama | 14.3.0 |
 | Último tag de migración | `pre-migracion-ng14` (9d09b7f, en `master`) |
@@ -58,7 +58,7 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 | F2.4 | Guard de rol para *Users* (B15) | ✅ | 09/12/2026 | 6877aa3 | `RoleGuard` con `data.role`. 84/84 |
 | F2.5 | Subida: `.xlsx`, tamaño, polling, sin `onclick` (B11–B12) | ✅ | 09/12/2026 | 186108e | Polling cada 5 s mientras haya estado 1/2. 92/92 |
 | F2.6 | Filtros: polling + validación numérica de umbrales (B12, B14) | ✅ | 09/12/2026 | c3d3eac | Coma decimal aceptada y convertida; solo se validan filtros marcados. 101/101 |
-| F2.7 | Descargas sin `file-saver` (B13) | 🔄 | | | |
+| F2.7 | Descargas sin `file-saver` (B13) | ✅ | 09/12/2026 | 3cd09e4 | `saveXlsx`; fuera el warning CommonJS. 108/108 |
 | F2.8 | Modelos tipados (B17) | ⬜ | | | |
 | F2.9 | Smoke test completo + tag `mig-ng14-backend-ok` | ⬜ | | | |
 
