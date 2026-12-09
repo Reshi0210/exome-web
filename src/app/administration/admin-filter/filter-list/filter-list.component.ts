@@ -8,6 +8,30 @@ import { AdminUsersService } from 'src/app/services/admin-users.service';
 import { MessageService } from 'src/app/services/message.service';
 import { UserPreferencesService } from 'src/app/services/user-preferences.service';
 
+/**
+ * Umbrales de los filtros que los usan (FRONTEND_INTEGRACION.md §6, filtrado):
+ * checkbox del filtro -> [control del formulario, tipo]. 'int' = profundidad (entero >= 0);
+ * 'ratio' = Var/Depth (decimal entre 0 y 1, se acepta coma).
+ */
+export const FILTER_THRESHOLDS: { [checkbox: string]: [string, 'int' | 'ratio'][] } = {
+  cb2: [['cb2depth1', 'int'], ['cb2vardepth2', 'ratio'], ['cb2depth2', 'int']],
+  cb4: [['cb4vardepth1', 'ratio'], ['cb4vardepth2', 'ratio'], ['cb4depth1', 'int']],
+  cb5: [['cb5vardepth1', 'ratio'], ['cb5vardepth2', 'ratio'], ['cb5depth1', 'int']],
+};
+
+/** Valor del umbral como número, o null si no es válido (el back usaría su valor por defecto sin avisar). */
+export function parseThreshold(value: any, kind: 'int' | 'ratio'): number | null {
+  const text = String(value ?? '').trim().replace(',', '.');
+  if (kind === 'int') {
+    return /^\d+$/.test(text) ? Number(text) : null;
+  }
+  if (!/^(\d+(\.\d*)?|\.\d+)$/.test(text)) {
+    return null;
+  }
+  const n = Number(text);
+  return n >= 0 && n <= 1 ? n : null;
+}
+
 @Component({
   selector: 'app-filter-list',
   templateUrl: './filter-list.component.html',
@@ -115,22 +139,22 @@ export class FilterListComponent implements OnInit, OnDestroy {
         { name: "var-depth-0", checked: this.filterForm.get('cb1').value, priority: 5 },
         {
           name: "high-var-depth-control", checked: this.filterForm.get('cb2').value, priority: 6,
-          depth_1: this.filterForm.get('cb2depth1').value,
-          var_depth_2: this.filterForm.get('cb2vardepth2').value,
-          depth_2: this.filterForm.get('cb2depth2').value
+          depth_1: this.threshold('cb2depth1'),
+          var_depth_2: this.threshold('cb2vardepth2'),
+          depth_2: this.threshold('cb2depth2')
         },
         { name: "blacklist-filter", checked: this.filterForm.get('cb3').value, priority: 1 },
         {
           name: "heterozigote-simple", checked: this.filterForm.get('cb4').value, priority: 7,
-          var_depth_1: this.filterForm.get('cb4vardepth1').value,
-          var_depth_2: this.filterForm.get('cb4vardepth2').value,
-          depth_1: this.filterForm.get('cb4depth1').value
+          var_depth_1: this.threshold('cb4vardepth1'),
+          var_depth_2: this.threshold('cb4vardepth2'),
+          depth_1: this.threshold('cb4depth1')
         },
         {
           name: "heterozigote-comp", checked: this.filterForm.get('cb5').value, priority: 8,
-          var_depth_1: this.filterForm.get('cb5vardepth1').value,
-          var_depth_2: this.filterForm.get('cb5vardepth2').value,
-          depth_1: this.filterForm.get('cb5depth1').value
+          var_depth_1: this.threshold('cb5vardepth1'),
+          var_depth_2: this.threshold('cb5vardepth2'),
+          depth_1: this.threshold('cb5depth1')
         },
         { name: "consanguineous-hypotesis", checked: this.filterForm.get('cb6').value, priority: 2 },
         // { name: "genecards", checked: this.filterForm.get('cb7').value, priority: 9 },
@@ -257,6 +281,26 @@ export class FilterListComponent implements OnInit, OnDestroy {
   
   Disabled(): boolean
   {
-    return this.sendData || this.loadingData || this.filterForm.get('title').value == null || this.filterForm.get('title').value.trim() == "" ;
+    return this.sendData || this.loadingData || this.filterForm.get('title').value == null || this.filterForm.get('title').value.trim() == ""
+      || this.invalidThresholds().length > 0;
+  }
+
+  /** Umbral como número (con coma o punto); null si no es válido. */
+  private threshold(control: string): number | null {
+    const kind = Object.values(FILTER_THRESHOLDS).flat().find(([name]) => name === control)[1];
+    return parseThreshold(this.filterForm.get(control).value, kind);
+  }
+
+  /** Controles con un umbral no válido en los filtros marcados (los de filtros sin marcar el back los ignora). */
+  invalidThresholds(): string[] {
+    return Object.entries(FILTER_THRESHOLDS)
+      .filter(([checkbox]) => this.filterForm.get(checkbox).value)
+      .flatMap(([, controls]) => controls)
+      .filter(([control]) => this.threshold(control) === null)
+      .map(([control]) => control);
+  }
+
+  isThresholdInvalid(control: string): boolean {
+    return this.invalidThresholds().includes(control);
   }
 }

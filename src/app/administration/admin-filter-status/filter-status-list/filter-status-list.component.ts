@@ -2,12 +2,15 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { faPlusSquare, faPenSquare, faCog, faFilter, faEraser, faTimes } from '@fortawesome/free-solid-svg-icons';
-import { Subscription } from 'rxjs';
+import { Subscription, timer } from 'rxjs';
 import { FilterExome } from 'src/app/models/filterExome.model';
 import { AdminUsersService } from 'src/app/services/admin-users.service';
 import { MessageService } from 'src/app/services/message.service';
 import { UserPreferencesService } from 'src/app/services/user-preferences.service';
 import { saveAs } from 'file-saver'
+
+/** Cada cuánto se recarga el listado mientras haya filtros en espera o procesándose. */
+export const FILTER_POLL_MS = 5000;
 
 @Component({
   selector: 'app-filter-status-list',
@@ -43,6 +46,8 @@ export class FilterStatusListComponent implements OnInit, OnDestroy {
 
   saveExomeSubscription: Subscription;
 
+  pollSubscription: Subscription;
+
   constructor(private messageService: MessageService, private adminService: AdminUsersService, 
     private userPreferences: UserPreferencesService, private sanitizer: DomSanitizer) { }
 
@@ -64,6 +69,8 @@ export class FilterStatusListComponent implements OnInit, OnDestroy {
     if (this.saveExomeSubscription) {
       this.saveExomeSubscription.unsubscribe();
     }
+
+    this.stopPolling();
   }
 
   FilterAction(actionId: string) {
@@ -83,14 +90,18 @@ export class FilterStatusListComponent implements OnInit, OnDestroy {
 
   }
 
-  private getFilterExomes(page: number) {
+  /** `silent`: recarga del polling, sin spinner ni aviso de error. */
+  private getFilterExomes(page: number, silent = false) {
 
     if (this.filterExomeSubscription) {
       this.filterExomeSubscription.unsubscribe();
     }
+    this.stopPolling();
     
-    this.loadingFilterExome = true;
-    this.errorLoadingFilterExome = false;
+    if (!silent) {
+      this.loadingFilterExome = true;
+      this.errorLoadingFilterExome = false;
+    }
 
     this.filterExomeSubscription = this.adminService.getFilterExomePerformedList(this.currentFilter.filterText, this.currentFilter.filterProperty, null, page, this.itemsPerPage)
       .subscribe(
@@ -115,8 +126,12 @@ export class FilterStatusListComponent implements OnInit, OnDestroy {
                    : 0)))
                 : 1) 
                : 1;
+          this.schedulePolling();
         },
         (error: HttpErrorResponse) => {
+          if (silent) {
+            return; // se reintenta al volver a la pantalla
+          }
           this.loadingFilterExome = false;
           this.errorLoadingFilterExome = true;
 
@@ -127,6 +142,21 @@ export class FilterStatusListComponent implements OnInit, OnDestroy {
           this.messageService.generalMessage(false, message);
         }
       )
+  }
+
+  /** Hay filtros sin terminar en la página: volver a pedir el listado dentro de FILTER_POLL_MS. */
+  private schedulePolling() {
+    const pending = (this.items || []).some(item => item.status === 'Waiting' || item.status === 'Processing');
+    if (pending) {
+      this.pollSubscription = timer(FILTER_POLL_MS).subscribe(() => this.getFilterExomes(this.currentPage, true));
+    }
+  }
+
+  private stopPolling() {
+    if (this.pollSubscription) {
+      this.pollSubscription.unsubscribe();
+      this.pollSubscription = null;
+    }
   }
 
   pageChanged(page) {

@@ -101,9 +101,9 @@
                 <label style="margin-bottom: 0px;">
                   <input type="checkbox" formControlName='cb2' />
                   Remove hom alt in controls. Conditions: Var/Depth=1 and Depth&gt;
-                  <input type="text" formControlName='cb2depth1' size="3"> or Var/Depth&gt;
-                  <input type="text" formControlName='cb2vardepth2' size="3"> and Depth&gt;
-                  <input type="text" formControlName='cb2depth2' size="3">
+                  <input type="text" formControlName='cb2depth1' size="3" [class.threshold-invalid]="isThresholdInvalid('cb2depth1')"> or Var/Depth&gt;
+                  <input type="text" formControlName='cb2vardepth2' size="3" [class.threshold-invalid]="isThresholdInvalid('cb2vardepth2')"> and Depth&gt;
+                  <input type="text" formControlName='cb2depth2' size="3" [class.threshold-invalid]="isThresholdInvalid('cb2depth2')">
                   .
                 </label>
               </div>
@@ -117,9 +117,9 @@
                 <label style="margin-bottom: 0px;">
                   <input type="checkbox" formControlName='cb4' />
                   Remove simple het variants common in controls. Consider heterozigote when Var/Depth is between
-                  <input type="text" formControlName='cb4vardepth1' size="3"> -&gt;
-                  <input type="text" formControlName='cb4vardepth2' size="3"> and Depth&gt;
-                  <input type="text" formControlName='cb4depth1' size="3">
+                  <input type="text" formControlName='cb4vardepth1' size="3" [class.threshold-invalid]="isThresholdInvalid('cb4vardepth1')"> -&gt;
+                  <input type="text" formControlName='cb4vardepth2' size="3" [class.threshold-invalid]="isThresholdInvalid('cb4vardepth2')"> and Depth&gt;
+                  <input type="text" formControlName='cb4depth1' size="3" [class.threshold-invalid]="isThresholdInvalid('cb4depth1')">
                   .
                 </label>
               </div>
@@ -127,9 +127,9 @@
                 <label style="margin-bottom: 0px;">
                   <input type="checkbox" formControlName='cb5' />
                   Highlight in pink compound het variants.Consider heterozigote when Var/Depth is between
-                  <input type="text" formControlName='cb5vardepth1' size="3"> -&gt;
-                  <input type="text" formControlName='cb5vardepth2' size="3"> and Depth&gt;
-                  <input type="text" formControlName='cb5depth1' size="3">
+                  <input type="text" formControlName='cb5vardepth1' size="3" [class.threshold-invalid]="isThresholdInvalid('cb5vardepth1')"> -&gt;
+                  <input type="text" formControlName='cb5vardepth2' size="3" [class.threshold-invalid]="isThresholdInvalid('cb5vardepth2')"> and Depth&gt;
+                  <input type="text" formControlName='cb5depth1' size="3" [class.threshold-invalid]="isThresholdInvalid('cb5depth1')">
                   .
                 </label>
               </div>
@@ -171,6 +171,9 @@
               </div>
             </div>
             <div style="display: flex; align-items: center;">
+              <div *ngIf="invalidThresholds().length" class="text-danger me-3">
+                Revisa los umbrales en rojo: Depth es un número entero; Var/Depth, un decimal entre 0 y 1 (con punto o coma).
+              </div>
               <button [disabled] = "Disabled()" type="submit" class="btn btn-primary" (click)="AddFilter()">Submit</button>
               <div *ngIf="sendData" style="margin-left: 30px;">
                 <div class="spinner-border text-primary"></div>
