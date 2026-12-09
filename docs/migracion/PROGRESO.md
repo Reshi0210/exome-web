@@ -11,8 +11,8 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 
 | | |
 |---|---|
-| Fase / paso actual | **F1.5** |
-| Siguiente paso | F1.5 — Eliminar *Confront genes* |
+| Fase / paso actual | **F1.8** |
+| Siguiente paso | F1.8 — Última 14.x |
 | Rama de trabajo | `migracion/angular-22` |
 | Versión de Angular en la rama | 14.2.12 |
 | Último tag de migración | `pre-migracion-ng14` (9d09b7f, en `master`) |
@@ -43,9 +43,9 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 | F1.2b | Eliminar gulp y el WAR (el front se despliega como estáticos en nginx) | ✅ | 09/12/2026 | d1461ec | Borrados `gulpfile.js/` y `deploy/`; 370 entradas menos en el lock. Script nuevo `npm run build:prod`. 43/43, 776 kB, `<base href="/exome-web/">` |
 | F1.3 | Sustituir `angular-notifier` (mantener API de `MessageService`) | ✅ | 09/12/2026 | 44510fa | `NgbToast` + `ToastContainerComponent`. Añadido `@angular/localize` (peer de ng-bootstrap, faltaba). 52/52, 765 kB. Avisos verificados por el usuario en el navegador |
 | F1.4 | Sustituir `@auth0/angular-jwt` | ✅ | 09/12/2026 | bde334e | Función propia `decodeJwt` (`services/jwt.ts`), comprobada con un token real. El interceptor de `JwtModule` era redundante. 57/57, 761 kB |
-| F1.5 | Eliminar pantalla *Confront genes*, su servicio, modelos y `xlsx` | ⬜ | | | decidido 07/12/2026 (ver "Decisiones") |
-| F1.6 | Quitar `entryComponents` | ⬜ | | | |
-| F1.7 | `AuthGuard` con `state.url` | ⬜ | | | |
+| F1.5 | Eliminar pantalla *Confront genes*, su servicio, modelos y `xlsx` | ✅ | 09/12/2026 | 779acc2 | 559 líneas menos. 55/55 (se van 2 specs), 756 kB |
+| F1.6 | Quitar `entryComponents` | ✅ | 09/12/2026 | e7d5a39 | 3 módulos. 55/55 |
+| F1.7 | `AuthGuard` con `state.url` | ✅ | 09/12/2026 | 43b2bad | + 2 tests del guard. 57/57 |
 | F1.8 | Última 14.x (core 14.3 / CLI 14.2) | ⬜ | | | |
 
 ### F2 — Adaptación al backend migrado (Angular 14)
@@ -155,3 +155,4 @@ Añadir una línea por sesión o por paso (lo más reciente al final).
 | 09/12/2026 | F1.2b | Revisado el cambio del back (Boot 4.2.0, nginx; API igual). Gulp y WAR eliminados (d1461ec); plan actualizado (B2, U18, F3.1, F3.2, riesgos). Siguiente: F1.3. |
 | 09/12/2026 | F1.3 | angular-notifier sustituido por NgbToast (44510fa). Tests 52/52 (9 nuevos de comportamiento), build 765 kB. Pendiente: que el usuario vea los avisos en el navegador. |
 | 09/12/2026 | F1.3, F1.4 | Usuario confirma los avisos en el navegador. angular-jwt sustituido por `decodeJwt` (bde334e). Tests 57/57, build 761 kB. Siguiente: F1.5. |
+| 09/12/2026 | F1.5–F1.7 | Confront genes eliminada, entryComponents fuera, AuthGuard con state.url. Tests 57/57, build 756 kB. Siguiente: F1.8. |
