@@ -17,7 +17,7 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 | Versión de Angular en la rama | 14.3.0 |
 | Último tag de migración | `pre-migracion-ng14` (9d09b7f, en `master`) |
 | Ruta del proyecto | `C:\Exome-Web` |
-| Bloqueos abiertos | Ninguno. Todas las preguntas al back respondidas (Q1–Q5). |
+| Bloqueos abiertos | Ninguno. Pendiente de decidir: arreglar ya la paginación (página vacía de más cuando el total es múltiplo del tamaño de página) o dejarla para F4.5 |
 
 ---
 
@@ -162,3 +162,4 @@ Añadir una línea por sesión o por paso (lo más reciente al final).
 | 09/12/2026 | F1.8 | Angular 14.3.0 / CLI 14.2.13 (2159b4f). **F1 completa.** Siguiente: F2.1. |
 | 09/12/2026 | F1.9 | Arreglados los enlaces *Register here* / *You forgot your pass?* del login en local (85957ac). Siguiente: F2.1. |
 | 09/12/2026 | F2.1–F2.7 | Adaptación al back nuevo: rutas en `api-urls.ts`, caducidad del token, errores legibles, guard de rol, subida y filtros con validación y refresco, descargas sin file-saver. 108/108 tests, 759 kB. F2.8 pasa a F4.11. Pendiente F2.9: prueba manual del usuario. |
+| 09/12/2026 | F2.9 | Fin de sesión. F2.1–F2.7 hechos; el usuario aún no ha probado nada en el navegador. Al retomar: arrancar back (:9090) y `ng serve`, hacer la prueba manual de F2.9 (lista en el último mensaje de la sesión y PLAN §6), poner el tag `mig-ng14-backend-ok` y empezar U15. Decidir lo de la paginación. |
