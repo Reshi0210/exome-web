@@ -1,0 +1,14 @@
+/* Misma posición que tenía angular-notifier: abajo a la derecha */
+.app-toasts {
+  position: fixed;
+  right: 12px;
+  bottom: 60px;
+  z-index: 1090; /* por encima de los modales de Bootstrap (1055) */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.app-toasts ngb-toast {
+  cursor: pointer;
+}

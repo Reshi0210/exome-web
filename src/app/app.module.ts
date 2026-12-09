@@ -1,10 +1,9 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import { NgbModalModule } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModalModule, NgbToastModule } from '@ng-bootstrap/ng-bootstrap';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import {HttpClientModule} from '@angular/common/http';
-import { NotifierModule } from 'angular-notifier';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import { FormsModule } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
@@ -17,6 +16,7 @@ import { RegisterComponent } from './register/register.component';
 import { ActivateMessageComponent } from './activate-message/activate-message.component';
 import { PasswordChangeRequestComponent } from './password-change-request/password-change-request.component';
 import { PassResetComponent } from './pass-reset/pass-reset.component';
+import { ToastContainerComponent } from './toast-container/toast-container.component';
 
 @NgModule({
   declarations: [
@@ -26,7 +26,8 @@ import { PassResetComponent } from './pass-reset/pass-reset.component';
     RegisterComponent,
     ActivateMessageComponent,
     PasswordChangeRequestComponent,
-    PassResetComponent
+    PassResetComponent,
+    ToastContainerComponent
   ],
   entryComponents: [ConfirmationModalComponent],
   imports: [
@@ -34,29 +35,10 @@ import { PassResetComponent } from './pass-reset/pass-reset.component';
     AppRoutingModule,
     FontAwesomeModule,
     NgbModalModule,
+    NgbToastModule,
     FormsModule,
     HttpClientModule,
     BrowserAnimationsModule,
-    NotifierModule.withConfig({
-      position: {
-        horizontal: {
-          position: 'right',
-          distance: 12
-        },
-        vertical: {
-          position: 'bottom',
-          distance: 60,
-          gap: 10
-        }
-      },
-      behaviour: {
-        autoHide: 30000,
-        onClick: 'hide',
-        onMouseover: 'pauseAutoHide',
-        showDismissButton: true,
-        stacking: 4
-      }
-    }),
     JwtModule.forRoot({
       config: {
         tokenGetter:  () => localStorage.getItem('usertoken')

@@ -1,13 +1,29 @@
 import { Injectable } from '@angular/core';
-import { NotifierService } from 'angular-notifier';
 
+export interface Toast {
+  id: number;
+  message: string;
+  success: boolean;
+}
+
+/** Avisos visibles a la vez; al superarlo se quita el más antiguo. */
+export const MAX_TOASTS = 4;
+
+/** Tiempo hasta que el aviso se cierra solo (ms). */
+export const TOAST_DELAY_MS = 30000;
+
+/**
+ * Avisos de la aplicación. Los pinta ToastContainerComponent (en AppComponent).
+ * Mantiene la API que usaban las pantallas con angular-notifier.
+ */
 @Injectable({
   providedIn: 'root'
 })
 export class MessageService {
 
-  constructor(private notifierService: NotifierService) {
-  }
+  toasts: Toast[] = [];
+
+  private nextId = 0;
 
   correctOperation() {
     this.notify({message: "La operación fue realizada correctamente.", success: true});
@@ -21,17 +37,12 @@ export class MessageService {
     this.notify({message: message, success: success});
   }
 
+  remove(toast: Toast) {
+    this.toasts = this.toasts.filter(t => t.id !== toast.id);
+  }
+
   private notify(response: {message: string, success: boolean}) {
-    if (response.success) {
-      this.notifierService.show( {
-        type: 'success',
-        message: response.message,
-      } );
-    } else {
-      this.notifierService.show( {
-        type: 'error',
-        message: response.message,
-      } );
-    }
+    const toast: Toast = {id: this.nextId++, message: response.message, success: response.success};
+    this.toasts = [...this.toasts, toast].slice(-MAX_TOASTS);
   }
 }

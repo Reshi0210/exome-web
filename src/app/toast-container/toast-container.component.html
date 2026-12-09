@@ -1,0 +1,17 @@
+<div class="app-toasts" aria-live="polite" aria-atomic="true">
+  <ngb-toast *ngFor="let toast of messageService.toasts; trackBy: trackById"
+             [ngClass]="toast.success ? 'bg-success text-white' : 'bg-danger text-white'"
+             [attr.role]="toast.success ? 'status' : 'alert'"
+             [autohide]="!hovered.has(toast.id)"
+             [delay]="delay"
+             (mouseenter)="hovered.add(toast.id)"
+             (mouseleave)="hovered.delete(toast.id)"
+             (click)="close(toast)"
+             (hidden)="close(toast)">
+    <div class="d-flex align-items-start">
+      <span class="flex-grow-1 me-2">{{ toast.message }}</span>
+      <button type="button" class="btn-close btn-close-white" aria-label="Cerrar"
+              (click)="$event.stopPropagation(); close(toast)"></button>
+    </div>
+  </ngb-toast>
+</div>

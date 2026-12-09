@@ -5,7 +5,6 @@ import { RouterTestingModule } from '@angular/router/testing';
 import { DatePipe } from '@angular/common';
 import { NgbActiveModal, NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { JwtHelperService } from '@auth0/angular-jwt';
-import { NotifierService } from 'angular-notifier';
 
 /**
  * Configuración común para los specs "should create".
@@ -14,16 +13,6 @@ import { NotifierService } from 'angular-notifier';
  * desconocidos de las plantillas (NO_ERRORS_SCHEMA) y las llamadas HTTP
  * van a HttpClientTestingModule.
  */
-
-/** Sustituto de NotifierService (angular-notifier se quita en F1.3). */
-export const notifierServiceStub: Partial<NotifierService> = {
-  show: () => {},
-  notify: () => {},
-  hide: () => {},
-  hideAll: () => {},
-  hideNewest: () => {},
-  hideOldest: () => {},
-};
 
 export const TEST_IMPORTS = [
   HttpClientTestingModule,
@@ -37,7 +26,6 @@ export const TEST_IMPORTS = [
 export const TEST_PROVIDERS: Provider[] = [
   NgbActiveModal,
   DatePipe, // CommonsModule lo provee en la app
-  { provide: NotifierService, useValue: notifierServiceStub },
   // @auth0/angular-jwt se quita en F1.4
   { provide: JwtHelperService, useValue: new JwtHelperService() },
 ];

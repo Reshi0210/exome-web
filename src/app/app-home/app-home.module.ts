@@ -1,6 +1,5 @@
 import {NgModule} from '@angular/core';
 import {CommonModule} from '@angular/common';
-import {NotifierModule} from 'angular-notifier';
 import {NgbTooltipModule, NgbDropdownModule} from '@ng-bootstrap/ng-bootstrap';
 import {MatSidenavModule} from '@angular/material/sidenav';
 
@@ -19,26 +18,6 @@ import {DashboardModule} from '../dashboard/dashboard.module';
     NgbTooltipModule,
     NgbDropdownModule,
     DashboardModule,
-    NotifierModule.withConfig({
-      position: {
-        horizontal: {
-          position: 'right',
-          distance: 12
-        },
-        vertical: {
-          position: 'bottom',
-          distance: 60,
-          gap: 10
-        }
-      },
-      behaviour: {
-        autoHide: 1500,
-        onClick: 'hide',
-        onMouseover: 'pauseAutoHide',
-        showDismissButton: true,
-        stacking: 4
-      }
-    }),
     CommonsModule,
     MatSidenavModule
   ],
