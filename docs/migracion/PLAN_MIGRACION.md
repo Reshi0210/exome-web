@@ -71,7 +71,7 @@ src/app
 | `xlsx` | 0.18.5 | pantalla *Confront genes* (oculta) | versión de npm con vulnerabilidades conocidas; SheetJS ya no publica en npm | **eliminar en F1.5** junto con la pantalla (decidido 07/12/2026) |
 | `file-saver` | 2.0.5 | descargas | CommonJS (warning de build) | sustituir por `URL.createObjectURL` en F2 (lo recomienda el doc del back) |
 | `bootstrap` (CSS + JS) | 5.2.3 | estilos; `bootstrap.Tooltip` en Confront | — | subir a 5.3.x cuando convenga |
-| `npm`, `i`, `gulp`, `gulp-hub`, `gulp-zip` | — | `npm` e `i` **no deben ser dependencias**; gulp es tooling | — | eliminar `npm`/`i`; mover gulp a `devDependencies` (F1) |
+| `npm`, `i`, `gulp`, `gulp-hub`, `gulp-zip` | — | `npm` e `i` **no deben ser dependencias**; gulp solo generaba el WAR | — | eliminar `npm`/`i` (F1.1); eliminar gulp (F1.2b: el front ya no se despliega como WAR) |
 | `rxjs` | 7.5.7 | — | — | 7.8.x (compatible hasta Angular 22) |
 | `zone.js` | 0.11.8 | — | — | subir con cada mayor (`ng update` lo hace) |
 | `karma` + `jasmine` | 6.3 / 4.1 | 44 specs | — | mantener durante la migración; Vitest opcional en fase 4 |
@@ -114,7 +114,7 @@ la CLI diera problemas con Node 26, la alternativa es instalar Node 22 LTS (por 
 | `HttpClientModule` + `HTTP_INTERCEPTORS` | `app.module.ts`, `interceptors.barrel.ts` | deprecado en v18 | `ng update` v18 lo migra a `provideHttpClient(withInterceptorsFromDi())`; luego interceptor funcional (fase 4) |
 | `polyfills.ts` y `test.ts` | `src/` | v15 los simplifica (polyfills en `angular.json`) | `ng update` v15 |
 | Componentes no standalone | todos | v19 cambia el valor por defecto a `standalone: true` | `ng update` v19 añade `standalone: false`; migración a standalone opcional en fase 4 |
-| Builder `browser` (webpack) | `angular.json` | v18 ofrece migrar a `application` (esbuild) | aceptar la migración en U18 **y adaptar el gulp del WAR** (cambia la carpeta de salida a `dist/exome-web/browser`) |
+| Builder `browser` (webpack) | `angular.json` | v18 ofrece migrar a `application` (esbuild) | aceptar la migración en U18; la carpeta de salida pasa a `dist/exome-web/browser` (es la que se copia al servidor) |
 | `NotifierModule.withConfig` repetido en 3 módulos con `autoHide` distintos (30 s / 1,5 s) | `app.module`, `app-home.module`, `security.module` | comportamiento incoherente | desaparece al sustituir angular-notifier en F1 |
 | `onclick="document.getElementById('fileExome').click()"` en plantilla | `upload-list.component.html:70` | funciona, pero fuera de Angular | usar referencia de plantilla `#fileInput` (F2) |
 | `strict` desactivado en `tsconfig.json` (pero `strictTemplates: true`) | — | — | mantener así durante la migración; activar strict es fase 4 |
@@ -128,7 +128,7 @@ Contrastados con [FRONTEND_INTEGRACION.md](../../FRONTEND_INTEGRACION.md). Se ha
 | # | Tema | Estado actual en el front | Cambio |
 |---|---|---|---|
 | B1 | URL base | `environment.ts`: `http://localhost:8080/exome-Service`; prod: `http://185.49.184.146:8080/exome-Service` | local `http://localhost:9090` (sin context path); prod **no cambia**: `http://185.49.184.146:8080/exome-Service` (confirmado por el back, Q1) |
-| B2 | Plantilla gulp del entorno | `npm run build-prod-tomcat-dev` ejecuta `gulp buildEnv`, que **sobrescribe** `environment.prod.ts` desde `gulpfile.js/build-environment.js` (URL fija en `gulpfile.js/index.js`) | reducir el entorno a `apiUrl` y montar las rutas en los servicios; actualizar la plantilla gulp **a la vez** (si no, el build de prod vuelve a poner la URL vieja) |
+| B2 | ~~Plantilla gulp del entorno~~ | Resuelto en F1.2b: gulp eliminado; `environment.prod.ts` es la única fuente | reducir el entorno a `apiUrl` y montar las rutas en los servicios |
 | B3 | Barras finales | Las URLs con `/` final (`getUser/`, `black_list/`, `/preupdate/`, `/download/`…) siempre se concatenan con un id, así que hoy no hay barras finales | conservarlo; al refactorizar URLs, ninguna debe terminar en `/` |
 | B4 | Token de 24 h | Ya hay interceptor que ante 401 hace logout y lleva a `/login`. `isAuthenticated()` solo mira si existe el token, no `exp` | comprobar `exp` en `isAuthenticated()` / guard y borrar el token caducado |
 | B5 | Tokens viejos | Se resuelve con B4 | — |
@@ -205,9 +205,10 @@ Convenciones:
 |---|---|---|
 | F1.1 | Quitar dependencias sin uso | `npm uninstall angular2-draggable ng2-file-upload npm i`; quitar `FileUploadModule` de `commons.module.ts`. |
 | F1.2 | Ordenar `package.json` | `gulp`, `gulp-hub`, `gulp-zip` a `devDependencies`. Fijar versiones exactas de lo que se toca. |
+| F1.2b | Eliminar gulp y el WAR | El back (09/12/2026) despliega el front con nginx como estáticos en `/var/www/exome-web/` (ver `FRONTEND_INTEGRACION.md` §1). Borrar `gulpfile.js/` (WAR, `web.xml`, plantilla de entorno) y `deploy/`; `npm uninstall gulp gulp-hub gulp-zip`; script `build-prod-tomcat-dev` → `build:prod` = `ng build --configuration production --base-href /exome-web/`. |
 | F1.3 | Sustituir `angular-notifier` | Implementar el aviso con `NgbToast` (ng-bootstrap, ya instalado) o con un componente propio, **manteniendo la API de `MessageService`** (`correctOperation`, `wrongOperation`, `generalMessage`) para no tocar las pantallas. Quitar `NotifierModule.withConfig` de los 3 módulos, `<notifier-container>` de `app.component.html` y los estilos de `angular.json`. |
 | F1.4 | Sustituir `@auth0/angular-jwt` | Usar `jwt-decode` (o una función propia de 10 líneas con `atob`) en `LoginService`. Quitar `JwtModule.forRoot` de `app.module.ts`. |
-| F1.5 | Eliminar *Confront genes* (**decidido**) | Borrar la carpeta `administration/admin-confront-confront-genes/`; quitarla de `administration.module.ts` y la ruta `confront` de `administration-routing.module.ts`; quitar la entrada comentada del menú en `home-sidebar.service.ts`; quitar `getConfrontedGenes()` de `admin-users.service.ts`; quitar `getConfrontGenesList` de `environment.ts`, `environment.prod.ts` y `gulpfile.js/build-environment.js`; borrar los modelos `Request.model.ts`, `genesConfrontResponse.model.ts` y `page.ts` (y `page.spec.ts`) tras comprobar con grep que nada más los usa; `npm uninstall xlsx`. Comprobar que nada más importa `bootstrap` (JS). |
+| F1.5 | Eliminar *Confront genes* (**decidido**) | Borrar la carpeta `administration/admin-confront-confront-genes/`; quitarla de `administration.module.ts` y la ruta `confront` de `administration-routing.module.ts`; quitar la entrada comentada del menú en `home-sidebar.service.ts`; quitar `getConfrontedGenes()` de `admin-users.service.ts`; quitar `getConfrontGenesList` de `environment.ts` y `environment.prod.ts`; borrar los modelos `Request.model.ts`, `genesConfrontResponse.model.ts` y `page.ts` (y `page.spec.ts`) tras comprobar con grep que nada más los usa; `npm uninstall xlsx`. Comprobar que nada más importa `bootstrap` (JS). |
 | F1.6 | Quitar `entryComponents` | En los 3 módulos. |
 | F1.7 | Arreglar el `AuthGuard` | Usar `state.url` en lugar de `route['_routerState'].url`. |
 | F1.8 | Subir dentro de la 14 | `ng update @angular/core@14 @angular/cli@14` (14.3.x / CLI 14.2.x) para empezar U15 desde la última 14. |
@@ -216,7 +217,7 @@ Convenciones:
 
 | ID | Paso | Detalle (ver sección 3) |
 |---|---|---|
-| F2.1 | Entorno y URLs | B1 + B2 + B3: `environment.apiUrl`, rutas montadas en los servicios (o un `api-urls.ts`), plantilla gulp actualizada. Prod sigue en `http://185.49.184.146:8080/exome-Service`. |
+| F2.1 | Entorno y URLs | B1 + B2 + B3: `environment.apiUrl`, rutas montadas en los servicios (o un `api-urls.ts`). Prod sigue en `http://185.49.184.146:8080/exome-Service`. |
 | F2.2 | Sesión | B4 + B5: comprobar `exp` en `isAuthenticated()`; cerrar sesión con token caducado. |
 | F2.3 | Interceptor de errores | B6 + B7: 401 (ya existe), 403, helper de mensaje para texto plano / Blob. Aplicarlo en activación, reset y descargas. |
 | F2.4 | Guard de rol | B15: `/app/admin/employees` solo para `ROLE_ADMIN`. |
@@ -246,7 +247,7 @@ que bloquea, y solo si no hay otra salida `--force`, anotándolo en la bitácora
 | U15 | 14 → 15 | `ng update` elimina `polyfills.ts`/`test.ts` y mueve los polyfills a `angular.json`. Material 15 = MDC: `MatSidenav` no cambia; si `ng update` propone componentes *legacy*, no hacen falta. ngb 14 / fa 0.12. TS 4.8–4.9. |
 | U16 | 15 → 16 | TS 4.9.3–5.1. Guards de clase deprecados (siguen funcionando); se pueden pasar a funcionales aquí. `@angular/platform-browser-dynamic` sigue igual. ngb 15 / fa 0.13. |
 | U17 | 16 → 17 | TS 5.2–5.4. Nuevo control flow (`@if`, `@for`): migración **opcional** con `ng g @angular/core:control-flow` (mejor dejarla para la fase 4 para no mezclar cambios). ngb 16 / fa 0.14. |
-| U18 | 17 → 18 | `ng update` cambia `HttpClientModule` por `provideHttpClient(withInterceptorsFromDi())`. Ofrece la migración `use-application-builder` (esbuild): **aceptarla** y adaptar `gulpfile.js/index.js` (`buildWarTask` lee `dist/exome-web/**`; con el nuevo builder la salida es `dist/exome-web/browser/**`). Probar el WAR en un Tomcat de pruebas. ngb 17 / fa 0.15. TS 5.4–5.5. |
+| U18 | 17 → 18 | `ng update` cambia `HttpClientModule` por `provideHttpClient(withInterceptorsFromDi())`. Ofrece la migración `use-application-builder` (esbuild): **aceptarla**. La salida pasa a `dist/exome-web/browser/` (comprobar `index.html` y `<base href="/exome-web/">`). ngb 17 / fa 0.15. TS 5.4–5.5. |
 | U19 | 18 → 19 | `ng update` añade `standalone: false` a todos los componentes/directivas/pipes declarados en módulos. TS 5.5–5.8. ngb 18 / fa 1.x. |
 | U20 | 19 → 20 | Node ≥20.19 (cumple). TS 5.8–5.9. Revisar deprecaciones que avise `ng update` (p. ej. `platform-browser-dynamic`, directivas estructurales antiguas). ngb 19 / fa 2.x o 3.x. |
 | U21 | 20 → 21 | TS 5.9–6.0. Las apps nuevas son *zoneless* por defecto; **esta app sigue con zone.js** (no cambiar en este paso). ngb 20 / fa 4.x. Revisar estado de Karma (seguir con él si funciona). |
@@ -256,8 +257,8 @@ que bloquea, y solo si no hay otra salida `--force`, anotándolo en la bitácora
 
 | ID | Paso | Detalle |
 |---|---|---|
-| F3.1 | Build del WAR | `npm run build-prod-tomcat-dev` con la ruta de salida nueva; revisar `web.xml` (fallback a `index.html`), `base-href /exome-web/`. Valorar actualizar gulp 4 → 5 o sustituirlo por un script de Node. |
-| F3.2 | Prueba en Tomcat de pruebas | Smoke test completo contra el back de pruebas/producción. Comprobar los enlaces de los correos (`/exome-web/message?token=`, `/exome-web/reset-password?token=`). |
+| F3.1 | Build de producción | `npm run build:prod`; comprobar `<base href="/exome-web/">` y la URL del back en el bundle. Se despliega copiando el contenido de `dist/exome-web/browser/` a `/var/www/exome-web/` (nginx). |
+| F3.2 | Prueba en el servidor (nginx) | Smoke test completo contra el back. Comprobar enlaces directos y recarga: `/exome-web/message?token=x` y `/exome-web/reset-password?token=x` en pestaña nueva cargan el front (no 404). |
 | F3.3 | Merge | PR/merge de `migracion/angular-22` a `master` (o `main`). Tag `v2.0.0-angular22`. |
 | F3.4 | Documentación | Actualizar `README.md` (versión de Node/Angular, comandos, cómo arrancar contra el back). |
 
@@ -285,7 +286,7 @@ Ordenado de más a menos rentable:
 | Sin remoto git | — | pérdida de trabajo | F0.4 |
 | Librería de terceros sin versión compatible | media | bloquea un salto | F1 elimina las conocidas; si aparece otra, sustituirla antes del salto |
 | Umbrales de filtros mal escritos (coma decimal, vacío) → el back usa el valor por defecto sin avisar | media | resultados distintos a lo que el usuario cree | validación numérica en F2.6 |
-| Cambio de builder (U18) rompe el WAR | media | despliegue | adaptar gulp en el mismo paso y probar en Tomcat |
+| Cambio de builder (U18) cambia la carpeta de salida | baja | despliegue | comprobar `dist/exome-web/browser/index.html` y `base href` en U18 |
 | Pocos tests reales | alta | roturas silenciosas | smoke test manual en cada salto + F0.6 |
 | Cambios de estilos (Bootstrap/Material) | baja | visual | revisar pantallas en el smoke test |
 

@@ -11,7 +11,7 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 
 | | |
 |---|---|
-| Fase / paso actual | **F1.2b** |
+| Fase / paso actual | **F1.3** |
 | Siguiente paso | F1.3 — Sustituir `angular-notifier` |
 | Rama de trabajo | `migracion/angular-22` |
 | Versión de Angular en la rama | 14.2.12 |
@@ -40,7 +40,7 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 |---|---|---|---|---|---|
 | F1.1 | Quitar `angular2-draggable`, `ng2-file-upload`, `npm`, `i` | ✅ | 09/12/2026 | 5f0ae25 | 234 entradas menos en el lock, ninguna versión cambiada. 43/43, 776 kB. npm 11 no ejecuta scripts de instalación por defecto (`npm install-scripts`): ojo en instalaciones limpias (esbuild) |
 | F1.2 | Ordenar `package.json` (gulp a devDependencies) | ✅ | 09/12/2026 | 6035cc5 | gulp 4.0.2, gulp-hub 4.2.0, gulp-zip 5.1.0 fijadas. `gulp --tasks` OK |
-| F1.2b | Eliminar gulp y el WAR (el front se despliega como estáticos en nginx) | 🔄 | | | Decidido 09/12/2026 |
+| F1.2b | Eliminar gulp y el WAR (el front se despliega como estáticos en nginx) | ✅ | 09/12/2026 | d1461ec | Borrados `gulpfile.js/` y `deploy/`; 370 entradas menos en el lock. Script nuevo `npm run build:prod`. 43/43, 776 kB, `<base href="/exome-web/">` |
 | F1.3 | Sustituir `angular-notifier` (mantener API de `MessageService`) | ⬜ | | | |
 | F1.4 | Sustituir `@auth0/angular-jwt` | ⬜ | | | |
 | F1.5 | Eliminar pantalla *Confront genes*, su servicio, modelos y `xlsx` | ⬜ | | | decidido 07/12/2026 (ver "Decisiones") |
@@ -51,7 +51,7 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 ### F2 — Adaptación al backend migrado (Angular 14)
 | ID | Paso | Estado | Fecha | Commit | Notas |
 |---|---|---|---|---|---|
-| F2.1 | Entorno `apiUrl` + rutas + plantilla gulp (B1–B3) | ⬜ | | | prod sin cambios: `http://185.49.184.146:8080/exome-Service` (Q1) |
+| F2.1 | Entorno `apiUrl` + rutas (B1–B3) | ⬜ | | | prod sin cambios: `http://185.49.184.146:8080/exome-Service` (Q1) |
 | F2.2 | Sesión: caducidad `exp` (B4–B5) | ⬜ | | | |
 | F2.3 | Interceptor de errores 401/403/texto/Blob (B6–B7) | ⬜ | | | |
 | F2.4 | Guard de rol para *Users* (B15) | ⬜ | | | |
@@ -67,7 +67,7 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 | U15 | 14 → 15 (ngb 14, fa 0.12) | ⬜ | | | |
 | U16 | 15 → 16 (ngb 15, fa 0.13) | ⬜ | | | |
 | U17 | 16 → 17 (ngb 16, fa 0.14) | ⬜ | | | |
-| U18 | 17 → 18 (ngb 17, fa 0.15, builder esbuild + gulp) | ⬜ | | | |
+| U18 | 17 → 18 (ngb 17, fa 0.15, builder esbuild) | ⬜ | | | |
 | U19 | 18 → 19 (ngb 18, fa 1.x, `standalone: false`) | ⬜ | | | |
 | U20 | 19 → 20 (ngb 19, fa 2.x/3.x) | ⬜ | | | |
 | U21 | 20 → 21 (ngb 20, fa 4.x) | ⬜ | | | |
@@ -76,8 +76,8 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 ### F3 — Cierre y despliegue
 | ID | Paso | Estado | Fecha | Commit | Notas |
 |---|---|---|---|---|---|
-| F3.1 | Build del WAR con la nueva salida | ⬜ | | | |
-| F3.2 | Prueba en Tomcat + enlaces de correo | ⬜ | | | |
+| F3.1 | Build de producción (`npm run build:prod`) | ⬜ | | | |
+| F3.2 | Prueba en el servidor (nginx) + enlaces de correo | ⬜ | | | |
 | F3.3 | Merge a `master` + tag `v2.0.0-angular22` | ⬜ | | | |
 | F3.4 | README actualizado | ⬜ | | | |
 
@@ -116,6 +116,8 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 | 07/12/2026 | Versión destino Angular 22 **confirmada** por el usuario | — |
 | 07/12/2026 | **Eliminar la pantalla *Confront genes*** (`admin-confront-confront-genes/`, ruta `confront`, entrada comentada del menú, `getConfrontedGenes` y URL `getConfrontGenesList` en entornos y plantilla gulp, modelos `Request`, `GenesConfrontResponse`, `Page`, dependencia `xlsx` y el `import * as bootstrap`) | Pantalla oculta, endpoint público y `xlsx` 0.18.5 vulnerable |
 | 07/12/2026 | Mantener la pantalla de umbrales de filtros | El back usa `depth_1`, `var_depth_1`, `var_depth_2`, `depth_2` (Q2) |
+| 09/12/2026 | **El front ya no se despliega como WAR**: nginx sirve estáticos en `/var/www/exome-web/` (back en Spring Boot 4.2.0, misma API). Se eliminan gulp y el WAR (F1.2b) | Cambio de despliegue del back (`FRONTEND_INTEGRACION.md` §1) |
+| 09/12/2026 | **El back no cambia hasta que termine la migración del front.** Se trabaja en local contra `http://localhost:9090` | Indicado por el usuario |
 | 09/12/2026 | **Sin capturas de pantalla.** Se aceptan cambios visuales menores (forma de botones, colores, espaciados) por las nuevas versiones de Material/ng-bootstrap/iconos. La **funcionalidad debe ser exacta** y se verifica con el smoke test (PLAN §6) | Decisión del usuario: importa la funcionalidad, no el aspecto idéntico |
 
 ---
@@ -150,3 +152,4 @@ Añadir una línea por sesión o por paso (lo más reciente al final).
 | 09/12/2026 | F0.7 | Sin capturas por decisión del usuario (solo importa la funcionalidad). Línea base: 776 kB, 43/43 tests. **F0 completa.** Siguiente: F1.1. |
 | 09/12/2026 | F1.1 | Dependencias sin uso eliminadas (5f0ae25). Tests 43/43, build prod 776 kB. Siguiente: F1.2. |
 | 09/12/2026 | F1.2 | gulp a devDependencies con versión exacta (6035cc5). Siguiente: F1.3. |
+| 09/12/2026 | F1.2b | Revisado el cambio del back (Boot 4.2.0, nginx; API igual). Gulp y WAR eliminados (d1461ec); plan actualizado (B2, U18, F3.1, F3.2, riesgos). Siguiente: F1.3. |
