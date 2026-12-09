@@ -11,8 +11,8 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 
 | | |
 |---|---|
-| Fase / paso actual | **F1.1** (F0 completa) |
-| Siguiente paso | F1.1 — Quitar dependencias sin uso |
+| Fase / paso actual | **F1.2** |
+| Siguiente paso | F1.2 — Ordenar `package.json` |
 | Rama de trabajo | `migracion/angular-22` |
 | Versión de Angular en la rama | 14.2.12 |
 | Último tag de migración | `pre-migracion-ng14` (9d09b7f, en `master`) |
@@ -38,7 +38,7 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 ### F1 — Limpieza previa (Angular 14)
 | ID | Paso | Estado | Fecha | Commit | Notas |
 |---|---|---|---|---|---|
-| F1.1 | Quitar `angular2-draggable`, `ng2-file-upload`, `npm`, `i` | ⬜ | | | |
+| F1.1 | Quitar `angular2-draggable`, `ng2-file-upload`, `npm`, `i` | ✅ | 09/12/2026 | 5f0ae25 | 234 entradas menos en el lock, ninguna versión cambiada. 43/43, 776 kB. npm 11 no ejecuta scripts de instalación por defecto (`npm install-scripts`): ojo en instalaciones limpias (esbuild) |
 | F1.2 | Ordenar `package.json` (gulp a devDependencies) | ⬜ | | | |
 | F1.3 | Sustituir `angular-notifier` (mantener API de `MessageService`) | ⬜ | | | |
 | F1.4 | Sustituir `@auth0/angular-jwt` | ⬜ | | | |
@@ -147,3 +147,4 @@ Añadir una línea por sesión o por paso (lo más reciente al final).
 | 07/12/2026 | F0.8 | Back local OK en :9090. Entorno dev del front cambiado a `http://localhost:9090` (el resto de B1–B3 sigue en F2.1). `ng serve` compila. Pendiente F0.7: capturas. |
 | 07/12/2026 | F0.7 | Fin de sesión. App abierta en el navegador contra el back local. Al retomar: arrancar el back (:9090) y `ng serve`, hacer las capturas en `docs/migracion/capturas/ng14/`, cerrar F0.7 y seguir con F1.1. |
 | 09/12/2026 | F0.7 | Sin capturas por decisión del usuario (solo importa la funcionalidad). Línea base: 776 kB, 43/43 tests. **F0 completa.** Siguiente: F1.1. |
+| 09/12/2026 | F1.1 | Dependencias sin uso eliminadas (5f0ae25). Tests 43/43, build prod 776 kB. Siguiente: F1.2. |
