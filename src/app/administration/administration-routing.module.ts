@@ -9,12 +9,12 @@ import { KeywordsListComponent } from './admin-keywords/keywords-list/keywords-l
 import { UploadListComponent } from './admin-upload/upload-list/upload-list.component';
 import { WhiteListListComponent } from './admin-white-list/white-list-list/white-list-list.component';
 import { UserGuideComponent } from './user-guide/user-guide.component';
-import { RegisterComponent } from '../register/register.component';
+import { RoleGuard } from '../security/role-guard.service';
 
 const administrationRoutes: Routes = [
   { 
     path: '', component: AdminHomeComponent, children: [
-       { path: 'employees', component: EmployeeListComponent },
+       { path: 'employees', component: EmployeeListComponent, canActivate: [RoleGuard], data: { role: 'ROLE_ADMIN' } },
        { path: 'white', component: WhiteListListComponent },
        { path: 'black', component: BlackListListComponent },
        { path: 'keywords', component: KeywordsListComponent },
