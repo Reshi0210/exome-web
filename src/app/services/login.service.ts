@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable, Subject } from 'rxjs';
 import { tap, map } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
-import { JwtHelperService } from '@auth0/angular-jwt';
+import { decodeJwt } from './jwt';
 
 @Injectable({
   providedIn: 'root'
@@ -11,7 +11,7 @@ import { JwtHelperService } from '@auth0/angular-jwt';
 export class LoginService {
   message = new Subject<string>();
 
-  constructor(private http: HttpClient, private jwtDecoder: JwtHelperService) {
+  constructor(private http: HttpClient) {
   }
 
   login(username: string, password: string): Observable<any> {
@@ -20,7 +20,7 @@ export class LoginService {
       password: password
     }).pipe(
       tap((data: any) => {
-        const userData = this.jwtDecoder.decodeToken(data.token);
+        const userData = decodeJwt(data.token);
         this.setUsername(userData.subject);
         this.setToken(data.token);
       })
@@ -47,7 +47,7 @@ export class LoginService {
     if(!exist_token)
     return false;
 
-    const userData = this.jwtDecoder.decodeToken(localStorage.getItem('usertoken'));
+    const userData = decodeJwt(localStorage.getItem('usertoken'));
     var userPermisos:string[] = userData.roles;
     if(userPermisos !== undefined && userPermisos !== null)
     {

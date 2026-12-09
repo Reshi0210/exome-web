@@ -7,7 +7,6 @@ import {HttpClientModule} from '@angular/common/http';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import { FormsModule } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { JwtModule } from '@auth0/angular-jwt';
 import { ConfirmationModalService } from './services/confirmation-modal/confirmation-modal.service';
 import { httpInterceptorProviders } from './services/interceptors/interceptors.barrel';
 import { ConfirmationModalComponent } from './services/confirmation-modal/confirmation-modal/confirmation-modal.component';
@@ -38,12 +37,7 @@ import { ToastContainerComponent } from './toast-container/toast-container.compo
     NgbToastModule,
     FormsModule,
     HttpClientModule,
-    BrowserAnimationsModule,
-    JwtModule.forRoot({
-      config: {
-        tokenGetter:  () => localStorage.getItem('usertoken')
-      }
-    })
+    BrowserAnimationsModule
   ],
   providers: [
     ConfirmationModalService,

@@ -4,7 +4,6 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterTestingModule } from '@angular/router/testing';
 import { DatePipe } from '@angular/common';
 import { NgbActiveModal, NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { JwtHelperService } from '@auth0/angular-jwt';
 
 /**
  * Configuración común para los specs "should create".
@@ -26,8 +25,6 @@ export const TEST_IMPORTS = [
 export const TEST_PROVIDERS: Provider[] = [
   NgbActiveModal,
   DatePipe, // CommonsModule lo provee en la app
-  // @auth0/angular-jwt se quita en F1.4
-  { provide: JwtHelperService, useValue: new JwtHelperService() },
 ];
 
 export const TEST_SCHEMAS: SchemaMetadata[] = [NO_ERRORS_SCHEMA];
