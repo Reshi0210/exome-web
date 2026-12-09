@@ -1,7 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { FileUploadModule } from 'ng2-file-upload';
 import { NgbActiveModal, NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 
@@ -15,7 +14,6 @@ import { LoadImageComponent } from './load-image/load-image.component';
     CommonModule,
     FormsModule,
     ReactiveFormsModule,
-    FileUploadModule,
     NgbModule,
     FontAwesomeModule
   ],
