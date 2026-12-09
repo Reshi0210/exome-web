@@ -11,10 +11,10 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 
 | | |
 |---|---|
-| Fase / paso actual | **F1.8** |
-| Siguiente paso | F1.8 — Última 14.x |
+| Fase / paso actual | **F2.1** (F1 completa) |
+| Siguiente paso | F2.1 — Entorno `apiUrl` + rutas (B1–B3) |
 | Rama de trabajo | `migracion/angular-22` |
-| Versión de Angular en la rama | 14.2.12 |
+| Versión de Angular en la rama | 14.3.0 |
 | Último tag de migración | `pre-migracion-ng14` (9d09b7f, en `master`) |
 | Ruta del proyecto | `C:\Exome-Web` |
 | Bloqueos abiertos | Ninguno. Todas las preguntas al back respondidas (Q1–Q5). |
@@ -46,7 +46,7 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 | F1.5 | Eliminar pantalla *Confront genes*, su servicio, modelos y `xlsx` | ✅ | 09/12/2026 | 779acc2 | 559 líneas menos. 55/55 (se van 2 specs), 756 kB |
 | F1.6 | Quitar `entryComponents` | ✅ | 09/12/2026 | e7d5a39 | 3 módulos. 55/55 |
 | F1.7 | `AuthGuard` con `state.url` | ✅ | 09/12/2026 | 43b2bad | + 2 tests del guard. 57/57 |
-| F1.8 | Última 14.x (core 14.3 / CLI 14.2) | ⬜ | | | |
+| F1.8 | Última 14.x (core 14.3 / CLI 14.2) | ✅ | 09/12/2026 | 2159b4f | core 14.3.0, CLI/build-angular 14.2.13, localize 14.3.0. Sin migraciones. 57/57, 755 kB |
 
 ### F2 — Adaptación al backend migrado (Angular 14)
 | ID | Paso | Estado | Fecha | Commit | Notas |
@@ -103,6 +103,7 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 |---|---|---|---|---|---|---|
 | Análisis 07/12/2026 (copia en ruta sin `!`) | 14.2.12 | ✅ | ✅ | 776 kB (173 kB transferidos) | ~15/44 | budget inicial > 500 kB; `file-saver` CommonJS |
 | **Línea base F0** 09/12/2026 (`C:\Exome-Web`, tras F0.6) | 14.2.12 | ✅ | ✅ | 776 kB (173 kB transferidos) | 43/43 | los mismos |
+| Fin de F1 09/12/2026 | 14.3.0 | ✅ | ✅ | 755 kB (169 kB transferidos) | 57/57 | budget > 500 kB; `file-saver` CommonJS |
 
 ---
 
@@ -156,3 +157,4 @@ Añadir una línea por sesión o por paso (lo más reciente al final).
 | 09/12/2026 | F1.3 | angular-notifier sustituido por NgbToast (44510fa). Tests 52/52 (9 nuevos de comportamiento), build 765 kB. Pendiente: que el usuario vea los avisos en el navegador. |
 | 09/12/2026 | F1.3, F1.4 | Usuario confirma los avisos en el navegador. angular-jwt sustituido por `decodeJwt` (bde334e). Tests 57/57, build 761 kB. Siguiente: F1.5. |
 | 09/12/2026 | F1.5–F1.7 | Confront genes eliminada, entryComponents fuera, AuthGuard con state.url. Tests 57/57, build 756 kB. Siguiente: F1.8. |
+| 09/12/2026 | F1.8 | Angular 14.3.0 / CLI 14.2.13 (2159b4f). **F1 completa.** Siguiente: F2.1. |
