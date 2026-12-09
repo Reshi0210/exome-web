@@ -48,8 +48,6 @@ const url = 'http://185.49.184.146:8080/exome-Service';
             /* Patient*/
             getFilterPatientList: url + '/api/patient',
 
-             /* ConFrontGenes*/
-        getConfrontGenesList: url + '/api/confront_genes',
 
           /* Register*/
      getRegisterUserUrl: url + '/register/create',

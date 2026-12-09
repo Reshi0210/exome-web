@@ -13,8 +13,6 @@ import { Keyword } from '../models/keyword.model';
 import { Exome } from '../models/exome.model';
 import { FilterExome } from '../models/filterExome.model';
 import { Patient } from '../models/patient.model';
-import { Request} from '../models/Request.model';
-import { GenesConfrontResponse } from '../models/genesConfrontResponse.model';
 
 @Injectable({
   providedIn: 'root'
@@ -356,8 +354,5 @@ export class AdminUsersService {
         );
   }
 
-  getConfrontedGenes(request:Request): Observable<any> {
-    return this.http.post(environment.urls.getConfrontGenesList,request);
-  }
 
 }

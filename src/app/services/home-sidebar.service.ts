@@ -145,14 +145,6 @@ export class HomeSidebarService {
       }
     );
 
- /*   adminSubMenu.submenus.push(
-      {
-        title: 'Confront Genes',
-        link: 'app/admin/confront',
-        type: 'simple'
-      }
-    ); */
-
     adminSubMenu.submenus.push(
       {
         title: 'User Guide',

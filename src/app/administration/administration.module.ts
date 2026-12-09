@@ -16,7 +16,6 @@ import { KeywordsListComponent } from './admin-keywords/keywords-list/keywords-l
 import { UploadListComponent } from './admin-upload/upload-list/upload-list.component';
 import { FilterListComponent } from './admin-filter/filter-list/filter-list.component';
 import { FilterStatusListComponent } from './admin-filter-status/filter-status-list/filter-status-list.component';
-import { AdminConfrontConfrontGenesComponent } from './admin-confront-confront-genes/admin-confront-confront-genes.component';
 import { UserGuideComponent } from './user-guide/user-guide.component';
 
 
@@ -42,7 +41,6 @@ import { UserGuideComponent } from './user-guide/user-guide.component';
     UploadListComponent,
     FilterListComponent,
     FilterStatusListComponent,
-    AdminConfrontConfrontGenesComponent,
     UserGuideComponent
   ],
   entryComponents: [

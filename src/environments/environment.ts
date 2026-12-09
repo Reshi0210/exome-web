@@ -56,8 +56,6 @@ export const environment = {
     /* Patient*/
     getFilterPatientList: url + '/api/patient',
 
-    /* ConFrontGenes*/
-    getConfrontGenesList: url + '/api/confront_genes',
 
     /* Register*/
      getRegisterUserUrl: url + '/register/create',
