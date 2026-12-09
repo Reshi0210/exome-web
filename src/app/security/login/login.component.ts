@@ -21,8 +21,6 @@ export class LoginComponent implements OnInit, OnDestroy {
   waitingResponse: boolean;
   connection_error: string;
   showPassword: boolean;
-  registerUrl: string;
-  forgotYourPassUrl:string
 
   redirectUrl: string;
   queryParamsSubscription: Subscription;
@@ -33,11 +31,6 @@ export class LoginComponent implements OnInit, OnDestroy {
     private route: ActivatedRoute,
     private loginService: LoginService,
     private messageService: MessageService) {
-
-      const contextPath = window.location.pathname.split('/')[1]; // Obtiene el contexto de la URL (primer segmento después de localhost:8080)
-
-      this.registerUrl = window.location.origin + '/' + contextPath + '/register';
-      this.forgotYourPassUrl = window.location.origin + '/' + contextPath + '/pass-request';
   }
 
   ngOnInit() {
