@@ -1,14 +1,20 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { faPlusSquare, faPenSquare, faCog, faFilter, faEraser, faTimes, faUpload } from '@fortawesome/free-solid-svg-icons';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { Subscription, from } from 'rxjs';
+import { Subscription, timer } from 'rxjs';
 import { Exome } from 'src/app/models/exome.model';
 import { AdminUsersService } from 'src/app/services/admin-users.service';
 import { MessageService } from 'src/app/services/message.service';
 import { UserPreferencesService } from 'src/app/services/user-preferences.service';
 import { saveAs } from 'file-saver'
 import { LoginService } from 'src/app/services/login.service';
+
+/** Límites de la subida (FRONTEND_INTEGRACION.md §6, subida de exomas). */
+export const UPLOAD_MAX_BYTES = 42991616; // 41 MB
+export const UPLOAD_EXTENSION = '.xlsx';
+/** Cada cuánto se recarga el listado mientras haya subidas en espera o procesándose. */
+export const UPLOAD_POLL_MS = 5000;
 
 @Component({
   selector: 'app-upload-list',
@@ -54,6 +60,10 @@ export class UploadListComponent implements OnInit, OnDestroy {
 
   saveExomeSubscription: Subscription;
 
+  pollSubscription: Subscription;
+
+  @ViewChild('fileExome') fileExomeInput: ElementRef<HTMLInputElement>;
+
   constructor(private messageService: MessageService, private adminService: AdminUsersService,
     private modalService: NgbModal, private userPreferences: UserPreferencesService,
     public loginService: LoginService) { }
@@ -80,6 +90,8 @@ export class UploadListComponent implements OnInit, OnDestroy {
     if (this.saveExomeSubscription) {
       this.saveExomeSubscription.unsubscribe();
     }
+
+    this.stopPolling();
   }
 
   FilterAction(actionId: string) {
@@ -99,14 +111,18 @@ export class UploadListComponent implements OnInit, OnDestroy {
 
   }
 
-  private getFilterExomeLists(page: number) {
+  /** `silent`: recarga del polling, sin spinner ni aviso de error. */
+  private getFilterExomeLists(page: number, silent = false) {
 
     if (this.exomeListSubscription) {
       this.exomeListSubscription.unsubscribe();
     }
+    this.stopPolling();
 
-    this.loadingExomeList = true;
-    this.errorLoadingExomeList = false;
+    if (!silent) {
+      this.loadingExomeList = true;
+      this.errorLoadingExomeList = false;
+    }
 
     this.exomeListSubscription = this.adminService.getFilterExomeList(this.currentFilter.filterText, this.currentFilter.filterProperty, null, page, this.itemsPerPage)
       .subscribe(
@@ -131,8 +147,12 @@ export class UploadListComponent implements OnInit, OnDestroy {
               : 0)))
            : 1) 
           : 1;
+          this.schedulePolling();
         },
         (error: HttpErrorResponse) => {
+          if (silent) {
+            return; // se reintenta al volver a la pantalla o al subir otro fichero
+          }
           this.loadingExomeList = false;
           this.errorLoadingExomeList = true;
 
@@ -143,6 +163,21 @@ export class UploadListComponent implements OnInit, OnDestroy {
           this.messageService.generalMessage(false, message);
         }
       )
+  }
+
+  /** Hay subidas sin terminar en la página: volver a pedir el listado dentro de UPLOAD_POLL_MS. */
+  private schedulePolling() {
+    const pending = (this.items || []).some(item => item.status === 'Waiting' || item.status === 'Processing');
+    if (pending) {
+      this.pollSubscription = timer(UPLOAD_POLL_MS).subscribe(() => this.getFilterExomeLists(this.currentPage, true));
+    }
+  }
+
+  private stopPolling() {
+    if (this.pollSubscription) {
+      this.pollSubscription.unsubscribe();
+      this.pollSubscription = null;
+    }
   }
 
   pageChanged(page) {
@@ -163,14 +198,39 @@ export class UploadListComponent implements OnInit, OnDestroy {
     this.getFilterExomeLists(0);
   }
 
+  selectExomeFile() {
+    this.fileExomeInput.nativeElement.click();
+  }
+
+  /** null si el fichero se puede subir; si no, el motivo. */
+  validateExomeFile(file: File): string | null {
+    if (!file.name.toLowerCase().endsWith(UPLOAD_EXTENSION)) {
+      return 'Solo se admiten ficheros .xlsx.';
+    }
+    if (file.size > UPLOAD_MAX_BYTES) {
+      return 'El fichero supera el tamaño máximo (41 MB).';
+    }
+    return null;
+  }
+
   onFileExomeChanged(event) {
 
-    if (event.target.files[0]) {
+    const file: File = event.target.files[0];
+    // Vaciar el input para poder volver a elegir el mismo fichero (p. ej. tras un error)
+    event.target.value = '';
+
+    if (file) {
+
+      const invalid = this.validateExomeFile(file);
+      if (invalid) {
+        this.messageService.generalMessage(false, invalid);
+        return;
+      }
 
       if (this.modalSubscription) {
         this.modalSubscription.unsubscribe();
       }
-      this.selectedExcelFile = event.target.files[0];
+      this.selectedExcelFile = file;
 
       this.selectedExcelFileName = this.selectedExcelFile.name;
 

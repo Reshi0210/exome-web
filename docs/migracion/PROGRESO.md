@@ -56,7 +56,7 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 | F2.2 | Sesión: caducidad `exp` (B4–B5) | ✅ | 09/12/2026 | 3b9378a | Token caducado/manipulado → se borra y al login. Guard también `canActivateChild`. 71/71 |
 | F2.3 | Interceptor de errores 401/403/texto/Blob (B6–B7) | ✅ | 09/12/2026 | 1519934 | `ErrorMessageInterceptor`; comprobado con errores reales del back. 81/81 |
 | F2.4 | Guard de rol para *Users* (B15) | ✅ | 09/12/2026 | 6877aa3 | `RoleGuard` con `data.role`. 84/84 |
-| F2.5 | Subida: `.xlsx`, tamaño, polling, sin `onclick` (B11–B12) | ⬜ | | | |
+| F2.5 | Subida: `.xlsx`, tamaño, polling, sin `onclick` (B11–B12) | 🔄 | | | |
 | F2.6 | Filtros: polling + validación numérica de umbrales (B12, B14) | ⬜ | | | Q2: el back usa los umbrales → mantener la pantalla |
 | F2.7 | Descargas sin `file-saver` (B13) | ⬜ | | | |
 | F2.8 | Modelos tipados (B17) | ⬜ | | | |
