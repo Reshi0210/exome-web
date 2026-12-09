@@ -43,11 +43,6 @@ import { UserGuideComponent } from './user-guide/user-guide.component';
     FilterStatusListComponent,
     UserGuideComponent
   ],
-  entryComponents: [
-    EmployeeEditComponent,
-    BlackListEditComponent,
-    WhiteListEditComponent
-  ],
   providers: [
   ]
 })

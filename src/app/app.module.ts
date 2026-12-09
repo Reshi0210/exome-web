@@ -28,7 +28,6 @@ import { ToastContainerComponent } from './toast-container/toast-container.compo
     PassResetComponent,
     ToastContainerComponent
   ],
-  entryComponents: [ConfirmationModalComponent],
   imports: [
     BrowserModule,
     AppRoutingModule,

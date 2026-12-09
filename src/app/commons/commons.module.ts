@@ -30,7 +30,6 @@ import { LoadImageComponent } from './load-image/load-image.component';
 	  PaginatorComponent,
     LoadImageComponent
   ],
-  entryComponents: [],
   providers: [NgbActiveModal, DatePipe]
 
 })
