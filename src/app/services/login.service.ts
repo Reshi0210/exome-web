@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, Subject } from 'rxjs';
 import { tap, map } from 'rxjs/operators';
-import { environment } from 'src/environments/environment';
+import { API } from './api-urls';
 import { decodeJwt } from './jwt';
 
 @Injectable({
@@ -15,7 +15,7 @@ export class LoginService {
   }
 
   login(username: string, password: string): Observable<any> {
-    return this.http.post(environment.urls.login, {
+    return this.http.post(API.login, {
       email: username,
       password: password
     }).pipe(

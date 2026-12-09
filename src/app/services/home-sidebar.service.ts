@@ -7,7 +7,6 @@ import {
 import { map, tap } from 'rxjs/operators';
 
 import { ComponentClickedButton } from '../models/componentClickedButton';
-import { environment } from 'src/environments/environment';
 import { SidebarConfig } from '../models/sidebar-config.interface';
 import { LoginService } from './login.service';
 

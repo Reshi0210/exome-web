@@ -52,7 +52,7 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 ### F2 — Adaptación al backend migrado (Angular 14)
 | ID | Paso | Estado | Fecha | Commit | Notas |
 |---|---|---|---|---|---|
-| F2.1 | Entorno `apiUrl` + rutas (B1–B3) | ⬜ | | | prod sin cambios: `http://185.49.184.146:8080/exome-Service` (Q1) |
+| F2.1 | Entorno `apiUrl` + rutas (B1–B3) | 🔄 | | | prod sin cambios: `http://185.49.184.146:8080/exome-Service` (Q1) |
 | F2.2 | Sesión: caducidad `exp` (B4–B5) | ⬜ | | | |
 | F2.3 | Interceptor de errores 401/403/texto/Blob (B6–B7) | ⬜ | | | |
 | F2.4 | Guard de rol para *Users* (B15) | ⬜ | | | |

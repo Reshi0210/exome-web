@@ -5,7 +5,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { User } from '../models/user.model';
 import { map } from 'rxjs/operators';
 import { Order } from '../models/order.enum';
-import { environment } from 'src/environments/environment';
+import { API } from './api-urls';
 import { Role } from '../models/role.model';
 import { BlackList } from '../models/blacklist.model';
 import { WhiteList } from '../models/whitelist.model';
@@ -53,7 +53,7 @@ export class AdminUsersService {
     const params = new HttpParams()
       .set('email', username);
 
-    return this.http.get(environment.urls.getUserByUserName, {params}).pipe(
+    return this.http.get(API.userByUserName, {params}).pipe(
       map(
         (user: any) => user
       )
@@ -61,11 +61,11 @@ export class AdminUsersService {
   }
 
   updateUser(user: User): Observable<any> {
-    return this.http.post(environment.urls.updateUser, user);
+    return this.http.post(API.updateUser, user);
   }
 
   private getUsers(filterParams: HttpParams): Observable<{total: number, users: User[]}> {
-    return this.http.get(environment.urls.getFilterUsers, {params: filterParams}).pipe(
+    return this.http.get(API.filterUsers, {params: filterParams}).pipe(
       map((data: any[]) => {
         return {
           total: data['total'],
@@ -79,17 +79,17 @@ export class AdminUsersService {
   deleteUser(id: string): Observable<any> {
     var ids:string [] = [];
     ids.push(id);
-    return this.http.post(environment.urls.deleteUserList, ids);
+    return this.http.post(API.deleteUserList, ids);
   }
 
   getRegisteredRoles(): Observable<Role[]> {
-    return this.http.get(environment.urls.getRoles).pipe(
+    return this.http.get(API.roles).pipe(
       map((data: any[]) => data.map(item => item))
     );
   }
 
   getUser(id: string): Observable<User> {
-    return this.http.get<User>(environment.urls.getUser + id);
+    return this.http.get<User>(API.user(id));
   }
 
   getFilterBlackList(filterText: string, filterProperty: string, order: Order, page: number, pageSize: number ): 
@@ -101,7 +101,7 @@ export class AdminUsersService {
       .set('page', page.toString())
       .set('size', pageSize.toString());
 
-      return this.http.get(environment.urls.getFilterBlackLists, {params: defaultParams}).pipe(
+      return this.http.get(API.blackLists, {params: defaultParams}).pipe(
         map((data: any[]) => {
           return {
             total: data['total'],
@@ -112,15 +112,15 @@ export class AdminUsersService {
   }
 
   getBlackList(id: string): Observable<BlackList> {
-    return this.http.get<BlackList>(environment.urls.getBlackList + id);
+    return this.http.get<BlackList>(API.blackList(id));
   }
 
   updateBlackList(blackList: BlackList): Observable<any> {
-    return this.http.post(environment.urls.updateBlackList, blackList);
+    return this.http.post(API.blackLists, blackList);
   }
 
   deleteBlackList(id: string): Observable<any> {
-    return this.http.delete(environment.urls.deleteBlackList + id);
+    return this.http.delete(API.blackList(id));
   }
 
   getFilterWhiteList(filterText: string, filterProperty: string, order: Order, page: number, pageSize: number ): 
@@ -132,7 +132,7 @@ export class AdminUsersService {
       .set('page', page.toString())
       .set('size', pageSize.toString());
 
-      return this.http.get(environment.urls.getFilterWhiteLists, {params: defaultParams}).pipe(
+      return this.http.get(API.whiteLists, {params: defaultParams}).pipe(
         map((data: any[]) => {
           return {
             total: data['total'],
@@ -143,15 +143,15 @@ export class AdminUsersService {
   }
 
   getWhiteList(id: string): Observable<WhiteList> {
-    return this.http.get<WhiteList>(environment.urls.getWhiteList + id);
+    return this.http.get<WhiteList>(API.whiteList(id));
   }
 
   updateWhiteList(blackList: WhiteList): Observable<any> {
-    return this.http.post(environment.urls.updateWhiteList, blackList);
+    return this.http.post(API.whiteLists, blackList);
   }
 
   deleteWhiteList(id: string): Observable<any> {
-    return this.http.delete(environment.urls.deleteWhiteList + id);
+    return this.http.delete(API.whiteList(id));
   }
 
   getFilterKeyword(filterText: string, filterProperty: string, order: Order, page: number, pageSize: number ): 
@@ -163,7 +163,7 @@ export class AdminUsersService {
       .set('page', page.toString())
       .set('size', pageSize.toString());
 
-      return this.http.get(environment.urls.getFilterKeyword, {params: defaultParams}).pipe(
+      return this.http.get(API.keywords, {params: defaultParams}).pipe(
         map((data: any[]) => {
           return {
             total: data['total'],
@@ -174,15 +174,15 @@ export class AdminUsersService {
   }
 
   getKeyword(id: string): Observable<Keyword> {
-    return this.http.get<Keyword>(environment.urls.getKeyword + id);
+    return this.http.get<Keyword>(API.keyword(id));
   }
 
   updateKeyword(blackList: Keyword): Observable<any> {
-    return this.http.post(environment.urls.updateKeyword, blackList);
+    return this.http.post(API.keywords, blackList);
   }
 
   deleteKeyword(id: string): Observable<any> {
-    return this.http.delete(environment.urls.deleteKeyword + id);
+    return this.http.delete(API.keyword(id));
   }
 
   getFilterExomeList(filterText: string, filterProperty: string, order: Order, page: number, pageSize: number ): 
@@ -194,7 +194,7 @@ export class AdminUsersService {
     .set('page', page.toString())
     .set('size', pageSize.toString());
 
-    return this.http.get(environment.urls.getFilterExomeList, {params: defaultParams}).pipe(
+    return this.http.get(API.uploadExomes, {params: defaultParams}).pipe(
       map((data: any[]) => {
         return {
           total: data['total'],
@@ -229,7 +229,7 @@ export class AdminUsersService {
     const fd: FormData = new FormData();
     fd.append('file', file);
 
-    return this.http.post(environment.urls.preUpdateExome + genoma, fd)
+    return this.http.post(API.preUpdateExome(genoma), fd)
         .pipe(
           map(respuesta => {
             if (!respuesta) {
@@ -249,7 +249,7 @@ export class AdminUsersService {
     .set('page', page.toString())
     .set('size', pageSize.toString());
 
-    return this.http.get(environment.urls.getFilterExomePerformedList, {params: defaultParams}).pipe(
+    return this.http.get(API.filterExomes, {params: defaultParams}).pipe(
       map((data: any[]) => {
         return {
           total: data['total'],
@@ -290,7 +290,7 @@ export class AdminUsersService {
     .set('page', page.toString())
     .set('size', pageSize.toString());
 
-    return this.http.get(environment.urls.getFilterPatientList, {params: defaultParams}).pipe(
+    return this.http.get(API.patients, {params: defaultParams}).pipe(
       map((data: any[]) => {
         return {
           total: data['total'],
@@ -304,7 +304,7 @@ export class AdminUsersService {
   {
     const defaultParams = new HttpParams()
     .set('name_file', fileName);
-    return this.http.get(environment.urls.saveUploadExome, {params: defaultParams})
+    return this.http.get(API.saveUploadExome, {params: defaultParams})
         .pipe(
           map(respuesta => {
             if (!respuesta) {
@@ -317,7 +317,7 @@ export class AdminUsersService {
 
   saveFilter(filter: any)
   {
-    return this.http.post(environment.urls.saveFilterExome, filter)
+    return this.http.post(API.filterExomes, filter)
         .pipe(
           map(respuesta => {
             if (!respuesta) {
@@ -330,7 +330,7 @@ export class AdminUsersService {
 
   downloadFilterExome(id: string): Observable<any>
   {
-    return this.http.get(environment.urls.downloadFilterExome + id, { responseType: 'blob'})
+    return this.http.get(API.downloadFilterExome(id), { responseType: 'blob'})
         .pipe(
           map(respuesta => {
             if (!respuesta) {
@@ -343,7 +343,7 @@ export class AdminUsersService {
 
   downloadExome(id: string): Observable<any>
   {
-    return this.http.get(environment.urls.downloadExome + id, { responseType: 'blob'})
+    return this.http.get(API.downloadExome(id), { responseType: 'blob'})
         .pipe(
           map(respuesta => {
             if (!respuesta) {
