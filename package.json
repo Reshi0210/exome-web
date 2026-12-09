@@ -5,7 +5,7 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
-    "build-prod-tomcat-dev": "gulp buildEnv && ng build --configuration production --base-href /exome-web/ && gulp buildWar",
+    "build:prod": "ng build --configuration production --base-href /exome-web/",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },
@@ -37,9 +37,6 @@
     "@angular/cli": "~14.0.5",
     "@angular/compiler-cli": "^14.0.0",
     "@types/jasmine": "~4.0.0",
-    "gulp": "4.0.2",
-    "gulp-hub": "4.2.0",
-    "gulp-zip": "5.1.0",
     "jasmine-core": "~4.1.0",
     "karma": "~6.3.0",
     "karma-chrome-launcher": "~3.1.0",

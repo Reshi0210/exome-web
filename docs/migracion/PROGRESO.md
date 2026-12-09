@@ -11,7 +11,7 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 
 | | |
 |---|---|
-| Fase / paso actual | **F1.3** |
+| Fase / paso actual | **F1.2b** |
 | Siguiente paso | F1.3 — Sustituir `angular-notifier` |
 | Rama de trabajo | `migracion/angular-22` |
 | Versión de Angular en la rama | 14.2.12 |
@@ -40,6 +40,7 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 |---|---|---|---|---|---|
 | F1.1 | Quitar `angular2-draggable`, `ng2-file-upload`, `npm`, `i` | ✅ | 09/12/2026 | 5f0ae25 | 234 entradas menos en el lock, ninguna versión cambiada. 43/43, 776 kB. npm 11 no ejecuta scripts de instalación por defecto (`npm install-scripts`): ojo en instalaciones limpias (esbuild) |
 | F1.2 | Ordenar `package.json` (gulp a devDependencies) | ✅ | 09/12/2026 | 6035cc5 | gulp 4.0.2, gulp-hub 4.2.0, gulp-zip 5.1.0 fijadas. `gulp --tasks` OK |
+| F1.2b | Eliminar gulp y el WAR (el front se despliega como estáticos en nginx) | 🔄 | | | Decidido 09/12/2026 |
 | F1.3 | Sustituir `angular-notifier` (mantener API de `MessageService`) | ⬜ | | | |
 | F1.4 | Sustituir `@auth0/angular-jwt` | ⬜ | | | |
 | F1.5 | Eliminar pantalla *Confront genes*, su servicio, modelos y `xlsx` | ⬜ | | | decidido 07/12/2026 (ver "Decisiones") |
