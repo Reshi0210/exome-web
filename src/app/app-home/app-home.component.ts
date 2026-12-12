@@ -6,9 +6,10 @@ import { Subscription } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
-  selector: 'app-home',
-  templateUrl: './app-home.component.html',
-  styleUrls: ['./app.component.scss']
+    selector: 'app-home',
+    templateUrl: './app-home.component.html',
+    styleUrls: ['./app.component.scss'],
+    standalone: false
 })
 export class AppHomeComponent implements OnInit, OnDestroy {
   sideBarState = true;

@@ -33,9 +33,10 @@ export function parseThreshold(value: any, kind: 'int' | 'ratio'): number | null
 }
 
 @Component({
-  selector: 'app-filter-list',
-  templateUrl: './filter-list.component.html',
-  styleUrls: ['./filter-list.component.css']
+    selector: 'app-filter-list',
+    templateUrl: './filter-list.component.html',
+    styleUrls: ['./filter-list.component.css'],
+    standalone: false
 })
 export class FilterListComponent implements OnInit, OnDestroy {
 

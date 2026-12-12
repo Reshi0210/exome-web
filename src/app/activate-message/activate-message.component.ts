@@ -3,9 +3,10 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { RegisterService } from '../services/register.service';
 
 @Component({
-  selector: 'app-activate-message',
-  templateUrl: './activate-message.component.html',
-  styleUrls: ['./activate-message.component.css']
+    selector: 'app-activate-message',
+    templateUrl: './activate-message.component.html',
+    styleUrls: ['./activate-message.component.css'],
+    standalone: false
 })
 export class ActivateMessageComponent implements OnInit {
 

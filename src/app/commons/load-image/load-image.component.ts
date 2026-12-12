@@ -2,9 +2,10 @@ import {Component, EventEmitter, Input, Output} from '@angular/core';
 import { faImage, faTimes } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
-  selector: 'app-load-image',
-  templateUrl: './load-image.component.html',
-  styleUrls: ['./load-image.component.scss']
+    selector: 'app-load-image',
+    templateUrl: './load-image.component.html',
+    styleUrls: ['./load-image.component.scss'],
+    standalone: false
 })
 export class LoadImageComponent {
   @Output() selectedFile = new EventEmitter<File>();

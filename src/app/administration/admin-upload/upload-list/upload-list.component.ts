@@ -17,9 +17,10 @@ export const UPLOAD_EXTENSION = '.xlsx';
 export const UPLOAD_POLL_MS = 5000;
 
 @Component({
-  selector: 'app-upload-list',
-  templateUrl: './upload-list.component.html',
-  styleUrls: ['./upload-list.component.css']
+    selector: 'app-upload-list',
+    templateUrl: './upload-list.component.html',
+    styleUrls: ['./upload-list.component.css'],
+    standalone: false
 })
 export class UploadListComponent implements OnInit, OnDestroy {
 

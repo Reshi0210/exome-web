@@ -9,9 +9,10 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { faCog, faImage } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
-  selector: 'app-employee-edit',
-  templateUrl: './employee-edit.component.html',
-  styleUrls: ['./employee-edit.component.scss']
+    selector: 'app-employee-edit',
+    templateUrl: './employee-edit.component.html',
+    styleUrls: ['./employee-edit.component.scss'],
+    standalone: false
 })
 export class EmployeeEditComponent implements OnInit, OnDestroy {
 

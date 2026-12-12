@@ -9,9 +9,10 @@ import { AdminUsersService } from 'src/app/services/admin-users.service';
 import { MessageService } from 'src/app/services/message.service';
 
 @Component({
-  selector: 'app-keywords-edit',
-  templateUrl: './keywords-edit.component.html',
-  styleUrls: ['./keywords-edit.component.css']
+    selector: 'app-keywords-edit',
+    templateUrl: './keywords-edit.component.html',
+    styleUrls: ['./keywords-edit.component.css'],
+    standalone: false
 })
 export class KeywordsEditComponent implements OnInit, OnDestroy {
 

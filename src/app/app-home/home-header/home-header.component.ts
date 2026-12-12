@@ -9,9 +9,10 @@ import { MessageService } from '../../services/message.service';
 import { Subscription } from 'rxjs';
 
 @Component({
-  selector: 'app-home-header',
-  templateUrl: './home-header.component.html',
-  styleUrls: ['./home-header.component.css']
+    selector: 'app-home-header',
+    templateUrl: './home-header.component.html',
+    styleUrls: ['./home-header.component.css'],
+    standalone: false
 })
 export class HomeHeaderComponent implements OnInit, OnDestroy {
   faBarsIcon = faBars;

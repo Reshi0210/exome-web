@@ -6,9 +6,10 @@ import { AdminUsersService } from 'src/app/services/admin-users.service';
 import { DatePipe } from '@angular/common';
 
 @Component({
-  selector: 'app-dashboard',
-  templateUrl: './graphic.component.html',
-  styleUrls: ['./graphic.component.css']
+    selector: 'app-dashboard',
+    templateUrl: './graphic.component.html',
+    styleUrls: ['./graphic.component.css'],
+    standalone: false
 })
 export class GraphicComponent implements OnInit, OnDestroy {
 

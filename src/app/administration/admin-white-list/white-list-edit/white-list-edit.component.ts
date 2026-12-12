@@ -9,9 +9,10 @@ import { AdminUsersService } from 'src/app/services/admin-users.service';
 import { MessageService } from 'src/app/services/message.service';
 
 @Component({
-  selector: 'app-white-list-edit',
-  templateUrl: './white-list-edit.component.html',
-  styleUrls: ['./white-list-edit.component.css']
+    selector: 'app-white-list-edit',
+    templateUrl: './white-list-edit.component.html',
+    styleUrls: ['./white-list-edit.component.css'],
+    standalone: false
 })
 export class WhiteListEditComponent implements OnInit, OnDestroy {
 

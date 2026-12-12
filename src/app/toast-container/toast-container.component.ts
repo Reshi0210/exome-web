@@ -7,9 +7,10 @@ import { MessageService, Toast, TOAST_DELAY_MS } from '../services/message.servi
  * Se cierran solos, al hacer clic o con el botón; con el ratón encima no se cierran.
  */
 @Component({
-  selector: 'app-toast-container',
-  templateUrl: './toast-container.component.html',
-  styleUrls: ['./toast-container.component.css']
+    selector: 'app-toast-container',
+    templateUrl: './toast-container.component.html',
+    styleUrls: ['./toast-container.component.css'],
+    standalone: false
 })
 export class ToastContainerComponent {
 

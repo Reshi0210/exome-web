@@ -11,9 +11,10 @@ import { BlackListEditComponent } from '../black-list-edit/black-list-edit.compo
 import { LoginService } from 'src/app/services/login.service';
 
 @Component({
-  selector: 'app-black-list-list',
-  templateUrl: './black-list-list.component.html',
-  styleUrls: ['./black-list-list.component.css']
+    selector: 'app-black-list-list',
+    templateUrl: './black-list-list.component.html',
+    styleUrls: ['./black-list-list.component.css'],
+    standalone: false
 })
 export class BlackListListComponent implements OnInit, OnDestroy {
 

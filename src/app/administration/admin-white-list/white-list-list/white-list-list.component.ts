@@ -11,9 +11,10 @@ import { WhiteListEditComponent } from '../../admin-white-list/white-list-edit/w
 import { LoginService } from 'src/app/services/login.service';
 
 @Component({
-  selector: 'app-white-list-list',
-  templateUrl: './white-list-list.component.html',
-  styleUrls: ['./white-list-list.component.css']
+    selector: 'app-white-list-list',
+    templateUrl: './white-list-list.component.html',
+    styleUrls: ['./white-list-list.component.css'],
+    standalone: false
 })
 export class WhiteListListComponent implements OnInit, OnDestroy {
 

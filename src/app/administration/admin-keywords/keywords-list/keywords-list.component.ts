@@ -10,9 +10,10 @@ import { UserPreferencesService } from 'src/app/services/user-preferences.servic
 import { KeywordsEditComponent } from '../keywords-edit/keywords-edit.component';
 
 @Component({
-  selector: 'app-keywords-list',
-  templateUrl: './keywords-list.component.html',
-  styleUrls: ['./keywords-list.component.css']
+    selector: 'app-keywords-list',
+    templateUrl: './keywords-list.component.html',
+    styleUrls: ['./keywords-list.component.css'],
+    standalone: false
 })
 export class KeywordsListComponent implements OnInit, OnDestroy {
 

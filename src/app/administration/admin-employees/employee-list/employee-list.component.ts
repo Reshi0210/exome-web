@@ -14,9 +14,10 @@ import { EmployeeEditComponent } from '../employee-edit/employee-edit.component'
 import { UserPreferencesService } from 'src/app/services/user-preferences.service';
 
 @Component({
-  selector: 'app-employee-list',
-  templateUrl: './employee-list.component.html',
-  styleUrls: ['./employee-list.component.scss']
+    selector: 'app-employee-list',
+    templateUrl: './employee-list.component.html',
+    styleUrls: ['./employee-list.component.scss'],
+    standalone: false
 })
 export class EmployeeListComponent implements OnInit, OnDestroy {
 

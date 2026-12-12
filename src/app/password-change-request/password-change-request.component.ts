@@ -3,9 +3,10 @@ import { RegisterService } from '../services/register.service';
 import { Router } from '@angular/router';
 
 @Component({
-  selector: 'app-password-change-request',
-  templateUrl: './password-change-request.component.html',
-  styleUrls: ['./password-change-request.component.css']
+    selector: 'app-password-change-request',
+    templateUrl: './password-change-request.component.html',
+    styleUrls: ['./password-change-request.component.css'],
+    standalone: false
 })
 export class PasswordChangeRequestComponent   {
 

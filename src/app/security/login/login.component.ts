@@ -7,9 +7,10 @@ import { UserPreferencesService } from 'src/app/services/user-preferences.servic
 import { MessageService } from 'src/app/services/message.service';
 
 @Component({
-  selector: 'app-login',
-  templateUrl: './login.component.html',
-  styleUrls: ['./login.component.css']
+    selector: 'app-login',
+    templateUrl: './login.component.html',
+    styleUrls: ['./login.component.css'],
+    standalone: false
 })
 export class LoginComponent implements OnInit, OnDestroy {
   faEyeSlashIcon = faEyeSlash;

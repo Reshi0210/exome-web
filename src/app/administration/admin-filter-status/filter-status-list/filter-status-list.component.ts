@@ -13,9 +13,10 @@ import { saveXlsx } from 'src/app/commons/download';
 export const FILTER_POLL_MS = 5000;
 
 @Component({
-  selector: 'app-filter-status-list',
-  templateUrl: './filter-status-list.component.html',
-  styleUrls: ['./filter-status-list.component.css']
+    selector: 'app-filter-status-list',
+    templateUrl: './filter-status-list.component.html',
+    styleUrls: ['./filter-status-list.component.css'],
+    standalone: false
 })
 export class FilterStatusListComponent implements OnInit, OnDestroy {
 

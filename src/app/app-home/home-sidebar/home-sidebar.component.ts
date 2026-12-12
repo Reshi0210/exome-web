@@ -9,16 +9,17 @@ import { ComponentItem } from 'src/app/models/ComponentItem';
 import { ComponentClickedButton } from 'src/app/models/componentClickedButton';
 
 @Component({
-  selector: 'app-home-sidebar',
-  templateUrl: './home-sidebar.component.html',
-  styleUrls: ['./home-sidebar.component.scss'],
-  animations: [
-    trigger('slide', [
-      state('up', style({ height: 0 })),
-      state('down', style({ height: '*' })),
-      transition('up <=> down', animate(200))
-    ])
-  ]
+    selector: 'app-home-sidebar',
+    templateUrl: './home-sidebar.component.html',
+    styleUrls: ['./home-sidebar.component.scss'],
+    animations: [
+        trigger('slide', [
+            state('up', style({ height: 0 })),
+            state('down', style({ height: '*' })),
+            transition('up <=> down', animate(200))
+        ])
+    ],
+    standalone: false
 })
 export class HomeSidebarComponent implements OnInit, OnDestroy {
   faCaretDownIcon = faCaretDown;

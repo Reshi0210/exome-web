@@ -3,9 +3,10 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { RegisterService } from '../services/register.service';
 
 @Component({
-  selector: 'app-pass-reset',
-  templateUrl: './pass-reset.component.html',
-  styleUrls: ['./pass-reset.component.css']
+    selector: 'app-pass-reset',
+    templateUrl: './pass-reset.component.html',
+    styleUrls: ['./pass-reset.component.css'],
+    standalone: false
 })
 export class PassResetComponent  {
 
