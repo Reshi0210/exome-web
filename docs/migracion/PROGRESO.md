@@ -11,11 +11,11 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 
 | | |
 |---|---|
-| Fase / paso actual | **U16** |
-| Siguiente paso | U16 — Angular 15 → 16 |
+| Fase / paso actual | **U17** |
+| Siguiente paso | U17 — Angular 16 → 17 |
 | Rama de trabajo | `migracion/angular-22` |
-| Versión de Angular en la rama | 15.2.10 |
-| Último tag de migración | `mig-ng15` (1667d25) |
+| Versión de Angular en la rama | 16.2.12 |
+| Último tag de migración | `mig-ng16` (ce810c5) |
 | Ruta del proyecto | `C:\Exome-Web` |
 | Bloqueos abiertos | Ninguno |
 
@@ -66,7 +66,7 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 | ID | Salto | Estado | Fecha | Commit / tag | Notas |
 |---|---|---|---|---|---|
 | U15 | 14 → 15 (ngb 14, fa 0.12) | ✅ | 12/12/2026 | 1667d25 / `mig-ng15` | core 15.2.10, Material/CDK 15.2.9, ngb 14.2.0, fa 0.12.1, TS 4.9.5. Sin cambios de código. 108/108. Bundle +99 kB (ver Métricas) |
-| U16 | 15 → 16 (ngb 15, fa 0.13) | 🔄 | | | |
+| U16 | 15 → 16 (ngb 15, fa 0.13) | ✅ | 12/12/2026 | ce810c5 / `mig-ng16` | core 16.2.12, Material/CDK 16.2.14, ngb 15.1.2, fa 0.13.0, TS 4.9.5. Guards sin interfaces deprecadas. 108/108 |
 | U17 | 16 → 17 (ngb 16, fa 0.14) | ⬜ | | | |
 | U18 | 17 → 18 (ngb 17, fa 0.15, builder esbuild) | ⬜ | | | |
 | U19 | 18 → 19 (ngb 18, fa 1.x, `standalone: false`) | ⬜ | | | |
@@ -108,6 +108,7 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 | Fin de F1 09/12/2026 | 14.3.0 | ✅ | ✅ | 755 kB (169 kB transferidos) | 57/57 | budget > 500 kB; `file-saver` CommonJS |
 | Fin de F2 09/12/2026 | 14.3.0 | ✅ | ✅ | 759 kB (170 kB transferidos) | 108/108 | budget > 500 kB |
 | U15 12/12/2026 | 15.2.10 | ✅ | ✅ | 858 kB (191 kB transferidos; main 632 kB) | 108/108 | budget > 500 kB. +99 kB en main respecto a F2: revisar en U18 (esbuild) |
+| U16 12/12/2026 | 16.2.12 | ✅ | ✅ | 771 kB (173 kB transferidos; main 545 kB) | 108/108 | budget > 500 kB |
 
 ---
 
@@ -169,3 +170,4 @@ Añadir una línea por sesión o por paso (lo más reciente al final).
 | 09/12/2026 | F2.9 | Fin de sesión. F2.1–F2.7 hechos; el usuario aún no ha probado nada en el navegador. Al retomar: arrancar back (:9090) y `ng serve`, hacer la prueba manual de F2.9 (lista en el último mensaje de la sesión y PLAN §6), poner el tag `mig-ng14-backend-ok` y empezar U15. Decidir lo de la paginación. |
 | 12/12/2026 | F2.9, U15 | Tag `mig-ng14-backend-ok` sin prueba manual (aplazada al final). Empieza U15. |
 | 12/12/2026 | U15 | Angular 15 sin cambios de código (1667d25, tag `mig-ng15`). `ng update` tarda ~10 min en instalar. Siguiente: U16. |
+| 12/12/2026 | U16 | Angular 16 (ce810c5, tag `mig-ng16`). El bundle vuelve a 771 kB. Siguiente: U17. |
