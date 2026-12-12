@@ -11,11 +11,11 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 
 | | |
 |---|---|
-| Fase / paso actual | **U22** |
-| Siguiente paso | U22 — Angular 21 → 22 (último salto) |
+| Fase / paso actual | **Prueba manual (F2.9) y F3** — saltos de versión terminados |
+| Siguiente paso | Prueba manual completa (PLAN §6) en Angular 22; después F3.1 |
 | Rama de trabajo | `migracion/angular-22` |
-| Versión de Angular en la rama | 21.2.27 |
-| Último tag de migración | `mig-ng21` (c09bc39) |
+| Versión de Angular en la rama | **22.3.3** |
+| Último tag de migración | `mig-ng22` (7a564d9) |
 | Ruta del proyecto | `C:\Exome-Web` |
 | Bloqueos abiertos | Ninguno |
 
@@ -72,7 +72,7 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 | U19 | 18 → 19 (ngb 18, fa 1.x, `standalone: false`) | ✅ | 12/12/2026 | 4973f4d / `mig-ng19` | core 19.2.25, Material/CDK 19.2.19, ngb 18.0.0, fa 1.0.0, TS 5.8.3. `standalone: false` en 30 componentes. Tests con `@angular/build:karma`; fuera build-angular. 108/108 |
 | U20 | 19 → 20 (ngb 19, fa 2.x/3.x) | ✅ | 12/12/2026 | 0e0d341 / `mig-ng20` | core 20.3.36, Material/CDK 20.2.14, ngb 19.0.1, fa 3.0.0 + Font Awesome 7.3.1 (núcleo e iconos). 108/108. Bundle +50 kB |
 | U21 | 20 → 21 (ngb 20, fa 4.x) | ✅ | 12/12/2026 | c09bc39 / `mig-ng21` | core 21.2.27, ngb 20.0.0, fa 4.0.0, TS 5.9.3. Sigue con zone.js (`provideZoneChangeDetection` en main.ts y en test.ts). Control flow migrado (F4.1). 108/108 |
-| U22 | 21 → 22 (ngb 21, fa 5.x) | 🔄 | | | |
+| U22 | 21 → 22 (ngb 21, fa 5.x) | ✅ | 12/12/2026 | 7a564d9 / `mig-ng22` | core 22.3.3, Material/CDK 22.3.3, ngb 21.0.0, fa 5.1.0, Popper 2.11.8, TS 6.0.3 (`strict: false` explícito, `paths` en vez de `baseUrl`). Change detection `Eager` en todos los componentes. 108/108 |
 
 ### F3 — Cierre y despliegue
 | ID | Paso | Estado | Fecha | Commit | Notas |
@@ -114,6 +114,7 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 | U19 12/12/2026 | 19.2.25 | ✅ | ✅ | 777 kB (175 kB transferidos) | 108/108 | budget; aviso CSS `.btn-group>+.btn` de Bootstrap 5.2.3 (inofensivo) |
 | U20 12/12/2026 | 20.3.36 | ✅ | ✅ | 827 kB (183 kB transferidos) | 108/108 | budget (sin el aviso CSS de Bootstrap) |
 | U21 12/12/2026 | 21.2.27 | ✅ | ✅ | 830 kB (184 kB transferidos) | 108/108 | budget |
+| U22 12/12/2026 | 22.3.3 | ✅ | ✅ (~5 s) | 859 kB (188 kB transferidos) | 108/108 | budget |
 
 ---
 
@@ -133,6 +134,7 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 | 12/12/2026 | **Prueba manual (smoke test) aplazada al final**, antes de F3. Cada salto se cierra con tests + build + tag | Decisión del usuario. Para localizar un fallo, comparar entre tags |
 | 12/12/2026 | Arreglo de la paginación (página vacía de más) en F4.5 | No bloquea la migración |
 | 12/12/2026 | **El build de producción es obligatorio en cada salto**, no basta con los tests | Los specs usan `NO_ERRORS_SCHEMA` y no detectan errores de plantilla (en U18 solo el build vio que `[classes]` de fa-icon ya no existe) |
+| 12/12/2026 | **Los tests se ejecutan desde PowerShell, cmd o la terminal de VS Code**, no desde Git Bash | Con Angular 22 el builder de Karma no encuentra los specs si la ruta viene de Git Bash (`/c/Exome-Web`) |
 
 ---
 
@@ -182,3 +184,4 @@ Añadir una línea por sesión o por paso (lo más reciente al final).
 | 12/12/2026 | U19 | Angular 19 (4973f4d, tag `mig-ng19`). Tests ya con el builder nuevo. Siguiente: U20. |
 | 12/12/2026 | U20 | Angular 20 + Font Awesome 7 (0e0d341, tag `mig-ng20`). Siguiente: U21. |
 | 12/12/2026 | U21 | Angular 21 (c09bc39, tag `mig-ng21`). Control flow migrado. TestBed con zone.js como la app. Siguiente: U22. |
+| 12/12/2026 | U22 | **Angular 22.3.3** (7a564d9, tag `mig-ng22`). Saltos de versión terminados en una sesión (U15–U22). Pendiente: prueba manual completa (F2.9, aplazada) y F3 (build, despliegue en nginx, merge). |
