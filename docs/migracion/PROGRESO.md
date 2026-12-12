@@ -69,7 +69,7 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 | U16 | 15 → 16 (ngb 15, fa 0.13) | ✅ | 12/12/2026 | ce810c5 / `mig-ng16` | core 16.2.12, Material/CDK 16.2.14, ngb 15.1.2, fa 0.13.0, TS 4.9.5. Guards sin interfaces deprecadas. 108/108 |
 | U17 | 16 → 17 (ngb 16, fa 0.14) | ✅ | 12/12/2026 | 640f268 / `mig-ng17` | core 17.3.12, Material/CDK 17.3.10, ngb 16.0.0, fa 0.14.1, TS 5.4.5. Solo `buildTarget` en angular.json. 108/108 |
 | U18 | 17 → 18 (ngb 17, fa 0.15, builder esbuild) | ✅ | 12/12/2026 | 016f4b7 / `mig-ng18` | core 18.2.14, builder `@angular/build:application` (salida `dist/exome-web/browser/`), ngb 17.0.1, fa 0.15.0. Tests aún con `@angular-devkit/build-angular:karma` (en la 18 no hay `@angular/build:karma`): quitarlo en U19. `[classes]` de fa-icon → `class`. 108/108 |
-| U19 | 18 → 19 (ngb 18, fa 1.x, `standalone: false`) | ⬜ | | | |
+| U19 | 18 → 19 (ngb 18, fa 1.x, `standalone: false`) | 🔄 | | | |
 | U20 | 19 → 20 (ngb 19, fa 2.x/3.x) | ⬜ | | | |
 | U21 | 20 → 21 (ngb 20, fa 4.x) | ⬜ | | | |
 | U22 | 21 → 22 (ngb 21, fa 5.x) | ⬜ | | | |
