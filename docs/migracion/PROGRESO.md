@@ -66,7 +66,7 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 | ID | Salto | Estado | Fecha | Commit / tag | Notas |
 |---|---|---|---|---|---|
 | U15 | 14 → 15 (ngb 14, fa 0.12) | ✅ | 12/12/2026 | 1667d25 / `mig-ng15` | core 15.2.10, Material/CDK 15.2.9, ngb 14.2.0, fa 0.12.1, TS 4.9.5. Sin cambios de código. 108/108. Bundle +99 kB (ver Métricas) |
-| U16 | 15 → 16 (ngb 15, fa 0.13) | ⬜ | | | |
+| U16 | 15 → 16 (ngb 15, fa 0.13) | 🔄 | | | |
 | U17 | 16 → 17 (ngb 16, fa 0.14) | ⬜ | | | |
 | U18 | 17 → 18 (ngb 17, fa 0.15, builder esbuild) | ⬜ | | | |
 | U19 | 18 → 19 (ngb 18, fa 1.x, `standalone: false`) | ⬜ | | | |
