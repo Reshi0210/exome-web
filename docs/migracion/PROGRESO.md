@@ -11,11 +11,11 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 
 | | |
 |---|---|
-| Fase / paso actual | **U20** |
-| Siguiente paso | U20 — Angular 19 → 20 |
+| Fase / paso actual | **U21** |
+| Siguiente paso | U21 — Angular 20 → 21 (sigue con zone.js) |
 | Rama de trabajo | `migracion/angular-22` |
-| Versión de Angular en la rama | 19.2.25 |
-| Último tag de migración | `mig-ng19` (4973f4d) |
+| Versión de Angular en la rama | 20.3.36 |
+| Último tag de migración | `mig-ng20` (0e0d341) |
 | Ruta del proyecto | `C:\Exome-Web` |
 | Bloqueos abiertos | Ninguno |
 
@@ -70,7 +70,7 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 | U17 | 16 → 17 (ngb 16, fa 0.14) | ✅ | 12/12/2026 | 640f268 / `mig-ng17` | core 17.3.12, Material/CDK 17.3.10, ngb 16.0.0, fa 0.14.1, TS 5.4.5. Solo `buildTarget` en angular.json. 108/108 |
 | U18 | 17 → 18 (ngb 17, fa 0.15, builder esbuild) | ✅ | 12/12/2026 | 016f4b7 / `mig-ng18` | core 18.2.14, builder `@angular/build:application` (salida `dist/exome-web/browser/`), ngb 17.0.1, fa 0.15.0. Tests aún con `@angular-devkit/build-angular:karma` (en la 18 no hay `@angular/build:karma`): quitarlo en U19. `[classes]` de fa-icon → `class`. 108/108 |
 | U19 | 18 → 19 (ngb 18, fa 1.x, `standalone: false`) | ✅ | 12/12/2026 | 4973f4d / `mig-ng19` | core 19.2.25, Material/CDK 19.2.19, ngb 18.0.0, fa 1.0.0, TS 5.8.3. `standalone: false` en 30 componentes. Tests con `@angular/build:karma`; fuera build-angular. 108/108 |
-| U20 | 19 → 20 (ngb 19, fa 2.x/3.x) | 🔄 | | | |
+| U20 | 19 → 20 (ngb 19, fa 2.x/3.x) | ✅ | 12/12/2026 | 0e0d341 / `mig-ng20` | core 20.3.36, Material/CDK 20.2.14, ngb 19.0.1, fa 3.0.0 + Font Awesome 7.3.1 (núcleo e iconos). 108/108. Bundle +50 kB |
 | U21 | 20 → 21 (ngb 20, fa 4.x) | ⬜ | | | |
 | U22 | 21 → 22 (ngb 21, fa 5.x) | ⬜ | | | |
 
@@ -112,6 +112,7 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 | U17 12/12/2026 | 17.3.12 | ✅ | ✅ | 789 kB (main 562 kB) | 108/108 | budget > 500 kB |
 | U18 12/12/2026 | 18.2.14 | ✅ (esbuild) | ✅ (~6 s) | 778 kB (173 kB transferidos) | 108/108 | budget > 512 kB |
 | U19 12/12/2026 | 19.2.25 | ✅ | ✅ | 777 kB (175 kB transferidos) | 108/108 | budget; aviso CSS `.btn-group>+.btn` de Bootstrap 5.2.3 (inofensivo) |
+| U20 12/12/2026 | 20.3.36 | ✅ | ✅ | 827 kB (183 kB transferidos) | 108/108 | budget (sin el aviso CSS de Bootstrap) |
 
 ---
 
@@ -178,3 +179,4 @@ Añadir una línea por sesión o por paso (lo más reciente al final).
 | 12/12/2026 | U17 | Angular 17 (640f268, tag `mig-ng17`). Siguiente: U18 (builder esbuild). |
 | 12/12/2026 | U18 | Angular 18 + builder esbuild (016f4b7, tag `mig-ng18`). La migración del builder la hizo el CLI 22 temporal: puso `@angular/build:karma` (no existe en la 18) → tests con build-angular 18 hasta U19. Siguiente: U19. |
 | 12/12/2026 | U19 | Angular 19 (4973f4d, tag `mig-ng19`). Tests ya con el builder nuevo. Siguiente: U20. |
+| 12/12/2026 | U20 | Angular 20 + Font Awesome 7 (0e0d341, tag `mig-ng20`). Siguiente: U21. |
