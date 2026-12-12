@@ -19,15 +19,19 @@
         <input type="password" id="confirmPassword" class="form-control form-control-lg" placeholder="Confirm Password" name="confirmPassword" [(ngModel)]="confirmPassword" required>
       </div>
 
-      <div *ngIf="registrationError" class="text-danger mb-3">
-        {{ registrationError }}
-      </div>
-
-      <div *ngIf="isLoading" class="text-center">
-        <div class="spinner-border text-primary" role="status">
-          <span class="visually-hidden">Loading...</span>
+      @if (registrationError) {
+        <div class="text-danger mb-3">
+          {{ registrationError }}
         </div>
-      </div>
+      }
+
+      @if (isLoading) {
+        <div class="text-center">
+          <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+          </div>
+        </div>
+      }
 
       <button type="submit" class="btn login-btn w-100" [disabled]="!registerForm.form.valid || isLoading">
         Register

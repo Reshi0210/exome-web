@@ -11,8 +11,10 @@
           {{ username }}
         </p>
         <div class="ml-2" style="margin-left: 10px;margin-right: 10px;">
-          <fa-icon *ngIf="!userImage" [icon]="faUserCircleIcon" class="d-block text-light" size='2x'>
-          </fa-icon>
+          @if (!userImage) {
+            <fa-icon [icon]="faUserCircleIcon" class="d-block text-light" size='2x'>
+            </fa-icon>
+          }
         </div>
       </div>
       <div class="ml-2" (click)="logout()" style="margin-right: 10px;cursor: pointer;">

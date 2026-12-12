@@ -39,9 +39,11 @@
             <div class="col-12" style="margin-top: 20px;margin-bottom: 20px;">
               <div id="legend" style="display: flex;">
                 <p>Legend: <b>P</b>=Patient, <b>C</b>=Control, <b>CP</b>=Consanguineous Parent</p>
-                <div *ngIf="loadingData" style="margin-left: 30px;">
-                  <div class="spinner-border text-primary"></div>
-                </div>
+                @if (loadingData) {
+                  <div style="margin-left: 30px;">
+                    <div class="spinner-border text-primary"></div>
+                  </div>
+                }
               </div>
               <div class="table-responsive">
                 <table id="patientsTable" class="table table-bordered table-hover table-sm mt-0 table-dark">
@@ -56,36 +58,40 @@
                     </tr>
                   </thead>
                   <tbody>
-                    <tr *ngFor="let item of items;let i=index">
-                      <td> {{item.code}}</td>
-                      <td>
-                        <label style="margin-bottom: 0px;">
-                          <input type="checkbox" (change)="onChangePatient($event,item.id)"
-                            [checked]="onContainsPatient(item.id)">
-                        </label>
-                      </td>
-                      <td>
-                        <label style="margin-bottom: 0px;">
-                          <input type="checkbox" (change)="onChangeControl($event,item.id)"
-                            [checked]="onContainsControl(item.id)">
-                        </label>
-                      </td>
-                      <td>
-                        <label style="margin-bottom: 0px;">
-                          <input type="checkbox" (change)="onChangeConsParent($event,item.id)"
-                            [checked]="onContainsConsParent(item.id)">
-                        </label>
-                      </td>
-                      <td> {{item.userName}}</td>
-                      <td> {{item.genome}}</td>
-                    </tr>
+                    @for (item of items; track item; let i = $index) {
+                      <tr>
+                        <td> {{item.code}}</td>
+                        <td>
+                          <label style="margin-bottom: 0px;">
+                            <input type="checkbox" (change)="onChangePatient($event,item.id)"
+                              [checked]="onContainsPatient(item.id)">
+                          </label>
+                        </td>
+                        <td>
+                          <label style="margin-bottom: 0px;">
+                            <input type="checkbox" (change)="onChangeControl($event,item.id)"
+                              [checked]="onContainsControl(item.id)">
+                          </label>
+                        </td>
+                        <td>
+                          <label style="margin-bottom: 0px;">
+                            <input type="checkbox" (change)="onChangeConsParent($event,item.id)"
+                              [checked]="onContainsConsParent(item.id)">
+                          </label>
+                        </td>
+                        <td> {{item.userName}}</td>
+                        <td> {{item.genome}}</td>
+                      </tr>
+                    }
                   </tbody>
                 </table>
                 <div class="d-flex">
                   <div class="row">
-                    <app-paginator *ngIf="!loadingData && !errorLoadingData" (pageChange)="pageChanged($event)"
-                      [currentPage]="currentPage + 1" [maxPage]=totalPages [totalItems]=totalItems>
-                    </app-paginator>
+                    @if (!loadingData && !errorLoadingData) {
+                      <app-paginator (pageChange)="pageChanged($event)"
+                        [currentPage]="currentPage + 1" [maxPage]=totalPages [totalItems]=totalItems>
+                      </app-paginator>
+                    }
                   </div>
                 </div>
               </div>
@@ -140,50 +146,54 @@
                 </label>
               </div>
               <!-- <div style="margin-top: 5px;margin-bottom: 5px;">
-                <label style="margin-bottom: 0px;">
-                  <input type="checkbox" formControlName='cb7' />
-                  Mark in orange genes with keywords in <b>genecards.org</b>.
-                </label>
-              </div> -->
-              <!-- <div style="margin-top: 5px;margin-bottom: 5px;">
-                <label style="margin-bottom: 0px;">
-                  <input type="checkbox" formControlName='cb8' />
-                  Mark in orange genes with keywords in <b>mousemine.org</b>.
-                </label>
-              </div> -->
-              <div style="margin-top: 5px;margin-bottom: 5px;">
-                <label style="margin-bottom: 0px;">
-                  <input type="checkbox" formControlName='cb9' />
-                  Remove 3’ and 5’ UTR zones.
-                </label>
-              </div>
-              <div style="margin-top: 5px;margin-bottom: 5px;">
-                <label style="margin-bottom: 0px;">
-                  <input type="checkbox" formControlName='cb10' />
-                  Remove synonymous.
-                </label>
-              </div>
-              <div style="margin-top: 5px;margin-bottom: 5px;">
-                <label style="margin-bottom: 0px;">
-                  <input type="checkbox" formControlName='cb11' />
-                  Match PID and II lists and highlight in green.
-                </label>
-              </div>
-            </div>
-            <div style="display: flex; align-items: center;">
-              <div *ngIf="invalidThresholds().length" class="text-danger me-3">
-                Revisa los umbrales en rojo: Depth es un número entero; Var/Depth, un decimal entre 0 y 1 (con punto o coma).
-              </div>
-              <button [disabled] = "Disabled()" type="submit" class="btn btn-primary" (click)="AddFilter()">Submit</button>
-              <div *ngIf="sendData" style="margin-left: 30px;">
-                <div class="spinner-border text-primary"></div>
-              </div>
-            </div>
-          </form>
+              <label style="margin-bottom: 0px;">
+                <input type="checkbox" formControlName='cb7' />
+                Mark in orange genes with keywords in <b>genecards.org</b>.
+              </label>
+            </div> -->
+            <!-- <div style="margin-top: 5px;margin-bottom: 5px;">
+            <label style="margin-bottom: 0px;">
+              <input type="checkbox" formControlName='cb8' />
+              Mark in orange genes with keywords in <b>mousemine.org</b>.
+            </label>
+          </div> -->
+          <div style="margin-top: 5px;margin-bottom: 5px;">
+            <label style="margin-bottom: 0px;">
+              <input type="checkbox" formControlName='cb9' />
+              Remove 3’ and 5’ UTR zones.
+            </label>
+          </div>
+          <div style="margin-top: 5px;margin-bottom: 5px;">
+            <label style="margin-bottom: 0px;">
+              <input type="checkbox" formControlName='cb10' />
+              Remove synonymous.
+            </label>
+          </div>
+          <div style="margin-top: 5px;margin-bottom: 5px;">
+            <label style="margin-bottom: 0px;">
+              <input type="checkbox" formControlName='cb11' />
+              Match PID and II lists and highlight in green.
+            </label>
+          </div>
         </div>
-      </div>
+        <div style="display: flex; align-items: center;">
+          @if (invalidThresholds().length) {
+            <div class="text-danger me-3">
+              Revisa los umbrales en rojo: Depth es un número entero; Var/Depth, un decimal entre 0 y 1 (con punto o coma).
+            </div>
+          }
+          <button [disabled] = "Disabled()" type="submit" class="btn btn-primary" (click)="AddFilter()">Submit</button>
+          @if (sendData) {
+            <div style="margin-left: 30px;">
+              <div class="spinner-border text-primary"></div>
+            </div>
+          }
+        </div>
+      </form>
     </div>
   </div>
+</div>
+</div>
 </div>
 <div #btnKeyPress (click)="AddFilter()">
 </div>

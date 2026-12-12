@@ -14,12 +14,16 @@
                 [placeholder]="'Email'" [(ngModel)]="username">
             </div>
             <div class="form-group" style="position: relative;">
-              <span *ngIf="showPassword" (click)="showPassword = !showPassword" class='cursor-pointer eye-icon'>
-                <fa-icon [icon]="faEyeSlashIcon" class="text-muted" size='lg'></fa-icon>
-              </span>
-              <span *ngIf="!showPassword" class='cursor-pointer eye-icon' (click)="showPassword = !showPassword">
-                <fa-icon [icon]="faEyeIcon" class="text-muted" size='lg'></fa-icon>
-              </span>
+              @if (showPassword) {
+                <span (click)="showPassword = !showPassword" class='cursor-pointer eye-icon'>
+                  <fa-icon [icon]="faEyeSlashIcon" class="text-muted" size='lg'></fa-icon>
+                </span>
+              }
+              @if (!showPassword) {
+                <span class='cursor-pointer eye-icon' (click)="showPassword = !showPassword">
+                  <fa-icon [icon]="faEyeIcon" class="text-muted" size='lg'></fa-icon>
+                </span>
+              }
               <input [type]="[showPassword ? 'text' : 'password']" id="password" class="form-control form-control-lg" name="login"
                 [placeholder]="'Password'" [(ngModel)]="password" required maxlength="30">
             </div>
@@ -28,28 +32,34 @@
               <button #btnKeyPress (click)="submit()" [disabled]="!(username && password)" class="btn login-btn">
                 Sign in
               </button>
-              <span class="ml-2" *ngIf="waitingResponse">
-                <div class="spinner-border text-primary"></div>
-              </span>
+              @if (waitingResponse) {
+                <span class="ml-2">
+                  <div class="spinner-border text-primary"></div>
+                </span>
+              }
               <span class="spacer"></span>
             </div>
             <div class="mt-3">
-              <h6 class="m-0 p-0" style="color: red;" *ngIf="message">
-                <fa-icon [icon]="faWarningIcon" size='lg' class="mr-1"></fa-icon>
-                {{message}}
-              </h6>
-              <h6 class="m-0 p-0" style="color: red;" *ngIf="connection_error">
-                <fa-icon [icon]="faWarningIcon" size='lg' class="mr-1"></fa-icon>
-                {{connection_error }}
-              </h6>
+              @if (message) {
+                <h6 class="m-0 p-0" style="color: red;">
+                  <fa-icon [icon]="faWarningIcon" size='lg' class="mr-1"></fa-icon>
+                  {{message}}
+                </h6>
+              }
+              @if (connection_error) {
+                <h6 class="m-0 p-0" style="color: red;">
+                  <fa-icon [icon]="faWarningIcon" size='lg' class="mr-1"></fa-icon>
+                  {{connection_error }}
+                </h6>
+              }
             </div>
             <a routerLink="/register" target="_blank">Register here</a>
             <br>
-            <br>
-            <a routerLink="/pass-request" target="_blank">You forgot your pass?</a>
-          </form>
+              <br>
+                <a routerLink="/pass-request" target="_blank">You forgot your pass?</a>
+              </form>
+            </div>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-</div>

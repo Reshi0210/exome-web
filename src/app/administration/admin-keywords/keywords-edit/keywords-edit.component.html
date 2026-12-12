@@ -1,21 +1,28 @@
-<div *ngIf="loadingData || updateData">
+@if (loadingData || updateData) {
+  <div>
     <div class="spinner-border text-primary"></div>
   </div>
-  <div *ngIf="!loadingData && !errorLoadingData" class='container-fluid'>
+}
+@if (!loadingData && !errorLoadingData) {
+  <div class='container-fluid'>
     <div class='row'>
       <div class='col-12' style="padding-left: 0px;padding-right: 0px;">
         <div class="card">
           <div class="card-header">
             <div class="d-flex align-items-center">
               <h5 class='mb-0'>
-                <div *ngIf="+keywordId > 0">
-                  <fa-icon [icon]="faCogIcon"></fa-icon>
-                  Update keyword 
-                </div>
-                <div *ngIf="+keywordId == 0">
-                  <fa-icon [icon]="faCogIcon"></fa-icon>
-                  Create keyword
-                </div>
+                @if (+keywordId > 0) {
+                  <div>
+                    <fa-icon [icon]="faCogIcon"></fa-icon>
+                    Update keyword
+                  </div>
+                }
+                @if (+keywordId == 0) {
+                  <div>
+                    <fa-icon [icon]="faCogIcon"></fa-icon>
+                    Create keyword
+                  </div>
+                }
               </h5>
             </div>
           </div>
@@ -38,25 +45,33 @@
               </div>
               <hr class='mt-3'>
               <div class="mr-0 ml-0">
-                <label *ngIf="+keywordId > 0" style="margin-bottom: 0px;">
-                  <input type="checkbox" (change)="onCheckboxAcceptChange($event)" [checked]="creating" />
-                  Confirm Update
-                </label>
-                <label *ngIf="+keywordId == 0" style="margin-bottom: 0px;">
-                  <input type="checkbox" (change)="onCheckboxAcceptChange($event)" [checked]="creating" />
-                  Confirm Creation
-                </label>
+                @if (+keywordId > 0) {
+                  <label style="margin-bottom: 0px;">
+                    <input type="checkbox" (change)="onCheckboxAcceptChange($event)" [checked]="creating" />
+                    Confirm Update
+                  </label>
+                }
+                @if (+keywordId == 0) {
+                  <label style="margin-bottom: 0px;">
+                    <input type="checkbox" (change)="onCheckboxAcceptChange($event)" [checked]="creating" />
+                    Confirm Creation
+                  </label>
+                }
                 <span style='flex: 1 1 auto;'></span>
-                <button *ngIf="+keywordId > 0" class='btn btn-success'
-                  [disabled]="!keywordForm.valid || !creating || disabled" (click)="okUpdate()"
-                  style='margin-left: 5px; margin-bottom: 10px;'>
-                  Update
-                </button>
-                <button *ngIf="+keywordId == 0" class='btn btn-success'
-                  [disabled]="!keywordForm.valid || !creating || disabled" (click)="okUpdate()"
-                  style='margin-left: 5px; margin-bottom: 10px;'>
-                  Create
-                </button>
+                @if (+keywordId > 0) {
+                  <button class='btn btn-success'
+                    [disabled]="!keywordForm.valid || !creating || disabled" (click)="okUpdate()"
+                    style='margin-left: 5px; margin-bottom: 10px;'>
+                    Update
+                  </button>
+                }
+                @if (+keywordId == 0) {
+                  <button class='btn btn-success'
+                    [disabled]="!keywordForm.valid || !creating || disabled" (click)="okUpdate()"
+                    style='margin-left: 5px; margin-bottom: 10px;'>
+                    Create
+                  </button>
+                }
                 <button class='btn btn-danger' (click)="cancelUpdate();" style='margin-left: 5px; margin-bottom: 10px;'>
                   Cancel
                 </button>
@@ -67,3 +82,4 @@
       </div>
     </div>
   </div>
+}
