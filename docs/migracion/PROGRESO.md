@@ -185,3 +185,4 @@ Añadir una línea por sesión o por paso (lo más reciente al final).
 | 12/12/2026 | U20 | Angular 20 + Font Awesome 7 (0e0d341, tag `mig-ng20`). Siguiente: U21. |
 | 12/12/2026 | U21 | Angular 21 (c09bc39, tag `mig-ng21`). Control flow migrado. TestBed con zone.js como la app. Siguiente: U22. |
 | 12/12/2026 | U22 | **Angular 22.3.3** (7a564d9, tag `mig-ng22`). Saltos de versión terminados en una sesión (U15–U22). Pendiente: prueba manual completa (F2.9, aplazada) y F3 (build, despliegue en nginx, merge). |
+| 12/12/2026 | — | Fin de sesión. Al retomar: arrancar back (:9090) y `ng serve` (o `npm start`) desde la terminal de VS Code, hacer la prueba manual completa (PLAN §6) en Angular 22 y, si va bien, cerrar F2.9 y empezar F3. |
