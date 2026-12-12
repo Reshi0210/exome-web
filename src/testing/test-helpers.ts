@@ -1,5 +1,6 @@
-import { NO_ERRORS_SCHEMA, Provider, SchemaMetadata } from '@angular/core';
-import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { EnvironmentProviders, NO_ERRORS_SCHEMA, Provider, SchemaMetadata } from '@angular/core';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterTestingModule } from '@angular/router/testing';
 import { DatePipe } from '@angular/common';
@@ -10,12 +11,11 @@ import { httpInterceptorProviders } from '../app/services/interceptors/intercept
 /**
  * Configuración común de los specs de componentes y servicios.
  * Se ignoran los elementos desconocidos de las plantillas (NO_ERRORS_SCHEMA) y las
- * llamadas HTTP van a HttpClientTestingModule, pasando por los interceptores de la app
+ * llamadas HTTP van a HttpTestingController, pasando por los interceptores de la app
  * (cabecera Authorization, 401, errores legibles) como en producción.
  */
 
 export const TEST_IMPORTS = [
-  HttpClientTestingModule,
   RouterTestingModule,
   FormsModule,
   ReactiveFormsModule,
@@ -23,10 +23,12 @@ export const TEST_IMPORTS = [
   NgbModule,
 ];
 
-export const TEST_PROVIDERS: Provider[] = [
+export const TEST_PROVIDERS: (Provider | EnvironmentProviders)[] = [
   NgbActiveModal,
   DatePipe, // CommonsModule lo provee en la app
   httpInterceptorProviders,
+  provideHttpClient(withInterceptorsFromDi()),
+  provideHttpClientTesting(),
 ];
 
 export const TEST_SCHEMAS: SchemaMetadata[] = [NO_ERRORS_SCHEMA];

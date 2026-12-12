@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
+import { HttpClient, HttpErrorResponse, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { Router } from '@angular/router';
 
 import { httpInterceptorProviders } from '../interceptors.barrel';
@@ -17,13 +17,15 @@ describe('ErrorMessageInterceptor (con AuthorizationInterceptorService)', () => 
     router = { url: '/app/admin/keywords', navigate: jasmine.createSpy('navigate') };
     loginService = jasmine.createSpyObj('LoginService', ['logout']);
     TestBed.configureTestingModule({
-      imports: [HttpClientTestingModule],
-      providers: [
+    imports: [],
+    providers: [
         httpInterceptorProviders,
         { provide: Router, useValue: router },
         { provide: LoginService, useValue: loginService },
-      ],
-    });
+        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClientTesting(),
+    ]
+});
     http = TestBed.inject(HttpClient);
     backend = TestBed.inject(HttpTestingController);
   });
