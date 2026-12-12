@@ -72,7 +72,7 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 | U19 | 18 → 19 (ngb 18, fa 1.x, `standalone: false`) | ✅ | 12/12/2026 | 4973f4d / `mig-ng19` | core 19.2.25, Material/CDK 19.2.19, ngb 18.0.0, fa 1.0.0, TS 5.8.3. `standalone: false` en 30 componentes. Tests con `@angular/build:karma`; fuera build-angular. 108/108 |
 | U20 | 19 → 20 (ngb 19, fa 2.x/3.x) | ✅ | 12/12/2026 | 0e0d341 / `mig-ng20` | core 20.3.36, Material/CDK 20.2.14, ngb 19.0.1, fa 3.0.0 + Font Awesome 7.3.1 (núcleo e iconos). 108/108. Bundle +50 kB |
 | U21 | 20 → 21 (ngb 20, fa 4.x) | ✅ | 12/12/2026 | c09bc39 / `mig-ng21` | core 21.2.27, ngb 20.0.0, fa 4.0.0, TS 5.9.3. Sigue con zone.js (`provideZoneChangeDetection` en main.ts y en test.ts). Control flow migrado (F4.1). 108/108 |
-| U22 | 21 → 22 (ngb 21, fa 5.x) | ⬜ | | | |
+| U22 | 21 → 22 (ngb 21, fa 5.x) | 🔄 | | | |
 
 ### F3 — Cierre y despliegue
 | ID | Paso | Estado | Fecha | Commit | Notas |
