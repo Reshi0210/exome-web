@@ -48,14 +48,14 @@ describe('FilterStatusListComponent', () => {
     flushList(4, 4);
 
     tick(FILTER_POLL_MS * 3);
-    http.expectNone(isList);
+    expect(http.match(isList).length).withContext('no debe volver a pedir el listado').toBe(0);
   }));
 
   it('con filtros terminados o en error no refresca', fakeAsync(() => {
     fixture.detectChanges();
     flushList(3, 4);
     tick(FILTER_POLL_MS * 3);
-    http.expectNone(isList);
+    expect(http.match(isList).length).withContext('no debe volver a pedir el listado').toBe(0);
   }));
 
   it('al salir de la pantalla deja de refrescar', fakeAsync(() => {
@@ -63,7 +63,7 @@ describe('FilterStatusListComponent', () => {
     flushList(2);
     fixture.destroy();
     tick(FILTER_POLL_MS * 3);
-    http.expectNone(isList);
+    expect(http.match(isList).length).withContext('no debe volver a pedir el listado').toBe(0);
   }));
 
   describe('descarga', () => {

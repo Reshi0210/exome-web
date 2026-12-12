@@ -91,20 +91,20 @@ describe('UploadListComponent', () => {
       flushList(3, 2);
 
       tick(UPLOAD_POLL_MS - 1);
-      http.expectNone(isList);
+      expect(http.match(isList).length).withContext('no debe volver a pedir el listado').toBe(0);
       tick(1);
       expect(component.loadingExomeList).toBeFalse();
       flushList(3, 3);
 
       tick(UPLOAD_POLL_MS * 3);
-      http.expectNone(isList); // ya han terminado todas: deja de refrescar
+      expect(http.match(isList).length).withContext('no debe volver a pedir el listado').toBe(0); // ya han terminado todas: deja de refrescar
     }));
 
     it('sin subidas pendientes no refresca', fakeAsync(() => {
       fixture.detectChanges();
       flushList(3, 4);
       tick(UPLOAD_POLL_MS * 3);
-      http.expectNone(isList);
+      expect(http.match(isList).length).withContext('no debe volver a pedir el listado').toBe(0);
     }));
 
     it('al salir de la pantalla deja de refrescar', fakeAsync(() => {
@@ -112,7 +112,7 @@ describe('UploadListComponent', () => {
       flushList(1);
       fixture.destroy();
       tick(UPLOAD_POLL_MS * 3);
-      http.expectNone(isList);
+      expect(http.match(isList).length).withContext('no debe volver a pedir el listado').toBe(0);
       discardPeriodicTasks();
     }));
 
@@ -122,7 +122,7 @@ describe('UploadListComponent', () => {
       tick(UPLOAD_POLL_MS);
       http.expectOne(isList).flush('caído', { status: 500, statusText: 'Error' });
       tick(UPLOAD_POLL_MS * 3);
-      http.expectNone(isList);
+      expect(http.match(isList).length).withContext('no debe volver a pedir el listado').toBe(0);
       expect(messages.toasts.length).toBe(0);
       expect(component.errorLoadingExomeList).toBeFalse();
     }));

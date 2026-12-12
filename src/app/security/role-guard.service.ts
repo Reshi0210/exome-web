@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { ActivatedRouteSnapshot, CanActivate, Router, UrlTree } from '@angular/router';
+import { ActivatedRouteSnapshot, Router, UrlTree } from '@angular/router';
 
 import { LoginService } from '../services/login.service';
 import { MessageService } from '../services/message.service';
@@ -13,7 +13,7 @@ import { FORBIDDEN_MESSAGE } from '../services/interceptors/errors/error-message
 @Injectable({
   providedIn: 'root'
 })
-export class RoleGuard implements CanActivate {
+export class RoleGuard  {
 
   constructor(private loginService: LoginService, private messageService: MessageService, private router: Router) {
   }

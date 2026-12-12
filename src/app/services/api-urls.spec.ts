@@ -50,16 +50,16 @@ describe('Servicios: llaman a las rutas correctas', () => {
     const admin = TestBed.inject(AdminUsersService);
 
     admin.getKeyword('9').subscribe();
-    http.expectOne({ method: 'GET', url: `${base}/api/keywords/9` });
+    expect(http.expectOne({ method: 'GET', url: `${base}/api/keywords/9` })).toBeTruthy();
 
     admin.deleteBlackList('3').subscribe();
-    http.expectOne({ method: 'DELETE', url: `${base}/api/black_list/3` });
+    expect(http.expectOne({ method: 'DELETE', url: `${base}/api/black_list/3` })).toBeTruthy();
 
     admin.getUser('7').subscribe();
-    http.expectOne({ method: 'GET', url: `${base}/main/getUser/7` });
+    expect(http.expectOne({ method: 'GET', url: `${base}/main/getUser/7` })).toBeTruthy();
 
     admin.downloadExome('5').subscribe();
-    http.expectOne({ method: 'GET', url: `${base}/api/upload_exome/download/5` });
+    expect(http.expectOne({ method: 'GET', url: `${base}/api/upload_exome/download/5` })).toBeTruthy();
   });
 
   it('RegisterService: activar manda el token en la query y sin cuerpo', () => {
