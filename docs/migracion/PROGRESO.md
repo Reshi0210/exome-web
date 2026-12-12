@@ -11,13 +11,13 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 
 | | |
 |---|---|
-| Fase / paso actual | **F2.9** |
-| Siguiente paso | F2.9 — Smoke test completo (usuario) + tag `mig-ng14-backend-ok` |
+| Fase / paso actual | **U15** |
+| Siguiente paso | U15 — Angular 14 → 15 |
 | Rama de trabajo | `migracion/angular-22` |
 | Versión de Angular en la rama | 14.3.0 |
-| Último tag de migración | `pre-migracion-ng14` (9d09b7f, en `master`) |
+| Último tag de migración | `mig-ng14-backend-ok` (1fed001; sin prueba manual) |
 | Ruta del proyecto | `C:\Exome-Web` |
-| Bloqueos abiertos | Ninguno. Pendiente de decidir: arreglar ya la paginación (página vacía de más cuando el total es múltiplo del tamaño de página) o dejarla para F4.5 |
+| Bloqueos abiertos | Ninguno |
 
 ---
 
@@ -60,12 +60,12 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 | F2.6 | Filtros: polling + validación numérica de umbrales (B12, B14) | ✅ | 09/12/2026 | c3d3eac | Coma decimal aceptada y convertida; solo se validan filtros marcados. 101/101 |
 | F2.7 | Descargas sin `file-saver` (B13) | ✅ | 09/12/2026 | 3cd09e4 | `saveXlsx`; fuera el warning CommonJS. 108/108 |
 | F2.8 | Modelos tipados (B17) | ⏭ | 09/12/2026 | — | Pasa a F4 (F4.11): no cambia nada de cara al usuario; propuesto y aceptado el 09/12/2026 |
-| F2.9 | Smoke test completo + tag `mig-ng14-backend-ok` | ⬜ | | | |
+| F2.9 | Smoke test completo + tag `mig-ng14-backend-ok` | 🔄 | 12/12/2026 | 1fed001 | Tag puesto **sin prueba manual**; la prueba manual se aplaza al final (antes de F3). Si falla algo, comparar con este tag |
 
 ### U — Saltos de versión
 | ID | Salto | Estado | Fecha | Commit / tag | Notas |
 |---|---|---|---|---|---|
-| U15 | 14 → 15 (ngb 14, fa 0.12) | ⬜ | | | |
+| U15 | 14 → 15 (ngb 14, fa 0.12) | 🔄 | | | |
 | U16 | 15 → 16 (ngb 15, fa 0.13) | ⬜ | | | |
 | U17 | 16 → 17 (ngb 16, fa 0.14) | ⬜ | | | |
 | U18 | 17 → 18 (ngb 17, fa 0.15, builder esbuild) | ⬜ | | | |
@@ -89,7 +89,7 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 | F4.2 | Standalone + `bootstrapApplication` | ⬜ | | | |
 | F4.3 | Interceptores/guards funcionales, `inject()` | ⬜ | | | |
 | F4.4 | Partir `AdminUsersService`, unificar black/white list | ⬜ | | | |
-| F4.5 | Lista paginada genérica | ⬜ | | | |
+| F4.5 | Lista paginada genérica | ⬜ | | | Incluye arreglar el cálculo de páginas: con un total múltiplo del tamaño de página sale una página vacía de más (decidido 12/12/2026) |
 | F4.6 | `takeUntilDestroyed` / signals | ⬜ | | | |
 | F4.7 | `strict` en tsconfig | ⬜ | | | |
 | F4.8 | Quitar Angular Material (sidenav → offcanvas) | ⬜ | | | |
@@ -122,6 +122,8 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 | 09/12/2026 | **El front ya no se despliega como WAR**: nginx sirve estáticos en `/var/www/exome-web/` (back en Spring Boot 4.2.0, misma API). Se eliminan gulp y el WAR (F1.2b) | Cambio de despliegue del back (`FRONTEND_INTEGRACION.md` §1) |
 | 09/12/2026 | **El back no cambia hasta que termine la migración del front.** Se trabaja en local contra `http://localhost:9090` | Indicado por el usuario |
 | 09/12/2026 | **Sin capturas de pantalla.** Se aceptan cambios visuales menores (forma de botones, colores, espaciados) por las nuevas versiones de Material/ng-bootstrap/iconos. La **funcionalidad debe ser exacta** y se verifica con el smoke test (PLAN §6) | Decisión del usuario: importa la funcionalidad, no el aspecto idéntico |
+| 12/12/2026 | **Prueba manual (smoke test) aplazada al final**, antes de F3. Cada salto se cierra con tests + build + tag | Decisión del usuario. Para localizar un fallo, comparar entre tags |
+| 12/12/2026 | Arreglo de la paginación (página vacía de más) en F4.5 | No bloquea la migración |
 
 ---
 
@@ -163,3 +165,4 @@ Añadir una línea por sesión o por paso (lo más reciente al final).
 | 09/12/2026 | F1.9 | Arreglados los enlaces *Register here* / *You forgot your pass?* del login en local (85957ac). Siguiente: F2.1. |
 | 09/12/2026 | F2.1–F2.7 | Adaptación al back nuevo: rutas en `api-urls.ts`, caducidad del token, errores legibles, guard de rol, subida y filtros con validación y refresco, descargas sin file-saver. 108/108 tests, 759 kB. F2.8 pasa a F4.11. Pendiente F2.9: prueba manual del usuario. |
 | 09/12/2026 | F2.9 | Fin de sesión. F2.1–F2.7 hechos; el usuario aún no ha probado nada en el navegador. Al retomar: arrancar back (:9090) y `ng serve`, hacer la prueba manual de F2.9 (lista en el último mensaje de la sesión y PLAN §6), poner el tag `mig-ng14-backend-ok` y empezar U15. Decidir lo de la paginación. |
+| 12/12/2026 | F2.9, U15 | Tag `mig-ng14-backend-ok` sin prueba manual (aplazada al final). Empieza U15. |
