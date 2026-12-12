@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { faCog, faEraser, faFilter, faPenSquare, faPlusSquare, faTimes } from '@fortawesome/free-solid-svg-icons';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { from, Subscription } from 'rxjs';
@@ -14,6 +14,7 @@ import { LoginService } from 'src/app/services/login.service';
     selector: 'app-white-list-list',
     templateUrl: './white-list-list.component.html',
     styleUrls: ['./white-list-list.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class WhiteListListComponent implements OnInit, OnDestroy {

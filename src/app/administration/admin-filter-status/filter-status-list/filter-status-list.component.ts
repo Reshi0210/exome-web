@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { faPlusSquare, faPenSquare, faCog, faFilter, faEraser, faTimes } from '@fortawesome/free-solid-svg-icons';
 import { Subscription, timer } from 'rxjs';
@@ -16,6 +16,7 @@ export const FILTER_POLL_MS = 5000;
     selector: 'app-filter-status-list',
     templateUrl: './filter-status-list.component.html',
     styleUrls: ['./filter-status-list.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class FilterStatusListComponent implements OnInit, OnDestroy {

@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { faLanguage, faBell, faSignOutAlt, faUserCircle, faBars } from '@fortawesome/free-solid-svg-icons';
 
@@ -12,6 +12,7 @@ import { Subscription } from 'rxjs';
     selector: 'app-home-header',
     templateUrl: './home-header.component.html',
     styleUrls: ['./home-header.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class HomeHeaderComponent implements OnInit, OnDestroy {

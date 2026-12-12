@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { trigger, state, style, transition, animate } from '@angular/animations';
 import { faCaretDown } from '@fortawesome/free-solid-svg-icons';
 import { Subscription } from 'rxjs';
@@ -19,6 +19,7 @@ import { ComponentClickedButton } from 'src/app/models/componentClickedButton';
             transition('up <=> down', animate(200))
         ])
     ],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class HomeSidebarComponent implements OnInit, OnDestroy {

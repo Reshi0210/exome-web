@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { faCog, faEraser, faFilter, faPenSquare, faPlusSquare, faTimes } from '@fortawesome/free-solid-svg-icons';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { forkJoin, from, Subscription } from 'rxjs';
@@ -14,6 +14,7 @@ import { LoginService } from 'src/app/services/login.service';
     selector: 'app-black-list-list',
     templateUrl: './black-list-list.component.html',
     styleUrls: ['./black-list-list.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class BlackListListComponent implements OnInit, OnDestroy {

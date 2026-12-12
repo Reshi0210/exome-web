@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, OnDestroy } from '@angular/core';
+import { Component, OnInit, Input, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription, forkJoin } from 'rxjs';
 import { FormBuilder, FormGroup, FormArray, FormControl, Validators } from '@angular/forms';
 import { MessageService } from 'src/app/services/message.service';
@@ -12,6 +12,7 @@ import { faCog, faImage } from '@fortawesome/free-solid-svg-icons';
     selector: 'app-employee-edit',
     templateUrl: './employee-edit.component.html',
     styleUrls: ['./employee-edit.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class EmployeeEditComponent implements OnInit, OnDestroy {

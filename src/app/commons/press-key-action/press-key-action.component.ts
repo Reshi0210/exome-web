@@ -1,9 +1,10 @@
-import {Component, HostListener, Input} from '@angular/core';
+import {Component, HostListener, Input, ChangeDetectionStrategy} from '@angular/core';
 
 @Component({
     selector: 'app-press-key-action',
     templateUrl: './press-key-action.component.html',
     styleUrls: ['./press-key-action.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class PressKeyActionComponent{

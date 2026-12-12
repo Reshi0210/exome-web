@@ -5,7 +5,7 @@ import { environment } from 'src/environments/environment';
 import { API } from './api-urls';
 import { AdminUsersService } from './admin-users.service';
 import { RegisterService } from './register.service';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 
 const base = environment.apiUrl;
 
@@ -41,7 +41,7 @@ describe('Servicios: llaman a las rutas correctas', () => {
   let http: HttpTestingController;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({ imports: [], providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()] });
+    TestBed.configureTestingModule({ imports: [], providers: [provideHttpClient(withXhr(), withInterceptorsFromDi()), provideHttpClientTesting()] });
     http = TestBed.inject(HttpTestingController);
   });
 

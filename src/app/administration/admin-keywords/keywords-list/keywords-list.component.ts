@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { faPlusSquare, faPenSquare, faCog, faFilter, faEraser, faTimes } from '@fortawesome/free-solid-svg-icons';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Subscription, from } from 'rxjs';
@@ -13,6 +13,7 @@ import { KeywordsEditComponent } from '../keywords-edit/keywords-edit.component'
     selector: 'app-keywords-list',
     templateUrl: './keywords-list.component.html',
     styleUrls: ['./keywords-list.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class KeywordsListComponent implements OnInit, OnDestroy {

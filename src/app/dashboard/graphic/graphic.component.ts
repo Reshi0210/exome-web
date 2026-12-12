@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription, forkJoin } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
 import { faFileDownload, faArrowRight, faFilter, faEraser } from '@fortawesome/free-solid-svg-icons';
@@ -9,6 +9,7 @@ import { DatePipe } from '@angular/common';
     selector: 'app-dashboard',
     templateUrl: './graphic.component.html',
     styleUrls: ['./graphic.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GraphicComponent implements OnInit, OnDestroy {

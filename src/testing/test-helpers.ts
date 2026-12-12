@@ -1,5 +1,5 @@
 import { EnvironmentProviders, NO_ERRORS_SCHEMA, Provider, SchemaMetadata } from '@angular/core';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterTestingModule } from '@angular/router/testing';
@@ -27,7 +27,7 @@ export const TEST_PROVIDERS: (Provider | EnvironmentProviders)[] = [
   NgbActiveModal,
   DatePipe, // CommonsModule lo provee en la app
   httpInterceptorProviders,
-  provideHttpClient(withInterceptorsFromDi()),
+  provideHttpClient(withXhr(), withInterceptorsFromDi()),
   provideHttpClientTesting(),
 ];
 

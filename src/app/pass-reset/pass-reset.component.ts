@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { RegisterService } from '../services/register.service';
 
@@ -6,6 +6,7 @@ import { RegisterService } from '../services/register.service';
     selector: 'app-pass-reset',
     templateUrl: './pass-reset.component.html',
     styleUrls: ['./pass-reset.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class PassResetComponent  {

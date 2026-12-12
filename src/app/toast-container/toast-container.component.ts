@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 import { MessageService, Toast, TOAST_DELAY_MS } from '../services/message.service';
 
@@ -10,6 +10,7 @@ import { MessageService, Toast, TOAST_DELAY_MS } from '../services/message.servi
     selector: 'app-toast-container',
     templateUrl: './toast-container.component.html',
     styleUrls: ['./toast-container.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ToastContainerComponent {

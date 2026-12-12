@@ -1,10 +1,11 @@
-import {Component, EventEmitter, Input, Output} from '@angular/core';
+import {Component, EventEmitter, Input, Output, ChangeDetectionStrategy} from '@angular/core';
 import { faImage, faTimes } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
     selector: 'app-load-image',
     templateUrl: './load-image.component.html',
     styleUrls: ['./load-image.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class LoadImageComponent {

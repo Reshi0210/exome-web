@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 
 import { LoginService } from './login.service';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 
 /** JWT sin firma válida (el front no la comprueba) con el payload dado. */
 function makeToken(payload: object): string {
@@ -17,7 +17,7 @@ describe('LoginService: sesión', () => {
 
   beforeEach(() => {
     localStorage.removeItem('usertoken');
-    TestBed.configureTestingModule({ imports: [], providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()] });
+    TestBed.configureTestingModule({ imports: [], providers: [provideHttpClient(withXhr(), withInterceptorsFromDi()), provideHttpClientTesting()] });
     service = TestBed.inject(LoginService);
   });
 

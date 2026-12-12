@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, FormArray, FormControl, Validators } from '@angular/forms';
 import { faCog } from '@fortawesome/free-solid-svg-icons';
 import { Subscription } from 'rxjs';
@@ -36,6 +36,7 @@ export function parseThreshold(value: any, kind: 'int' | 'ratio'): number | null
     selector: 'app-filter-list',
     templateUrl: './filter-list.component.html',
     styleUrls: ['./filter-list.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class FilterListComponent implements OnInit, OnDestroy {

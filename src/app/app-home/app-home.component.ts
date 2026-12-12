@@ -1,5 +1,6 @@
 import {
   Component, OnDestroy, OnInit,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { HomeSidebarService } from '../services/home-sidebar.service';
 import { Subscription } from 'rxjs';
@@ -9,6 +10,7 @@ import { HttpErrorResponse } from '@angular/common/http';
     selector: 'app-home',
     templateUrl: './app-home.component.html',
     styleUrls: ['./app.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AppHomeComponent implements OnInit, OnDestroy {
