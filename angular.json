@@ -66,10 +66,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "browserTarget": "Exome-web:build:production"
+              "buildTarget": "Exome-web:build:production"
             },
             "development": {
-              "browserTarget": "Exome-web:build:development"
+              "buildTarget": "Exome-web:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -77,7 +77,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "Exome-web:build"
+            "buildTarget": "Exome-web:build"
           }
         },
         "test": {
