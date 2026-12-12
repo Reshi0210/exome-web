@@ -11,11 +11,11 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 
 | | |
 |---|---|
-| Fase / paso actual | **U18** |
-| Siguiente paso | U18 — Angular 17 → 18 + builder esbuild |
+| Fase / paso actual | **U19** |
+| Siguiente paso | U19 — Angular 18 → 19 (`standalone: false`; tests a `@angular/build:karma`) |
 | Rama de trabajo | `migracion/angular-22` |
-| Versión de Angular en la rama | 17.3.12 |
-| Último tag de migración | `mig-ng17` (640f268) |
+| Versión de Angular en la rama | 18.2.14 |
+| Último tag de migración | `mig-ng18` (016f4b7) |
 | Ruta del proyecto | `C:\Exome-Web` |
 | Bloqueos abiertos | Ninguno |
 
@@ -68,7 +68,7 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 | U15 | 14 → 15 (ngb 14, fa 0.12) | ✅ | 12/12/2026 | 1667d25 / `mig-ng15` | core 15.2.10, Material/CDK 15.2.9, ngb 14.2.0, fa 0.12.1, TS 4.9.5. Sin cambios de código. 108/108. Bundle +99 kB (ver Métricas) |
 | U16 | 15 → 16 (ngb 15, fa 0.13) | ✅ | 12/12/2026 | ce810c5 / `mig-ng16` | core 16.2.12, Material/CDK 16.2.14, ngb 15.1.2, fa 0.13.0, TS 4.9.5. Guards sin interfaces deprecadas. 108/108 |
 | U17 | 16 → 17 (ngb 16, fa 0.14) | ✅ | 12/12/2026 | 640f268 / `mig-ng17` | core 17.3.12, Material/CDK 17.3.10, ngb 16.0.0, fa 0.14.1, TS 5.4.5. Solo `buildTarget` en angular.json. 108/108 |
-| U18 | 17 → 18 (ngb 17, fa 0.15, builder esbuild) | 🔄 | | | |
+| U18 | 17 → 18 (ngb 17, fa 0.15, builder esbuild) | ✅ | 12/12/2026 | 016f4b7 / `mig-ng18` | core 18.2.14, builder `@angular/build:application` (salida `dist/exome-web/browser/`), ngb 17.0.1, fa 0.15.0. Tests aún con `@angular-devkit/build-angular:karma` (en la 18 no hay `@angular/build:karma`): quitarlo en U19. `[classes]` de fa-icon → `class`. 108/108 |
 | U19 | 18 → 19 (ngb 18, fa 1.x, `standalone: false`) | ⬜ | | | |
 | U20 | 19 → 20 (ngb 19, fa 2.x/3.x) | ⬜ | | | |
 | U21 | 20 → 21 (ngb 20, fa 4.x) | ⬜ | | | |
@@ -110,6 +110,7 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 | U15 12/12/2026 | 15.2.10 | ✅ | ✅ | 858 kB (191 kB transferidos; main 632 kB) | 108/108 | budget > 500 kB. +99 kB en main respecto a F2: revisar en U18 (esbuild) |
 | U16 12/12/2026 | 16.2.12 | ✅ | ✅ | 771 kB (173 kB transferidos; main 545 kB) | 108/108 | budget > 500 kB |
 | U17 12/12/2026 | 17.3.12 | ✅ | ✅ | 789 kB (main 562 kB) | 108/108 | budget > 500 kB |
+| U18 12/12/2026 | 18.2.14 | ✅ (esbuild) | ✅ (~6 s) | 778 kB (173 kB transferidos) | 108/108 | budget > 512 kB |
 
 ---
 
@@ -128,6 +129,7 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⏭ omitido (explicar po
 | 09/12/2026 | **Sin capturas de pantalla.** Se aceptan cambios visuales menores (forma de botones, colores, espaciados) por las nuevas versiones de Material/ng-bootstrap/iconos. La **funcionalidad debe ser exacta** y se verifica con el smoke test (PLAN §6) | Decisión del usuario: importa la funcionalidad, no el aspecto idéntico |
 | 12/12/2026 | **Prueba manual (smoke test) aplazada al final**, antes de F3. Cada salto se cierra con tests + build + tag | Decisión del usuario. Para localizar un fallo, comparar entre tags |
 | 12/12/2026 | Arreglo de la paginación (página vacía de más) en F4.5 | No bloquea la migración |
+| 12/12/2026 | **El build de producción es obligatorio en cada salto**, no basta con los tests | Los specs usan `NO_ERRORS_SCHEMA` y no detectan errores de plantilla (en U18 solo el build vio que `[classes]` de fa-icon ya no existe) |
 
 ---
 
@@ -173,3 +175,4 @@ Añadir una línea por sesión o por paso (lo más reciente al final).
 | 12/12/2026 | U15 | Angular 15 sin cambios de código (1667d25, tag `mig-ng15`). `ng update` tarda ~10 min en instalar. Siguiente: U16. |
 | 12/12/2026 | U16 | Angular 16 (ce810c5, tag `mig-ng16`). El bundle vuelve a 771 kB. Siguiente: U17. |
 | 12/12/2026 | U17 | Angular 17 (640f268, tag `mig-ng17`). Siguiente: U18 (builder esbuild). |
+| 12/12/2026 | U18 | Angular 18 + builder esbuild (016f4b7, tag `mig-ng18`). La migración del builder la hizo el CLI 22 temporal: puso `@angular/build:karma` (no existe en la 18) → tests con build-angular 18 hasta U19. Siguiente: U19. |
